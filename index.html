@@ -150,7 +150,11 @@ main{padding-bottom:150px}
 @media (orientation:landscape) and (max-height:520px){.ppglass{height:120px;flex-basis:70px}.ppbig{font-size:34px}.pphold{padding:14px 10px!important}.ppwrap{margin:4px 0}}
 @media (prefers-reduced-motion:reduce){.ppdot.b{animation:none}}
 </style>
-</head>
+<style id="pourpr2">
+.ppdoses{display:grid;grid-template-columns:1fr 1fr;gap:8px}.ppd{display:flex;flex-direction:column;gap:2px;padding:14px 8px!important;font-size:18px!important}.ppd small{font:500 11px var(--mono);opacity:.75}
+.ppdosebar{display:flex;gap:5px;margin:8px 0 2px;flex-wrap:wrap}.ppc{flex:1;min-width:38px;padding:7px 2px;border-radius:10px;border:1.5px solid var(--line);background:transparent;color:var(--ink);font:700 13px var(--mono)}.ppc[aria-pressed=true]{background:var(--cy,#2DE2D3);color:#0C0E1A;border-color:transparent}
+.ppopts{flex-wrap:wrap}.pph{flex:1 1 30%;padding:9px 4px!important;font-size:12px!important}.pph[aria-pressed=true]{background:var(--cy,#2DE2D3)!important;color:#0C0E1A!important}
+</style><style id="bkc">.bkcat{grid-column:1/-1;margin:14px 0 4px;font:800 15px var(--display);letter-spacing:.04em;text-transform:uppercase;color:var(--pk,#FF3D8B)}#bkc{flex-wrap:wrap}#bkc .segb{flex:1 1 auto}</style></head>
 <body>
 <div class="wrap">
 <header class="top"><h1 id="toptitle" class="logo" style="cursor:pointer" title="Torna alla Home">bi<i>.</i>tti<i>.</i>bi<i>.</i></h1><div class="topr"><button type="button" class="skinbtn gearbtn" id="gearbtn" aria-label="Impostazioni">⚙</button><button type="button" class="skinbtn" id="skinbtn" aria-label="Cambia tema">🎨 Tema</button><p class="mono" id="topnote">90 ricette</p></div></header>
@@ -1216,24 +1220,25 @@ function renderStudy(){
 
 /* ---------- ricettario ---------- */
 let BKL=0;
+const BCATS=['The Unforgettables','Contemporary Classics','New Era'],BCN={'The Unforgettables':'The Unforgettables','Contemporary Classics':'Contemporary Classics','New Era':'New Era Drinks'};let BKC='';
 function renderBook(){
   const el=$('#v-book');
   el.innerHTML=`<label for="q" class="mono" style="display:block;margin-bottom:6px">Cerca per nome o ingrediente</label>
   <input id="q" class="search" type="search" placeholder="es. gin, lime, Negroni" autocomplete="off">
-  ${sortSeg()}<div class="seg lvseg" id="bkl" role="group" style="margin:10px 0">${[0,1,2,3,4,5].map(k=>`<button type="button" class="segb" data-k="${k}" aria-pressed="${k===BKL}">${k?'Diff. '+k:'Tutte'}</button>`).join('')}</div>
+  <div class="seg lvseg" id="bkc" role="group" style="margin:10px 0">${['',...BCATS].map(k=>`<button type="button" class="segb" data-k="${k}" aria-pressed="${k===BKC}">${k?BCN[k]:'Tutti'}</button>`).join('')}</div>
   <div id="list"></div>
   <p class="note">Dosi in ml secondo le ricette IBA; controlla sempre l'ultima lista ufficiale. App non affiliata a IBA.</p>`;
   const draw=()=>{
     const q=$('#q',el).value.trim().toLowerCase();
-    const l=sortCk(CK.filter(c=>(!BKL||lvl(c)===BKL)&&(!q||c.n.toLowerCase().includes(q)||c.items.some(r=>ING[r.i].n.toLowerCase().includes(q)))));
-    $('#list',el).innerHTML=l.length?l.map(c=>`<details class="rc"><summary>${PIC[c.id]?`<img class="rpic" src="${PIC[c.id]}" alt="" width="36" height="48" loading="lazy">`:''}<span class="rt"><h3>${c.n}</h3><span class="mono">Diff. ${lvl(c)}/5 · ${GLASSES[c.glass].n} · ${c.cat}</span></span></summary><div class="in">${PIC[c.id]?`<img class="rbig" src="${PIC[c.id]}" alt="${c.n}">`:''}
+    const l=[...CK].filter(c=>(!BKC||c.cat===BKC)&&(!q||c.n.toLowerCase().includes(q)||c.items.some(r=>ING[r.i].n.toLowerCase().includes(q)))).sort((a,b)=>BCATS.indexOf(a.cat)-BCATS.indexOf(b.cat)||a.n.localeCompare(b.n,'it'));
+    let lastCat='';
+    $('#list',el).innerHTML=l.length?l.map(c=>(!BKC&&c.cat!==lastCat?(lastCat=c.cat,`<h2 class="bkcat">${BCN[c.cat]||c.cat}</h2>`):'')+`<details class="rc"><summary>${PIC[c.id]?`<img class="rpic" src="${PIC[c.id]}" alt="" width="36" height="48" loading="lazy">`:''}<span class="rt"><h3>${c.n}</h3><span class="mono">${GLASSES[c.glass].n} · ${BCN[c.cat]||c.cat}</span></span></summary><div class="in">${PIC[c.id]?`<img class="rbig" src="${PIC[c.id]}" alt="${c.n}">`:''}
       <dl class="facts"><dt>1 · Bicchiere</dt><dd>${GLASSES[c.glass].n}</dd><dt>2 · Prepara in</dt><dd>${METHODS[c.method][0]}</dd></dl><p class="mono" style="margin:6px 0 4px">3 · Ingredienti, in ordine</p><ul class="recipe">${c.items.map(r=>`<li><span>${ING[r.i].n}</span><b>${rline(r)}</b></li>`).join('')}</ul>
       <dl class="facts"><dt>4 · Ghiaccio</dt><dd>${iceText(c)}</dd><dt>5 · Guarnizione</dt><dd>${garnText(c)}</dd></dl>
       <p class="proc">${c.proc}</p></div></details>`).join(''):'<p class="note">Nessun cocktail trovato.</p>';
   };
   $('#q',el).addEventListener('input',draw);draw();
-  $$('.sortseg .segb',el).forEach(b=>b.onclick=()=>{SORTK=b.dataset.k;store.set('sortk',SORTK);$$('.sortseg .segb',el).forEach(x=>x.setAttribute('aria-pressed',x===b));draw()});
-  $$('#bkl .segb',el).forEach(b=>b.onclick=()=>{BKL=+b.dataset.k;$$('#bkl .segb',el).forEach(x=>x.setAttribute('aria-pressed',x===b));draw()});
+  $$('#bkc .segb',el).forEach(b=>b.onclick=()=>{BKC=b.dataset.k;$$('#bkc .segb',el).forEach(x=>x.setAttribute('aria-pressed',x===b));draw()});
 }
 
 /* ---------- bar: gioco ---------- */
@@ -1460,14 +1465,14 @@ function renderHome(){const el=$('#v-home');if(!el)return;
  bindLv(el);
  $$('[data-seg]:not([data-seg=dsel]) .segb',el).forEach(b=>b.onclick=()=>{const g=b.parentNode.dataset.seg,k=b.dataset.k;if(g==='audio')applyAudio(k==='on');else if(g==='skin')applySkin(k);else applyUnits(k)})}
 /* ---------- ESERCIZIO VERSATE: tempi, apertura e chiusura ---------- */
-const PP={on:false,tgt:30,hold:false,t0:0,ml:0,n:0,sum:0,best:null,res:null,tilt:false,beatT:null,cntT:null,raf:0,base:null,lastB:0,voice:true,hist:[]};
+const PP={setup:true,fixed:null,help:{metro:false,delta:false,glass:false,clock:false,voice:false},on:false,tgt:30,hold:false,t0:0,ml:0,n:0,sum:0,best:null,res:null,tilt:false,beatT:null,cntT:null,raf:0,base:null,lastB:0,voice:true,hist:[]};
 function ppTick(hi){try{BAC=BAC||new (window.AudioContext||window.webkitAudioContext)();if(BAC.state==='suspended')BAC.resume();const t=BAC.currentTime,o=BAC.createOscillator(),g=BAC.createGain();o.type='square';o.frequency.value=hi?1320:880;g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.12,t+.005);g.gain.exponentialRampToValueAtTime(.0001,t+.06);o.connect(g);g.connect(BAC.destination);o.start(t);o.stop(t+.08)}catch(e){}}
-function startPourPr(){stopTimer&&stopTimer();G.phase='pourpr';PP.n=0;PP.sum=0;PP.res=null;PP.hist=[];ppNew();renderBar();ppStartBeat()}
-function ppNew(){const o=[15,22.5,30,37.5,45,60,75];PP.tgt=o[Math.floor(Math.random()*o.length)];PP.res=null;PP.ml=0;PP.hold=false}
-function ppStartBeat(){clearInterval(PP.beatT);PP.lastB=Date.now();let k=0;PP.beatT=setInterval(()=>{if(G.phase!=='pourpr'||$('#v-bar').hidden){return}PP.lastB=Date.now();k++;if(SND)ppTick(k%4===1);const d=$('#ppdot');if(d){d.classList.remove('b');void d.offsetWidth;d.classList.add('b')}},BEAT)}
+function startPourPr(){stopTimer&&stopTimer();G.phase='pourpr';PP.setup=true;PP.n=0;PP.sum=0;PP.res=null;PP.hist=[];ppNew();renderBar();ppStartBeat()}
+function ppNew(){const o=[15,22.5,30,37.5,45,60,75];PP.tgt=PP.fixed||o[Math.floor(Math.random()*o.length)];PP.res=null;PP.ml=0;PP.hold=false}
+function ppStartBeat(){clearInterval(PP.beatT);PP.lastB=Date.now();let k=0;PP.beatT=setInterval(()=>{if(G.phase!=='pourpr'||$('#v-bar').hidden){return}PP.lastB=Date.now();k++;if(SND&&PP.help.metro)ppTick(k%4===1);const d=$('#ppdot');if(d){d.classList.remove('b');void d.offsetWidth;d.classList.add('b')}},BEAT)}
 function ppStop(){clearInterval(PP.beatT);clearInterval(PP.cntT);cancelAnimationFrame(PP.raf);PP.hold=false;ppTiltOff()}
 function ppOpen(){if(PP.hold||PP.res)return;PP.hold=true;PP.t0=Date.now();PP.openOff=PP.t0-PP.lastB;PP.openOff=Math.min(PP.openOff,BEAT-PP.openOff<PP.openOff?PP.openOff-BEAT:PP.openOff);
-  clearInterval(PP.cntT);let n=0;if(PP.voice&&SND)PP.cntT=setInterval(()=>{n++;const w=cw(n,0);try{say(w)}catch(e){}},BEAT);
+  clearInterval(PP.cntT);let n=0;if(PP.help.voice&&SND)PP.cntT=setInterval(()=>{n++;const w=cw(n,0);try{say(w)}catch(e){}},BEAT);
   const f=()=>{if(!PP.hold)return;PP.ml=(Date.now()-PP.t0)/BEAT*UNIT;ppDraw();PP.raf=requestAnimationFrame(f)};f();try{navigator.vibrate&&navigator.vibrate(15)}catch(e){}}
 function ppClose(){if(!PP.hold)return;PP.hold=false;clearInterval(PP.cntT);cancelAnimationFrame(PP.raf);const t1=Date.now();PP.ml=(t1-PP.t0)/BEAT*UNIT;PP.dur=t1-PP.t0;
   const sinceB=t1-PP.lastB,closeOff=Math.min(sinceB,BEAT-sinceB),err=r5(PP.ml-PP.tgt),ae=Math.abs(err);
@@ -1484,23 +1489,34 @@ function ppTiltOn(){const go=()=>{PP.tilt=true;PP.base=null;window.addEventListe
 function ppTiltOff(){PP.tilt=false;PP.base=null;window.removeEventListener('deviceorientation',ppOri)}
 function ppOri(e){if(G.phase!=='pourpr'||PP.res&&!PP.hold)return;const a=Math.abs(e.gamma||0)+Math.abs((e.beta||0)-(PP.base??(e.beta||0)));if(PP.base===null){PP.base=e.beta||0;return}
   const d=Math.max(Math.abs((e.beta||0)-PP.base),Math.abs(e.gamma||0));if(!PP.hold&&!PP.res&&d>40)ppOpen();else if(PP.hold&&d<18)ppClose()}
+const PPD=[15,22.5,30,37.5,45,60,75];
 function renderPourPr(el){
-  const R=PP.res,t=PP.tgt,tempi=t/UNIT,avg=PP.n?(PP.sum/PP.n):0,pf=Math.min(100,(R?R.ml:PP.ml)/Math.max(t*1.5,60)*100),tl=Math.min(100,t/Math.max(t*1.5,60)*100);
-  el.innerHTML=`<div class="card ticket" style="padding:12px"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><p class="mono" style="margin:0">Esercizio versate · ${PP.n} fatte${PP.n?' · errore medio '+avg.toFixed(1)+' ml':''}</p><button class="btn ghost" id="ppx" style="padding:6px 12px">Esci</button></div>
-  <div class="ppwrap"><div class="ppglass"><div class="ppfill" id="ppfill" style="height:${pf}%"></div><div class="ppline" style="bottom:${tl}%"><i>${t%1?t.toFixed(1):t} ml</i></div></div>
-  <div class="ppside"><p class="mono" style="margin:0">Versa</p><div class="ppbig">${t%1?t.toFixed(1):t} ml</div><p class="mono" style="margin:0">= ${tempi%1?tempi.toFixed(1):tempi} tempi · 1 tempo = ${UNIT} ml</p>
-   <div class="ppbeat"><span id="ppdot" class="ppdot"></span><span class="mono">${BPM} battiti/min</span></div>
-   <div class="ppdelta ${R?(R.ae<=0.5?'z':R.ae<=2.5?'n':R.err>0?'o':'u'):''}" id="ppdelta">${f5(R?R.err:r5(PP.ml-t))} ml</div><div class="mono">scarto dal bersaglio · <span id="ppclock">${R?(R.dur/1000).toFixed(2):'0.00'} s</span> / ${(t/UNIT*BEAT/1000).toFixed(2)} s ideali</div>
-   <div class="ppml"><b id="ppml">${r5(R?R.ml:PP.ml).toFixed(1)} ml</b> · <span id="ppcnt">${((R?R.ml:PP.ml)/UNIT).toFixed(1)}</span> tempi</div></div></div>
+  const R=PP.res,t=PP.tgt,H=PP.help,tempi=t/UNIT,avg=PP.n?(PP.sum/PP.n):0,fmt=x=>x%1?x.toFixed(1):String(x);
+  if(PP.setup){
+    el.innerHTML=`<div class="card ticket" style="padding:14px"><div style="display:flex;justify-content:space-between;align-items:center"><p class="mono" style="margin:0">Esercizio versate</p><button class="btn ghost" id="ppx" style="padding:6px 12px">Esci</button></div>
+    <h2 class="name" style="font-size:clamp(28px,8vw,40px);margin:8px 0">Quanto versi?</h2><p class="mono" style="margin:0 0 8px">1 tempo = ${UNIT} ml · ${BPM} battiti al minuto. Gli aiuti li aggiungi quando vuoi.</p>
+    <div class="ppdoses">${PPD.map(d=>`<button class="btn ppd" data-d="${d}">${fmt(d)} ml<small>${fmt(d/UNIT)} tempi</small></button>`).join('')}<button class="btn ppd" data-d="r">Casuale<small>cambia a ogni versata</small></button></div></div>`;
+    $('#ppx').onclick=()=>{ppStop();G.phase='menu';renderBar()};
+    $$('.ppd',el).forEach(b=>b.onclick=()=>{PP.fixed=b.dataset.d==='r'?null:+b.dataset.d;PP.setup=false;ppNew();renderBar()});return}
+  const pf=Math.min(100,(R?R.ml:PP.ml)/Math.max(t*1.5,60)*100),tl=Math.min(100,t/Math.max(t*1.5,60)*100);
+  const hb=(k,l)=>`<button class="btn pph" data-h="${k}" aria-pressed="${H[k]?'true':'false'}">${l}</button>`;
+  el.innerHTML=`<div class="card ticket" style="padding:12px"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><p class="mono" style="margin:0">${PP.n} fatte${PP.n?' · errore medio '+avg.toFixed(1)+' ml':''}</p><button class="btn ghost" id="ppx" style="padding:6px 12px">Esci</button></div>
+  <div class="ppdosebar">${PPD.map(d=>`<button class="ppc" data-d="${d}" aria-pressed="${PP.fixed===d?'true':'false'}">${fmt(d)}</button>`).join('')}<button class="ppc" data-d="r" aria-pressed="${PP.fixed===null?'true':'false'}">?</button></div>
+  <div class="ppwrap">${H.glass?`<div class="ppglass"><div class="ppfill" id="ppfill" style="height:${pf}%"></div><div class="ppline" style="bottom:${tl}%"><i>${fmt(t)} ml</i></div></div>`:''}
+  <div class="ppside"><p class="mono" style="margin:0">Versa</p><div class="ppbig">${PP.fixed===null&&!R&&false?'?':fmt(t)+' ml'}</div><p class="mono" style="margin:0">= ${fmt(tempi)} tempi</p>
+   ${H.metro?`<div class="ppbeat"><span id="ppdot" class="ppdot"></span><span class="mono">${BPM} battiti/min</span></div>`:''}
+   ${H.delta?`<div class="ppdelta ${R?(R.ae<=0.5?'z':R.ae<=2.5?'n':R.err>0?'o':'u'):''}" id="ppdelta">${f5(R?R.err:r5(PP.ml-t))} ml</div>`:''}
+   ${H.clock?`<div class="mono">tempo <span id="ppclock">${R?(R.dur/1000).toFixed(2):'0.00'} s</span> / ${(t/UNIT*BEAT/1000).toFixed(2)} s ideali</div>`:''}
+   ${H.delta||H.glass?`<div class="ppml"><b id="ppml">${r5(R?R.ml:PP.ml).toFixed(1)} ml</b> · <span id="ppcnt">${((R?R.ml:PP.ml)/UNIT).toFixed(1)}</span> tempi</div>`:''}</div></div>
   ${R?`<div class="ppres ${R.ae<=5?'good':R.ae<=9?'mid':'bad'}"><b>${R.grade}</b> · ${r5(R.ml).toFixed(1)} ml (${f5(R.err)}) · +${R.pts}<br><span class="mono">Apertura ${R.open} ms dal battito · chiusura ${R.close} ms dal battito${R.err>2.5?' · chiudi '+(Math.round(R.err/UNIT*10)/10)+' tempi prima':R.err<-2.5?' · tieni aperto ancora '+(Math.round(-R.err/UNIT*10)/10)+' tempi':''}</span></div>
    <button class="btn primary" id="ppnext" style="width:100%;margin-top:8px">Prossima versata</button>`
    :`<button class="btn primary pphold" id="pphold" style="width:100%;margin-top:8px;touch-action:none;user-select:none">${PP.tilt?'Inclina il telefono per aprire · raddrizza per chiudere':'Tieni premuto per aprire · rilascia per chiudere'}</button>`}
-  <div class="ppopts"><button class="btn" id="pptilt" style="flex:1">${PP.tilt?'Inclinazione attiva':'Usa inclinazione'}</button><button class="btn" id="ppvoice" style="flex:1">Voce: ${PP.voice?'sì':'no'}</button></div></div>`;
+  <p class="mono" style="margin:10px 0 4px">Aiuti</p><div class="ppopts">${hb('metro','🎵 Metronomo')}${hb('delta','📏 Scarto')}${hb('glass','🥃 Bicchiere')}${hb('clock','⏱ Cronometro')}${hb('voice','🗣 Voce')}${hb('tilt','🔄 Inclina')}</div></div>`;
   $('#ppx').onclick=()=>{ppStop();G.phase='menu';renderBar()};
   const n=$('#ppnext');if(n)n.onclick=()=>{ppNew();renderBar()};
+  $$('.ppc',el).forEach(b=>b.onclick=()=>{if(PP.hold)return;PP.fixed=b.dataset.d==='r'?null:+b.dataset.d;ppNew();renderBar()});
+  $$('.pph',el).forEach(b=>b.onclick=()=>{const k=b.dataset.h;if(k==='tilt'){if(PP.tilt){ppTiltOff();renderBar()}else ppTiltOn();return}H[k]=!H[k];if(k==='voice'&&H.voice)PP.voice=true;renderBar()});
   const h=$('#pphold');if(h){const dn=e=>{e.preventDefault();if(!PP.tilt)ppOpen()},up=e=>{e.preventDefault();if(!PP.tilt)ppClose()};h.addEventListener('pointerdown',dn);['pointerup','pointercancel','pointerleave'].forEach(k=>h.addEventListener(k,up));h.addEventListener('contextmenu',e=>e.preventDefault())}
-  $('#pptilt').onclick=()=>{if(PP.tilt){ppTiltOff();renderBar()}else ppTiltOn()};
-  $('#ppvoice').onclick=()=>{PP.voice=!PP.voice;renderBar()};
 }
 function renderBar(){document.body.classList.remove('shv');renderBar0();document.body.classList.toggle('ingame',G.phase==='order')}
 function renderBar0(){
