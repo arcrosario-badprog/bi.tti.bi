@@ -78,13 +78,13 @@ main{padding-bottom:150px}
  .hsplash .henter,.hsplash .hcourse{max-width:none!important;padding-block:9px!important}
  /* Bar: due colonne */
  .bar-grid{--bh:40px!important;display:grid!important;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);grid-auto-rows:min-content;column-gap:8px;row-gap:4px;padding:3px 0!important;height:100%;align-content:stretch}
- .bar-grid>.ticket.cmp{grid-column:2;grid-row:1;padding:4px 8px!important;margin:0!important}
- .bar-grid>.ticket.cmp svg{display:none}
+ .bar-grid .ticket.cmp{grid-column:2;grid-row:1;padding:4px 8px!important;margin:0!important}
+ .bar-grid .ticket.cmp svg{display:none}
  .bar-grid>.g-take{grid-column:2;grid-row:2}
  .bar-grid>.g-bsr{grid-column:2;grid-row:2}
- .bar-grid>.tools{grid-column:2;grid-row:3;max-height:none;overflow:auto;min-height:0}
- .bar-grid>.acts{grid-column:2;grid-row:4;padding:0!important;gap:6px!important}
- .bar-grid>.acts .btn{padding:8px 10px!important;font-size:13px!important}
+ .bar-grid .tools{grid-column:2;grid-row:3;max-height:none;overflow:auto;min-height:0}
+ .bar-grid .acts{grid-column:2;grid-row:4;padding:0!important;gap:6px!important}
+ .bar-grid .acts .btn{padding:8px 10px!important;font-size:13px!important}
  .bar-grid>.g-pourwrap{grid-column:1;grid-row:1/span 4;min-height:0!important;height:100%;flex-direction:column}
  .bar-grid>.g-under{grid-column:1;grid-row:5;grid-column:1/-1}
  .bar-grid .g-pourwrap .pour{min-height:0!important;flex:1 1 auto}
@@ -114,7 +114,26 @@ main{padding-bottom:150px}
  .dshelf [data-g]{padding:4px!important}.dshelf [data-g] svg{max-height:44px}
  .dshelf [data-g] small,.dshelf [data-g] .sub{display:none}
 }
-</style></head>
+</style><style id="land3">
+@media (orientation:landscape) and (max-height:520px){
+ .g-side{display:contents!important}
+ .bar-grid{display:grid!important;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr)!important;grid-template-rows:auto auto minmax(0,1fr) auto auto!important;height:100%!important;max-height:100%;overflow:hidden;align-content:stretch!important}
+ .bar-grid>.g-pourwrap{grid-column:1!important;grid-row:1/span 4!important;min-height:0!important;max-height:100%;overflow:hidden;height:auto!important}
+ .bar-grid>.g-shelves{display:block!important;grid-column:2!important;grid-row:2!important;min-height:0!important;height:auto!important;max-height:104px;overflow:hidden}
+ .bar-grid>.g-take,.bar-grid>.g-bsr{display:none!important}
+ .bar-grid>.g-under{grid-column:1/-1!important;grid-row:5!important;min-height:0}
+ #v-bar .bar-grid .tools{grid-column:2!important;grid-row:3!important;min-height:0!important;height:100%!important;max-height:100%!important;overflow:auto!important;box-sizing:border-box}
+ .bar-grid>.g-shelves{max-height:92px!important}
+ #v-bar .bar-grid .tools{contain:paint;display:flex!important;flex-direction:column}
+ #v-bar .bar-grid .tools>*{min-height:0;flex:0 0 auto}
+ #v-bar .bar-grid .tools>.tp.on{flex:1 1 0!important;height:auto!important;max-height:none!important;overflow:hidden}
+ #v-bar .bar-grid .tools .hs{height:100%!important;max-height:100%!important;overflow:auto!important}
+ #v-bar .bar-grid .tools .dshelf,.bar-grid>.tools [data-pane],.bar-grid>.tools .pane{overflow:auto}
+ .bar-grid .acts{grid-column:2!important;grid-row:4!important}
+ #v-bar{overflow:hidden}
+}
+</style>
+</head>
 <body>
 <div class="wrap">
 <header class="top"><h1 id="toptitle" class="logo" style="cursor:pointer" title="Torna alla Home">bi<i>.</i>tti<i>.</i>bi<i>.</i></h1><div class="topr"><button type="button" class="skinbtn gearbtn" id="gearbtn" aria-label="Impostazioni">⚙</button><button type="button" class="skinbtn" id="skinbtn" aria-label="Cambia tema">🎨 Tema</button><p class="mono" id="topnote">90 ricette</p></div></header>
@@ -2188,7 +2207,8 @@ select.fsel{display:none!important}
  .takeb small{font:600 11px var(--body);opacity:.8;line-height:1.1}
  .takeb:active{transform:scale(.98)}
  .takeb.lhint{outline:3px solid #fff!important}
- .bar-grid>.g-shelves{display:none!important}
+ .bar-grid>.g-shelves{display:block!important;grid-column:2!important;grid-row:2!important;min-height:0!important;height:auto!important;max-height:104px;overflow:hidden}
+ .bar-grid>.g-take,.bar-grid>.g-bsr{display:none!important}
  body.shv .bar-grid>.g-shelves{display:flex!important;flex-direction:column;position:fixed;inset:0;z-index:80;background:var(--bg)!important;border:0!important;border-radius:0!important;box-shadow:none!important;padding:10px 10px 12px;height:auto!important;max-height:none!important;overflow:hidden!important;gap:8px;grid-row:auto!important}
  body.shv .shhead{display:flex;align-items:center;justify-content:space-between;gap:8px}
  body.shv .shhead b{font:700 20px var(--display);text-shadow:0 0 14px #FFC85788}
