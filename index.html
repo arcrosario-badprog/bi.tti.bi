@@ -1590,12 +1590,18 @@ async function cloudOpen(msg){
     $('#cgo',ov).onclick=async()=>{const em=$('#ce',ov).value.trim(),pw=$('#cp',ov).value,nm=$('#cn',ov).value.trim();if(!em||pw.length<6){cloudOpen('Inserisci email e una password di almeno 6 caratteri');return}
       if(mode==='up'&&!nm){cloudOpen('Scrivi il tuo nome');return}
       const bt=$('#cgo',ov);bt.disabled=true;bt.textContent='Un attimo…';
-      try{if(mode==='up')await sbSignUp(em,pw,nm,role);else await sbSignIn(em,pw);await sbSync();cloudOpen('Fatto: sei dentro e i progressi sono sincronizzati')}catch(e){cloudOpen(e.message==='Failed to fetch'?'Nessuna connessione':e.message)}};
+      try{if(mode==='up')await sbSignUp(em,pw,nm,role);else await sbSignIn(em,pw);const me0=await sbMe();if(me0){await sbSync();cloudOpen('Fatto: sei dentro e i progressi sono sincronizzati')}else cloudOpen()}catch(e){cloudOpen(e.message==='Failed to fetch'?'Nessuna connessione':e.message)}};
     return}
   ov.innerHTML=`<div class="pbox">${head}<p class="mono" style="margin:8px 0">Carico…</p></div>`;$('#cback',ov).onclick=()=>profOpen();
   let me=null;try{me=await sbMe()}catch(e){}
   const s=SBS.get();if(!s){cloudOpen();return}
-  if(!me){ov.innerHTML=`<div class="pbox">${head}${note(msg)}<p class="mono">Account ${esc(s.email)}: profilo non trovato.</p><button class="btn" id="cout" style="width:100%">Esci dall'account</button></div>`;$('#cback',ov).onclick=()=>profOpen();$('#cout',ov).onclick=()=>{sbOut();cloudOpen()};return}
+  if(!me){ov.innerHTML=`<div class="pbox">${head}${note(msg)}<p class="mono" style="margin:8px 0">Account ${esc(s.email)}: completa il profilo.</p>
+    <label class="mono" for="cn2" style="display:block">Nome</label><input id="cn2" class="search" maxlength="20" value="${esc(profCur().name==='Ospite'?'':profCur().name)}">
+    <div class="seg" role="group" id="crole2" style="margin-top:8px"><button type="button" class="segb" data-k="student" aria-pressed="true">Sono un allievo</button><button type="button" class="segb" data-k="teacher" aria-pressed="false">Sono un insegnante</button></div>
+    <button class="btn primary" id="csave2" style="width:100%;margin-top:12px">Salva</button><button class="btn ghost" id="cout" style="width:100%;margin-top:8px">Esci dall'account</button></div>`;
+    let role2='student';$$('#crole2 .segb',ov).forEach(x=>x.onclick=()=>{role2=x.dataset.k;$$('#crole2 .segb',ov).forEach(y=>y.setAttribute('aria-pressed',y===x))});
+    $('#cback',ov).onclick=()=>profOpen();$('#cout',ov).onclick=()=>{sbOut();cloudOpen()};
+    $('#csave2',ov).onclick=async()=>{const nm=$('#cn2',ov).value.trim();if(!nm){$('#cn2',ov).focus();return}try{await sbReq('/rest/v1/profiles',{method:'POST',prefer:'return=minimal',body:{id:s.uid,name:nm,role:role2,avatar:avStr(profCur()),school:profCur().school||''}});await sbSync();cloudOpen('Profilo creato')}catch(e){cloudOpen(e.message)}};return}
   let classes=[];try{classes=await sbReq('/rest/v1/classes?select=id,name,code,teacher_id&order=created_at.desc')}catch(e){}
   const mine=classes.filter(c=>c.teacher_id===s.uid),joined=classes.filter(c=>c.teacher_id!==s.uid);
   ov.innerHTML=`<div class="pbox">${head}${note(msg)}
