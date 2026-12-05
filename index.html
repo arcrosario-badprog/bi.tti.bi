@@ -154,7 +154,27 @@ main{padding-bottom:150px}
 .ppdoses{display:grid;grid-template-columns:1fr 1fr;gap:8px}.ppd{display:flex;flex-direction:column;gap:2px;padding:14px 8px!important;font-size:18px!important}.ppd small{font:500 11px var(--mono);opacity:.75}
 .ppdosebar{display:flex;gap:5px;margin:8px 0 2px;flex-wrap:wrap}.ppc{flex:1;min-width:38px;padding:7px 2px;border-radius:10px;border:1.5px solid var(--line);background:transparent;color:var(--ink);font:700 13px var(--mono)}.ppc[aria-pressed=true]{background:var(--cy,#2DE2D3);color:#0C0E1A;border-color:transparent}
 .ppopts{flex-wrap:wrap}.pph{flex:1 1 30%;padding:9px 4px!important;font-size:12px!important}.pph[aria-pressed=true]{background:var(--cy,#2DE2D3)!important;color:#0C0E1A!important}
-</style><style id="bkc">.bkcat{grid-column:1/-1;margin:14px 0 4px;font:800 15px var(--display);letter-spacing:.04em;text-transform:uppercase;color:var(--pk,#FF3D8B)}#bkc{flex-wrap:wrap}#bkc .segb{flex:1 1 auto}</style></head>
+</style><style id="bkc">.bkcat{grid-column:1/-1;margin:14px 0 4px;font:800 15px var(--display);letter-spacing:.04em;text-transform:uppercase;color:var(--pk,#FF3D8B)}#bkc{flex-wrap:wrap}#bkc .segb{flex:1 1 auto}</style><style id="profcss">
+.hprof{display:flex;align-items:center;gap:10px;margin:6px auto 2px;padding:8px 16px 8px 10px;border-radius:999px;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);font:inherit;text-align:left;cursor:pointer}
+.hprof b{display:block;font:700 14px var(--body)}.hprof small,.pmain small{display:block;font:500 11px var(--mono);opacity:.75;margin-top:1px}
+.hpav{display:inline-flex;align-items:center;justify-content:center;width:38px;height:38px;border-radius:50%;background:rgba(255,255,255,.08);font-size:22px;flex:none}
+#profov{position:fixed;inset:0;z-index:9999;background:rgba(5,6,16,.82);display:flex;align-items:center;justify-content:center;padding:14px;overflow:auto}#profov[hidden]{display:none}
+.pbox{width:min(460px,100%);max-height:100%;overflow:auto;background:var(--surface);color:var(--ink);border:1.5px solid var(--line);border-radius:18px;padding:16px;box-shadow:0 20px 60px #000a}
+.prow{display:flex;align-items:center;gap:6px;margin-bottom:8px;border:1.5px solid var(--line);border-radius:14px;padding:4px}.prow.on{border-color:var(--cy,#2DE2D3);box-shadow:0 0 0 1px var(--cy,#2DE2D3) inset}
+.pmain{flex:1;min-width:0;display:flex;align-items:center;gap:10px;background:none;border:0;color:inherit;font:inherit;text-align:left;padding:6px;cursor:pointer}.pmain b{display:block;font:700 15px var(--body)}
+.pedit,.pdel{border:0;background:none;color:inherit;font-size:18px;padding:8px;cursor:pointer;opacity:.8}.pdel.arm{background:#FF4D6D;color:#fff;border-radius:10px;font-size:12px;font-weight:700;opacity:1}
+.pavs{display:flex;flex-wrap:wrap;gap:6px}.pav{width:44px;height:44px;border-radius:12px;border:1.5px solid var(--line);background:none;font-size:22px;cursor:pointer}.pav[aria-pressed=true]{border-color:var(--cy,#2DE2D3);background:rgba(45,226,211,.18)}
+@media (orientation:landscape) and (max-height:520px){.hprof{padding:5px 14px 5px 8px}.hpav{width:30px;height:30px;font-size:18px}}
+</style>
+<style id="cloudcss">
+.cmsg{margin:8px 0;padding:8px 10px;border-radius:10px;background:rgba(45,226,211,.14);border:1px solid var(--cy,#2DE2D3);font:600 13px var(--body)}
+.cbh{margin:16px 0 6px;font:800 14px var(--display);letter-spacing:.04em;text-transform:uppercase;color:var(--pk,#FF3D8B)}
+.crow{border:1.5px solid var(--line);border-radius:12px;padding:4px;margin-bottom:6px}.crow>b{display:block;padding:8px}
+.cview{display:block;width:100%;text-align:left;background:none;border:0;color:inherit;font:inherit;padding:8px;cursor:pointer}.cview small{display:block;font:500 11px var(--mono);opacity:.8}.ccode{font-weight:800;letter-spacing:.12em;color:var(--cy,#2DE2D3)}
+.ctab{width:100%;border-collapse:collapse;font:500 13px var(--body)}.ctab th{font:700 10px var(--mono);text-align:left;opacity:.7;text-transform:uppercase;padding:4px}.ctab td{padding:6px 4px;border-top:1px solid var(--line)}
+.hcloud{width:100%;margin-top:6px}
+</style>
+</head>
 <body>
 <div class="wrap">
 <header class="top"><h1 id="toptitle" class="logo" style="cursor:pointer" title="Torna alla Home">bi<i>.</i>tti<i>.</i>bi<i>.</i></h1><div class="topr"><button type="button" class="skinbtn gearbtn" id="gearbtn" aria-label="Impostazioni">⚙</button><button type="button" class="skinbtn" id="skinbtn" aria-label="Cambia tema">🎨 Tema</button><p class="mono" id="topnote">90 ricette</p></div></header>
@@ -662,7 +682,9 @@ const stepTxt=c=>`<b>1 · Bicchiere</b> ${GLASSES[c.glass].n}<br><b>2 · Prepara
 /* ---------- utilità ---------- */
 const $=(s,r=document)=>r.querySelector(s);
 const $$=(s,r=document)=>[...r.querySelectorAll(s)];
-const store={get(k,d){try{const v=localStorage.getItem('bancoiba.'+k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem('bancoiba.'+k,JSON.stringify(v))}catch(e){}}};
+const PROF=(()=>{let l=[];try{l=JSON.parse(localStorage.getItem('bancoiba.profiles')||'[]')}catch(e){}if(!Array.isArray(l)||!l.length){l=[{id:'p1',name:'Ospite',av:'🍸',school:''}];try{localStorage.setItem('bancoiba.profiles',JSON.stringify(l))}catch(e){}}let a='p1';try{a=localStorage.getItem('bancoiba.active')||'p1'}catch(e){}if(!l.find(x=>x.id===a))a=l[0].id;return{list:l,active:a}})();
+const GLOB=['skin','snd','units'];const kpre=id=>id==='p1'?'bancoiba.':'bancoiba.u.'+id+'.';
+const store={get(k,d){try{const v=localStorage.getItem((GLOB.includes(k)?'bancoiba.':kpre(PROF.active))+k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem((GLOB.includes(k)?'bancoiba.':kpre(PROF.active))+k,JSON.stringify(v))}catch(e){}if(!GLOB.includes(k)){try{sbSchedule()}catch(e){}}}};
 const UNIT=7.5;
 const NONALC=new Set();
 const snap=x=>Math.round(x/UNIT)*UNIT;
@@ -1448,14 +1470,125 @@ function applyUnits(u){UNITS=u;store.set('units',u);renderStudy();renderBook();i
 function applyAudio(on){SND=on;store.set('snd',on);const b=$('#snd');if(b)b.textContent=on?'🔊':'🔈';if(on){try{say('bubble')}catch(e){}}renderHome()}
 const HS={set:false,prev:'study'};
 function openSet(){HS.set=true;show('home')}
+/* ---------- profili (su questo dispositivo) ---------- */
+const PK=['dsel','best','bestquiz','bestrush','bestdisco','box','pourbest','smode','sortk'];
+const AVS=['🍸','🍹','🥃','🍋','🧊','🍾','🎩','🔥','⭐','🌿'];
+function profSave(){try{localStorage.setItem('bancoiba.profiles',JSON.stringify(PROF.list))}catch(e){}}
+function profSwitch(id){try{localStorage.setItem('bancoiba.active',id)}catch(e){}location.reload()}
+function profRaw(id,k,d){try{const v=localStorage.getItem(kpre(id)+k);return v?JSON.parse(v):d}catch(e){return d}}
+function profStats(id){const b=profRaw(id,'box',{});return{learned:CK.filter(c=>(b[c.id]||1)>=4).length,rush:profRaw(id,'bestrush',0),disco:profRaw(id,'bestdisco',0)}}
+const profCur=()=>PROF.list.find(x=>x.id===PROF.active)||PROF.list[0];
+function profChip(){const p=profCur();return `<button type="button" class="hprof" id="hprof"><span class="hpav">${p.av}</span><span><b>${p.name}</b><small>${p.school?p.school:p.name==='Ospite'?'crea il tuo profilo':'cambia profilo'}</small></span></button>`}
+function profOpen(editId){
+  let ov=document.getElementById('profov');if(!ov){ov=document.createElement('div');ov.id='profov';ov.setAttribute('role','dialog');ov.setAttribute('aria-label','Profili');document.body.appendChild(ov)}
+  ov.hidden=false;const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+  const ed=editId?(editId==='new'?{id:'',name:'',av:AVS[0],school:''}:PROF.list.find(x=>x.id===editId)):null;
+  if(ed){
+    ov.innerHTML=`<div class="pbox"><h2 class="name" style="font-size:30px;margin:0 0 8px">${editId==='new'?'Nuovo profilo':'Modifica profilo'}</h2>
+    <label class="mono" for="pn">Nome</label><input id="pn" class="search" maxlength="20" value="${esc(ed.name==='Ospite'&&editId!=='new'?'':ed.name)}" placeholder="es. Rosario" autocomplete="off">
+    <label class="mono" for="ps" style="margin-top:10px;display:block">Scuola o corso (facoltativo)</label><input id="ps" class="search" maxlength="30" value="${esc(ed.school)}" placeholder="es. BBA, corso del giovedì" autocomplete="off">
+    <p class="mono" style="margin:10px 0 4px">Icona</p><div class="pavs">${AVS.map(a=>`<button type="button" class="pav" data-a="${a}" aria-pressed="${a===ed.av}">${a}</button>`).join('')}</div>
+    <div style="display:flex;gap:8px;margin-top:14px"><button class="btn primary" id="psave" style="flex:1">Salva</button><button class="btn ghost" id="pback" style="flex:1">Indietro</button></div></div>`;
+    let av=ed.av;$$('.pav',ov).forEach(b=>b.onclick=()=>{av=b.dataset.a;$$('.pav',ov).forEach(x=>x.setAttribute('aria-pressed',x===b))});
+    $('#pback',ov).onclick=()=>profOpen();
+    $('#psave',ov).onclick=()=>{const n=$('#pn',ov).value.trim();if(!n){$('#pn',ov).focus();return}const sc=$('#ps',ov).value.trim();
+      if(editId==='new'){const id='u'+Date.now().toString(36);PROF.list.push({id,name:n,av,school:sc});profSave();profSwitch(id)}
+      else{ed.name=n;ed.av=av;ed.school=sc;profSave();profOpen();const h=document.getElementById('hprof');if(h)h.outerHTML=profChip(),bindProf()}};
+    return}
+  ov.innerHTML=`<div class="pbox"><div style="display:flex;justify-content:space-between;align-items:center"><h2 class="name" style="font-size:30px;margin:0">Chi sei?</h2><button class="btn ghost" id="pclose" style="padding:6px 12px">Chiudi</button></div>
+  <p class="mono" style="margin:6px 0 10px">I profili restano su questo dispositivo: ognuno ha i suoi progressi e i suoi record.</p>
+  <div class="plist">${PROF.list.map(p=>{const s=profStats(p.id);return `<div class="prow ${p.id===PROF.active?'on':''}"><button type="button" class="pmain" data-id="${p.id}"><span class="hpav">${p.av}</span><span><b>${esc(p.name)}</b><small>${p.school?esc(p.school)+' · ':''}imparati ${s.learned}/${CK.length} · rush ${s.rush}${s.disco?' · disco '+s.disco:''}</small></span></button><button type="button" class="pedit" data-e="${p.id}" aria-label="Modifica">✎</button>${PROF.list.length>1?`<button type="button" class="pdel" data-x="${p.id}" aria-label="Elimina">🗑</button>`:''}</div>`}).join('')}</div>
+  <button class="btn primary" id="pnew" style="width:100%;margin-top:10px">+ Nuovo profilo</button>${sbOn()?`<button class="btn hcloud" id="pcloud">☁ Account e classi${SBS.get()?' · '+SBS.get().email:''}</button>`:''}</div>`;
+  $('#pclose',ov).onclick=()=>{ov.hidden=true};
+  $('#pnew',ov).onclick=()=>profOpen('new');const pc=$('#pcloud',ov);if(pc)pc.onclick=()=>cloudOpen();
+  $$('.pmain',ov).forEach(b=>b.onclick=()=>{if(b.dataset.id===PROF.active){ov.hidden=true}else profSwitch(b.dataset.id)});
+  $$('.pedit',ov).forEach(b=>b.onclick=()=>profOpen(b.dataset.e));
+  $$('.pdel',ov).forEach(b=>b.onclick=()=>{if(b.dataset.arm!=='1'){b.dataset.arm='1';b.textContent='Sicuro?';b.classList.add('arm');setTimeout(()=>{b.dataset.arm='';b.textContent='🗑';b.classList.remove('arm')},3000);return}
+    const id=b.dataset.x;try{PK.forEach(k=>localStorage.removeItem(kpre(id)+k))}catch(e){}PROF.list=PROF.list.filter(x=>x.id!==id);profSave();if(id===PROF.active){profSwitch(PROF.list[0].id)}else profOpen()})}
+/* ---------- account online e classi (Supabase) ---------- */
+const SBC={url:'https://fowihynuozzejmzqwaye.supabase.co',key:'sb_publishable_YSJqWxWFe9lVsjwJeFQnRg_nusPApdM'};
+const sbOn=()=>!!(SBC.url&&SBC.key);
+const SBS={get(){try{return JSON.parse(localStorage.getItem('bancoiba.sb')||'null')}catch(e){return null}},set(v){try{v?localStorage.setItem('bancoiba.sb',JSON.stringify(v)):localStorage.removeItem('bancoiba.sb')}catch(e){}}};
+async function sbReq(path,o={}){const ses=SBS.get();const h={apikey:SBC.key,'Content-Type':'application/json'};
+  if(!o.anon&&ses){if(ses.exp&&Date.now()>ses.exp-60000&&ses.rt&&!o.noref){await sbRefresh();}const s2=SBS.get();if(s2)h.Authorization='Bearer '+s2.at}
+  if(o.prefer)h.Prefer=o.prefer;
+  const r=await fetch(SBC.url+path,{method:o.method||'GET',headers:h,body:o.body?JSON.stringify(o.body):undefined});
+  let j=null;try{j=await r.json()}catch(e){}
+  if(!r.ok)throw new Error((j&&(j.msg||j.message||j.error_description||j.error))||('Errore '+r.status));return j}
+async function sbRefresh(){const s=SBS.get();if(!s||!s.rt)return;try{const j=await sbReq('/auth/v1/token?grant_type=refresh_token',{method:'POST',body:{refresh_token:s.rt},anon:true,noref:true});SBS.set({at:j.access_token,rt:j.refresh_token,exp:Date.now()+j.expires_in*1000,uid:j.user.id,email:j.user.email})}catch(e){SBS.set(null)}}
+function sbSession(j){SBS.set({at:j.access_token,rt:j.refresh_token,exp:Date.now()+j.expires_in*1000,uid:j.user.id,email:j.user.email})}
+async function sbSignUp(email,pw,name,role){const j=await sbReq('/auth/v1/signup',{method:'POST',body:{email,password:pw},anon:true});
+  if(!j.access_token)throw new Error('Controlla la mail per confermare l\'account, poi accedi');
+  sbSession(j);await sbReq('/rest/v1/profiles',{method:'POST',body:{id:j.user.id,name,role,avatar:profCur().av,school:profCur().school||''},prefer:'return=minimal'});return j}
+async function sbSignIn(email,pw){const j=await sbReq('/auth/v1/token?grant_type=password',{method:'POST',body:{email,password:pw},anon:true});sbSession(j);return j}
+const sbOut=()=>SBS.set(null);
+async function sbMe(){const s=SBS.get();if(!s)return null;const r=await sbReq('/rest/v1/profiles?id=eq.'+s.uid+'&select=*');return r[0]||null}
+/* sincronizzazione progressi */
+function pgData(){const o={};PK.forEach(k=>{const v=store.get(k,undefined);if(v!==undefined)o[k]=v});return o}
+function pgMerge(a,b){const o={...a};
+  Object.keys(b||{}).forEach(k=>{const x=a[k],y=b[k];if(x===undefined)o[k]=y;else if(k==='box'){o.box={...y,...x};Object.keys(y).forEach(id=>{o.box[id]=Math.max(x[id]||0,y[id]||0)})}else if(typeof x==='number'&&typeof y==='number')o[k]=Math.max(x,y)});return o}
+async function sbPush(){const s=SBS.get();if(!s||!sbOn())return;const d=pgData(),b=d.box||{};
+  await sbReq('/rest/v1/progress',{method:'POST',prefer:'resolution=merge-duplicates,return=minimal',body:{user_id:s.uid,data:d,learned:CK.filter(c=>(b[c.id]||1)>=4).length,best_rush:d.bestrush||0,best_disco:d.bestdisco||0,pour_best:d.pourbest||0,updated_at:new Date().toISOString()}})}
+async function sbSync(){const s=SBS.get();if(!s)return;const r=await sbReq('/rest/v1/progress?user_id=eq.'+s.uid+'&select=data');const cloud=r[0]?r[0].data:{};const m=pgMerge(pgData(),cloud);
+  Object.keys(m).forEach(k=>{try{localStorage.setItem(kpre(PROF.active)+k,JSON.stringify(m[k]))}catch(e){}});await sbPush()}
+let sbT=0;function sbSchedule(){if(!sbOn()||!SBS.get())return;clearTimeout(sbT);sbT=setTimeout(()=>{sbPush().catch(()=>{})},4000)}
+/* interfaccia */
+async function cloudOpen(msg){
+  const ov=document.getElementById('profov');if(!ov)return;ov.hidden=false;const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+  const head=`<div style="display:flex;justify-content:space-between;align-items:center"><h2 class="name" style="font-size:28px;margin:0">Account e classi</h2><button class="btn ghost" id="cback" style="padding:6px 12px">Indietro</button></div>`;
+  const note=m=>m?`<p class="cmsg">${esc(m)}</p>`:'';
+  if(!SBS.get()){
+    ov.innerHTML=`<div class="pbox">${head}<p class="mono" style="margin:6px 0 10px">Con un account i progressi vanno su ogni dispositivo e l'insegnante può vederli.</p>${note(msg)}
+    <div class="seg" role="group" id="cmode"><button type="button" class="segb" data-k="in" aria-pressed="true">Accedi</button><button type="button" class="segb" data-k="up" aria-pressed="false">Registrati</button></div>
+    <div id="cup" hidden><label class="mono" for="cn" style="display:block;margin-top:10px">Nome</label><input id="cn" class="search" maxlength="20" value="${esc(profCur().name==='Ospite'?'':profCur().name)}" autocomplete="name">
+    <div class="seg" role="group" id="crole" style="margin-top:8px"><button type="button" class="segb" data-k="student" aria-pressed="true">Sono un allievo</button><button type="button" class="segb" data-k="teacher" aria-pressed="false">Sono un insegnante</button></div></div>
+    <label class="mono" for="ce" style="display:block;margin-top:10px">Email</label><input id="ce" class="search" type="email" autocomplete="email">
+    <label class="mono" for="cp" style="display:block;margin-top:10px">Password (almeno 6 caratteri)</label><input id="cp" class="search" type="password" autocomplete="current-password">
+    <button class="btn primary" id="cgo" style="width:100%;margin-top:12px">Accedi</button></div>`;
+    let mode='in',role='student';
+    $$('#cmode .segb',ov).forEach(b=>b.onclick=()=>{mode=b.dataset.k;$$('#cmode .segb',ov).forEach(x=>x.setAttribute('aria-pressed',x===b));$('#cup',ov).hidden=mode==='in';$('#cgo',ov).textContent=mode==='in'?'Accedi':'Crea account'});
+    $$('#crole .segb',ov).forEach(b=>b.onclick=()=>{role=b.dataset.k;$$('#crole .segb',ov).forEach(x=>x.setAttribute('aria-pressed',x===b))});
+    $('#cback',ov).onclick=()=>profOpen();
+    $('#cgo',ov).onclick=async()=>{const em=$('#ce',ov).value.trim(),pw=$('#cp',ov).value,nm=$('#cn',ov).value.trim();if(!em||pw.length<6){cloudOpen('Inserisci email e una password di almeno 6 caratteri');return}
+      if(mode==='up'&&!nm){cloudOpen('Scrivi il tuo nome');return}
+      const bt=$('#cgo',ov);bt.disabled=true;bt.textContent='Un attimo…';
+      try{if(mode==='up')await sbSignUp(em,pw,nm,role);else await sbSignIn(em,pw);await sbSync();cloudOpen('Fatto: sei dentro e i progressi sono sincronizzati')}catch(e){cloudOpen(e.message==='Failed to fetch'?'Nessuna connessione':e.message)}};
+    return}
+  ov.innerHTML=`<div class="pbox">${head}<p class="mono" style="margin:8px 0">Carico…</p></div>`;$('#cback',ov).onclick=()=>profOpen();
+  let me=null;try{me=await sbMe()}catch(e){}
+  const s=SBS.get();if(!s){cloudOpen();return}
+  if(!me){ov.innerHTML=`<div class="pbox">${head}${note(msg)}<p class="mono">Account ${esc(s.email)}: profilo non trovato.</p><button class="btn" id="cout" style="width:100%">Esci dall'account</button></div>`;$('#cback',ov).onclick=()=>profOpen();$('#cout',ov).onclick=()=>{sbOut();cloudOpen()};return}
+  let classes=[];try{classes=await sbReq('/rest/v1/classes?select=id,name,code,teacher_id&order=created_at.desc')}catch(e){}
+  const mine=classes.filter(c=>c.teacher_id===s.uid),joined=classes.filter(c=>c.teacher_id!==s.uid);
+  ov.innerHTML=`<div class="pbox">${head}${note(msg)}
+  <p style="margin:8px 0 2px"><b>${esc(me.name)}</b> · ${me.role==='teacher'?'insegnante':'allievo'}</p><p class="mono" style="margin:0 0 8px">${esc(s.email)}</p>
+  <div style="display:flex;gap:8px"><button class="btn" id="csync" style="flex:1">☁ Sincronizza ora</button><button class="btn ghost" id="cout" style="flex:1">Esci</button></div>
+  ${me.role==='teacher'?`<h3 class="cbh">Le mie classi</h3>${mine.length?mine.map(c=>`<div class="crow"><button type="button" class="cview" data-c="${c.id}" data-n="${esc(c.name)}"><b>${esc(c.name)}</b><small>codice <span class="ccode">${esc(c.code)}</span></small></button></div>`).join(''):'<p class="mono">Nessuna classe: creane una.</p>'}
+   <div style="display:flex;gap:6px;margin-top:8px"><input id="cnn" class="search" maxlength="30" placeholder="Nome classe (es. BBA ottobre)" style="flex:1"><button class="btn primary" id="cnew">Crea</button></div><div id="cstud"></div>`
+   :`<h3 class="cbh">Le mie classi</h3>${joined.length?joined.map(c=>`<div class="crow"><b>${esc(c.name)}</b></div>`).join(''):'<p class="mono">Non sei in nessuna classe.</p>'}
+   <div style="display:flex;gap:6px;margin-top:8px"><input id="ccode" class="search" maxlength="12" placeholder="Codice classe" style="flex:1;text-transform:uppercase"><button class="btn primary" id="cjoin">Entra</button></div>`}</div>`;
+  $('#cback',ov).onclick=()=>profOpen();
+  $('#cout',ov).onclick=()=>{sbOut();cloudOpen('Sei uscito')};
+  $('#csync',ov).onclick=async()=>{try{await sbSync();cloudOpen('Sincronizzato')}catch(e){cloudOpen(e.message)}};
+  const j=$('#cjoin',ov);if(j)j.onclick=async()=>{const c=$('#ccode',ov).value.trim();if(!c)return;try{const n=await sbReq('/rest/v1/rpc/join_class',{method:'POST',body:{p_code:c}});await sbPush();cloudOpen('Sei entrato in: '+n)}catch(e){cloudOpen(e.message.includes('Codice')?'Codice non valido':e.message)}};
+  const cn=$('#cnew',ov);if(cn)cn.onclick=async()=>{const n=$('#cnn',ov).value.trim();if(!n)return;const code=Math.random().toString(36).slice(2,8).toUpperCase();try{await sbReq('/rest/v1/classes',{method:'POST',prefer:'return=minimal',body:{name:n,code,teacher_id:s.uid}});cloudOpen('Classe creata: codice '+code)}catch(e){cloudOpen(e.message)}};
+  $$('.cview',ov).forEach(b=>b.onclick=async()=>{const box=$('#cstud',ov);box.innerHTML='<p class="mono">Carico gli allievi…</p>';
+    try{const mem=await sbReq('/rest/v1/members?class_id=eq.'+b.dataset.c+'&select=user_id,profiles(name,avatar)');
+      const ids=mem.map(m=>m.user_id);const pr=ids.length?await sbReq('/rest/v1/progress?user_id=in.('+ids.join(',')+')&select=user_id,learned,best_rush,best_disco,pour_best,updated_at'):[];
+      const pm={};pr.forEach(p=>pm[p.user_id]=p);
+      box.innerHTML=`<h3 class="cbh">${esc(b.dataset.n)} · ${mem.length} allievi</h3>`+(mem.length?`<table class="ctab"><tr><th>Allievo</th><th>Imparati</th><th>Rush</th><th>Disco</th><th>Ultimo accesso</th></tr>${mem.sort((a,c)=>((pm[c.user_id]||{}).learned||0)-((pm[a.user_id]||{}).learned||0)).map(m=>{const p=pm[m.user_id]||{};return `<tr><td>${esc((m.profiles&&m.profiles.avatar)||'')} ${esc((m.profiles&&m.profiles.name)||'?')}</td><td><b>${p.learned||0}</b>/${CK.length}</td><td>${p.best_rush||0}</td><td>${p.best_disco||0}</td><td>${p.updated_at?new Date(p.updated_at).toLocaleDateString('it-IT'):'—'}</td></tr>`}).join('')}</table>`:'<p class="mono">Ancora nessun allievo: dai loro il codice.</p>')}
+    catch(e){box.innerHTML='<p class="cmsg">'+esc(e.message)+'</p>'}});
+}
+
+function bindProf(){const h=document.getElementById('hprof');if(h)h.onclick=()=>profOpen()}
 function renderHome(){const el=$('#v-home');if(!el)return;
  const seg=(id,opts,cur)=>`<div class="seg" role="group" data-seg="${id}">${opts.map(([k,t])=>`<button type="button" class="segb" data-k="${k}" aria-pressed="${k===cur}">${t}</button>`).join('')}</div>`;
  if(!HS.set){
   el.innerHTML=`<button type="button" class="gearbig" id="hgear" aria-label="Impostazioni"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button>
   <div class="hsplash"><h1 class="htitle logo"><span>bi<i>.</i>tti<i>.</i>bi<i>.</i></span></h1><p class="htag">be the best<em class="bt2">(bartender)</em></p><p class="hsub">Impara a memoria le 90 ricette IBA 2021</p>
-  <button type="button" class="btn primary henter" id="henter">Entra</button>
+  ${profChip()}<button type="button" class="btn primary henter" id="henter">Entra</button>
   <a class="btn hcourse" id="hcourse" href="https://www.google.com/search?q=corso+bartender+IBA+migliorarsi" target="_blank" rel="noopener">Trova il corso perfetto per migliorarti</a></div>`;
-  $('#henter').onclick=()=>show(HS.prev||'study');$('#hgear').onclick=()=>{HS.set=true;renderHome()};return}
+  $('#henter').onclick=()=>show(HS.prev||'study');bindProf();$('#hgear').onclick=()=>{HS.set=true;renderHome()};return}
  el.innerHTML=`<div class="hsetwrap"><div class="card sset"><div class="hsethd"><p class="mono" style="margin:0">Impostazioni</p><button type="button" class="btn primary" id="hback">Fatto</button></div>
    <div class="srow"><div class="sl"><b>Difficoltà</b><small>1 base · 5 esperto: i cocktail più famosi e semplici sono i primi. Vale per Bar, Rush e Studio</small></div>${lvSeg()}</div>
    <div class="srow"><div class="sl"><b>Audio</b><small>voce del battito e suoni</small></div>${seg('audio',[['on','Acceso'],['off','Spento']],SND?'on':'off')}</div>
