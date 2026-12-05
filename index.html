@@ -180,7 +180,28 @@ main{padding-bottom:150px}
 .frowe{display:flex;align-items:center;gap:6px;padding:4px 0;border-top:1px solid var(--line)}.frowe>span{flex:1;font:600 13px var(--body)}.frowe button{width:36px;height:34px;border-radius:10px;border:1.5px solid var(--line);background:none;color:inherit;font-size:16px;cursor:pointer}.frowe b{min-width:38px;text-align:center;font:600 12px var(--mono)}
 .fedit{max-height:34vh;overflow:auto;margin-top:6px}
 @media (orientation:landscape) and (max-height:520px){.fprev{width:70px;height:70px}.fedit{max-height:30vh}}
-</style><style>.tav{display:inline-block;width:24px;height:24px;vertical-align:middle;border-radius:50%;overflow:hidden}.tav svg{width:100%;height:100%}.tav .emo{font-size:16px}</style></head>
+</style><style>.tav{display:inline-block;width:24px;height:24px;vertical-align:middle;border-radius:50%;overflow:hidden}.tav svg{width:100%;height:100%}.tav .emo{font-size:16px}</style><style id="bookcss">
+.rc2{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:var(--surface);color:var(--ink);border:1.5px solid var(--line);border-radius:14px;padding:10px;margin-bottom:8px;font:inherit;cursor:pointer}
+.rc2 .rt{flex:1;min-width:0}.rc2 h3{margin:0;font:800 clamp(18px,5vw,22px)/1.1 var(--display)}.bdgs i{font-style:normal;font-size:18px;margin-left:2px}
+.bkhead{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px}
+.twbtn{display:inline-flex;align-items:center;gap:6px;padding:8px 14px;border-radius:999px;border:1.5px solid var(--cy,#2DE2D3);background:transparent;color:var(--cy,#2DE2D3);font:700 13px var(--body);cursor:pointer}
+.bkname{font-size:clamp(30px,9vw,44px)!important;margin:4px 0!important}
+.achs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:10px 0}
+.ach{display:flex;flex-direction:column;align-items:center;gap:2px;padding:10px 4px;border-radius:14px;border:1.5px dashed var(--line);background:transparent;color:var(--ink);font:inherit;opacity:.55;cursor:pointer}.ach.auto{cursor:default}
+.ach .ai{font-size:26px;filter:grayscale(1)}.ach b{font:700 12px var(--body)}.ach small{font:500 10px var(--mono);opacity:.8;text-align:center}
+.ach.on{opacity:1;border:1.5px solid var(--cy,#2DE2D3);background:rgba(45,226,211,.12)}.ach.on .ai{filter:none}
+.erow{border:1.5px solid var(--line);border-radius:12px;padding:8px;margin-bottom:6px;display:flex;flex-direction:column;gap:6px}
+.erow select,.erow input.exn{width:100%}.eline{display:flex;align-items:center;gap:8px}.eline .eq{flex:1;min-width:0}
+.etop{display:flex;align-items:center;gap:4px;font:600 12px var(--body);white-space:nowrap}.erm{width:36px;height:34px;border-radius:10px;border:1.5px solid var(--line);background:none;color:inherit;cursor:pointer}
+.egrid{display:grid;grid-template-columns:1fr;gap:8px;margin-top:8px}
+.egarn{display:flex;flex-wrap:wrap;gap:6px}.gchip{padding:6px 10px;border-radius:999px;border:1.5px solid var(--line);background:none;color:inherit;font:600 12px var(--body);cursor:pointer}.gchip[aria-pressed=true]{background:var(--cy,#2DE2D3);color:#0C0E1A;border-color:transparent}
+.cgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(64px,1fr));gap:8px}
+.ct{position:relative;display:flex;flex-direction:column;align-items:center;gap:2px;opacity:.4;filter:grayscale(1)}.ct.on{opacity:1;filter:none}
+.ct img,.ct svg{width:56px;height:70px;object-fit:cover;border-radius:12px;background:rgba(255,255,255,.06)}
+.ct small{font:600 9px/1.1 var(--body);text-align:center;max-width:64px}.cst{position:absolute;top:-4px;right:2px;font-size:18px;filter:drop-shadow(0 0 4px #FFC857)}
+@media (orientation:landscape) and (max-height:520px){.egrid{grid-template-columns:repeat(3,1fr)}}
+</style>
+</head>
 <body>
 <div class="wrap">
 <header class="top"><h1 id="toptitle" class="logo" style="cursor:pointer" title="Torna alla Home">bi<i>.</i>tti<i>.</i>bi<i>.</i></h1><div class="topr"><button type="button" class="skinbtn gearbtn" id="gearbtn" aria-label="Impostazioni">⚙</button><button type="button" class="skinbtn" id="skinbtn" aria-label="Cambia tema">🎨 Tema</button><p class="mono" id="topnote">90 ricette</p></div></header>
@@ -1248,26 +1269,100 @@ function renderStudy(){
 
 /* ---------- ricettario ---------- */
 let BKL=0;
-const BCATS=['The Unforgettables','Contemporary Classics','New Era'],BCN={'The Unforgettables':'The Unforgettables','Contemporary Classics':'Contemporary Classics','New Era':'New Era Drinks'};let BKC='';
+/* ---------- ricettario: traguardi, note, ricette proprie, twist ---------- */
+let ACH=store.get('ach',{}),NOTES=store.get('notes',{}),MINE=store.get('mine',[]),TWST=store.get('twists',[]);
+const achOf=id=>ACH[id]||{};
+function achToggle(id,k){const a={...achOf(id)};if(a[k])delete a[k];else a[k]=Date.now();ACH[id]=a;store.set('ach',ACH)}
+function achPerfect(id){const a={...achOf(id)};if(a.f)return false;a.f=Date.now();ACH[id]=a;store.set('ach',ACH);return true}
+const dIT=t=>new Date(t).toLocaleDateString('it-IT',{day:'numeric',month:'short'});
+const esc2=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const BCATS=['The Unforgettables','Contemporary Classics','New Era'],BCN={'The Unforgettables':'The Unforgettables','Contemporary Classics':'Contemporary Classics','New Era':'New Era Drinks'};
+let BKT='iba',BKC='',BKO=null,BKE=null,BKQ='';
+const recOf=(k,id)=>k==='mine'?MINE.find(x=>x.id===id):k==='twist'?TWST.find(x=>x.id===id):CK.find(x=>x.id===id);
+const itLine=it=>it.x?[it.x,it.q||'']:[ING[it.i].n,rline(it)];
+const bdg=id=>{const a=achOf(id);return (a.p?'<i title="Preparato">🍸</i>':'')+(a.d?'<i title="Bevuto">🥂</i>':'')+(a.f?'<i title="Perfetto">⭐</i>':'')};
+const TWI='<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11a8 8 0 0 1 14-4.5L20 9"/><path d="M20 4v5h-5"/><path d="M20 13a8 8 0 0 1-14 4.5L4 15"/><path d="M4 20v-5h5"/></svg>';
+const bkCard=(k,c,meta)=>`<button type="button" class="rc2" data-k="${k}" data-id="${c.id}">${k==='iba'&&PIC[c.id]?`<img class="rpic" src="${PIC[c.id]}" alt="" width="36" height="48" loading="lazy">`:''}<span class="rt"><h3>${esc2(c.n)}</h3><span class="mono">${meta}</span></span><span class="bdgs">${bdg(c.id)}</span></button>`;
+function bkDetail(el,k,c){
+  const a=achOf(c.id),meta=k==='iba'?`${GLASSES[c.glass].n} · ${BCN[c.cat]||c.cat}`:k==='mine'?`${GLASSES[c.glass].n} · Mia ricetta`:`${GLASSES[c.glass].n} · Twist di ${esc2(c.bn||'')}`;
+  el.innerHTML=`<div class="bkhead"><button type="button" class="btn ghost" id="bkback">← Indietro</button>${k!=='twist'?`<button type="button" class="twbtn" id="bktw" aria-label="Crea un twist di ${esc2(c.n)}">${TWI}<span>Twist</span></button>`:''}</div>
+  <h2 class="name bkname">${esc2(c.n)}</h2><p class="mono" style="margin:0 0 8px">${meta}</p>
+  ${k==='iba'&&PIC[c.id]?`<img class="rbig" src="${PIC[c.id]}" alt="${esc2(c.n)}">`:''}
+  ${k==='iba'?`<div class="achs"><button type="button" class="ach ${a.p?'on':''}" data-k="p"><span class="ai">🍸</span><b>Preparato</b><small>${a.p?dIT(a.p):'segnalo io'}</small></button><button type="button" class="ach ${a.d?'on':''}" data-k="d"><span class="ai">🥂</span><b>Bevuto</b><small>${a.d?dIT(a.d):'segnalo io'}</small></button><div class="ach auto ${a.f?'on':''}"><span class="ai">⭐</span><b>Perfetto</b><small>${a.f?dIT(a.f):"lo dà l'app"}</small></div></div>`:''}
+  <dl class="facts"><dt>1 · Bicchiere</dt><dd>${GLASSES[c.glass].n}</dd><dt>2 · Prepara in</dt><dd>${METHODS[c.method][0]}</dd></dl><p class="mono" style="margin:6px 0 4px">3 · Ingredienti, in ordine</p><ul class="recipe">${c.items.map(r=>{const [n,q]=itLine(r);return `<li><span>${esc2(n)}</span><b>${esc2(q)}</b></li>`}).join('')}</ul>
+  <dl class="facts"><dt>4 · Ghiaccio</dt><dd>${iceText(c)}</dd><dt>5 · Guarnizione</dt><dd>${garnText(c)}</dd></dl><p class="proc">${k==='iba'?c.proc:esc2(c.proc||'')}</p>
+  <label class="mono" for="bknote" style="display:block;margin:12px 0 4px">Le tue note</label><textarea id="bknote" class="search" rows="4" placeholder="Es. meno ghiaccio, il cliente lo vuole più amaro…">${esc2(NOTES[c.id]||'')}</textarea>
+  ${k!=='iba'?`<div style="display:flex;gap:8px;margin-top:10px"><button class="btn" id="bked" style="flex:1">Modifica</button><button class="btn ghost" id="bkdel" style="flex:1">Elimina</button></div>`:''}`;
+  $('#bkback',el).onclick=()=>{BKO=null;renderBook();window.scrollTo(0,0)};
+  $('#bknote',el).oninput=e=>{const v=e.target.value;if(v.trim())NOTES[c.id]=v;else delete NOTES[c.id];store.set('notes',NOTES)};
+  $$('.ach[data-k]',el).forEach(b=>b.onclick=()=>{achToggle(c.id,b.dataset.k);bkDetail(el,k,c)});
+  const tw=$('#bktw',el);if(tw)tw.onclick=()=>{BKE={kind:'twist',id:null,bn:c.n,...bkToForm(c,c.n+' twist')};renderBook();window.scrollTo(0,0)};
+  const ed=$('#bked',el);if(ed)ed.onclick=()=>{BKE={kind:k,id:c.id,bn:c.bn,...bkToForm(c,c.n)};renderBook();window.scrollTo(0,0)};
+  const dl=$('#bkdel',el);if(dl)dl.onclick=()=>{if(dl.dataset.arm!=='1'){dl.dataset.arm='1';dl.textContent='Sicuro? tocca ancora';setTimeout(()=>{dl.dataset.arm='';dl.textContent='Elimina'},3000);return}
+    if(k==='mine'){MINE=MINE.filter(x=>x.id!==c.id);store.set('mine',MINE)}else{TWST=TWST.filter(x=>x.id!==c.id);store.set('twists',TWST)}delete NOTES[c.id];store.set('notes',NOTES);BKO=null;renderBook();window.scrollTo(0,0)}}
+const bkToForm=(c,n)=>({n,glass:c.glass,method:c.method,gice:c.gice||'none',items:c.items.map(it=>it.x?{x:it.x,q:it.q||''}:{i:it.i,q:it.top?'':String(it.q),top:!!it.top}),garn:(c.garn||[]).map(s=>s[0]),proc:(c.proc||'').replace(/<[^>]*>/g,'')});
+function bkEditor(el){
+  const E=BKE,ings=Object.keys(ING).sort((a,b)=>(ING[a].g||'').localeCompare(ING[b].g||'')||ING[a].n.localeCompare(ING[b].n,'it'));
+  const grp={};ings.forEach(i=>(grp[ING[i].g||'Altro']=grp[ING[i].g||'Altro']||[]).push(i));
+  const opts=sel=>Object.keys(grp).map(g=>`<optgroup label="${esc2(g)}">${grp[g].map(i=>`<option value="${i}" ${sel===i?'selected':''}>${esc2(ING[i].n)}</option>`).join('')}</optgroup>`).join('')+`<option value="__x" ${sel==='__x'?'selected':''}>Altro (scrivi tu)…</option>`;
+  const unit=r=>r.x!==undefined?'quantità (es. 15 ml)':(ING[r.i]&&ING[r.i].t==='n'?ING[r.i].u[1]:'ml');
+  const title=E.kind==='twist'?(E.id?'Modifica twist':'Nuovo twist di '+esc2(E.bn)):E.id?'Modifica ricetta':'Nuova ricetta';
+  const rows=()=>E.items.map((r,i)=>`<div class="erow" data-i="${i}"><select class="eing" aria-label="Ingrediente">${opts(r.x!==undefined?'__x':r.i)}</select><input class="exn" placeholder="Nome ingrediente" value="${esc2(r.x||'')}" ${r.x!==undefined?'':'hidden'}><div class="eline"><input class="eq" inputmode="decimal" placeholder="${unit(r)}" value="${esc2(r.top?'':r.q)}" ${r.top?'disabled':''} aria-label="Quantità"><label class="etop"><input type="checkbox" class="et" ${r.top?'checked':''} ${r.x!==undefined?'disabled':''}> a completare</label><button type="button" class="erm" aria-label="Rimuovi">✕</button></div></div>`).join('');
+  el.innerHTML=`<div class="bkhead"><button type="button" class="btn ghost" id="bkcancel">← Annulla</button></div><h2 class="name bkname">${title}</h2>
+  <label class="mono" for="en">Nome</label><input id="en" class="search" maxlength="40" value="${esc2(E.n)}">
+  <div class="egrid"><div><label class="mono" for="eg">Bicchiere</label><select id="eg" class="search">${Object.keys(GLASSES).map(g=>`<option value="${g}" ${E.glass===g?'selected':''}>${GLASSES[g].n}</option>`).join('')}</select></div>
+  <div><label class="mono" for="em">Si prepara</label><select id="em" class="search">${Object.keys(METHODS).map(m=>`<option value="${m}" ${E.method===m?'selected':''}>${METHODS[m][0]}</option>`).join('')}</select></div>
+  <div><label class="mono" for="ei">Ghiaccio</label><select id="ei" class="search">${Object.keys(ICE_N).map(m=>`<option value="${m}" ${E.gice===m?'selected':''}>${ICE_N[m]}</option>`).join('')}</select></div></div>
+  <p class="mono" style="margin:12px 0 4px">Ingredienti, in ordine (quantità in ml o numero)</p><div id="erows">${rows()}</div><button type="button" class="btn" id="eadd" style="width:100%;margin-top:6px">+ Ingrediente</button>
+  <p class="mono" style="margin:12px 0 4px">Guarnizione</p><div class="egarn">${Object.keys(GARN).map(g=>`<button type="button" class="gchip" data-g="${g}" aria-pressed="${E.garn.includes(g)}">${GARN[g]}</button>`).join('')}</div>
+  <label class="mono" for="ep" style="display:block;margin:12px 0 4px">Procedimento</label><textarea id="ep" class="search" rows="3" placeholder="Come si prepara">${esc2(E.proc)}</textarea>
+  <p id="eerr" class="cmsg" hidden></p><button class="btn primary" id="esave" style="width:100%;margin-top:10px">Salva</button>`;
+  const drawRows=()=>{$('#erows',el).innerHTML=rows();bindRows()};
+  function bindRows(){$$('.erow',el).forEach(row=>{const i=+row.dataset.i,r=E.items[i];
+    $('.eing',row).onchange=e=>{const v=e.target.value;if(v==='__x'){E.items[i]={x:'',q:''}}else{E.items[i]={i:v,q:r.q,top:r.top}}drawRows()};
+    $('.exn',row).oninput=e=>{r.x=e.target.value};$('.eq',row).oninput=e=>{r.q=e.target.value};
+    $('.et',row).onchange=e=>{r.top=e.target.checked;drawRows()};$('.erm',row).onclick=()=>{E.items.splice(i,1);drawRows()}})}
+  bindRows();
+  $('#eadd',el).onclick=()=>{E.items.push({i:'gin',q:'',top:false});drawRows()};
+  $$('.gchip',el).forEach(b=>b.onclick=()=>{const g=b.dataset.g;E.garn=E.garn.includes(g)?E.garn.filter(x=>x!==g):[...E.garn,g];b.setAttribute('aria-pressed',E.garn.includes(g))});
+  $('#bkcancel',el).onclick=()=>{BKE=null;renderBook();window.scrollTo(0,0)};
+  $('#esave',el).onclick=()=>{E.n=$('#en',el).value.trim();E.glass=$('#eg',el).value;E.method=$('#em',el).value;E.gice=$('#ei',el).value;E.proc=$('#ep',el).value.trim();
+    const items=E.items.filter(r=>r.x!==undefined?String(r.x).trim():r.i).map(r=>r.x!==undefined?{x:r.x.trim(),q:String(r.q||'').trim()}:r.top?{i:r.i,q:120,top:true,min:60,lbl:'a completare'}:{i:r.i,q:parseFloat(String(r.q).replace(',','.'))||0});
+    const err=!E.n?'Scrivi il nome':!items.length?'Aggiungi almeno un ingrediente':'';if(err){const m=$('#eerr',el);m.textContent=err;m.hidden=false;return}
+    const rec={n:E.n,glass:E.glass,method:E.method,gice:E.gice,chill:false,items,garn:E.garn.map(g=>[g]),proc:E.proc,cat:E.kind==='twist'?'Twist':'Mie ricette'};
+    if(E.kind==='twist')rec.bn=E.bn||'';
+    const list=E.kind==='twist'?TWST:MINE;
+    if(E.id){const o=list.find(x=>x.id===E.id);Object.assign(o,rec)}else{rec.id=(E.kind==='twist'?'t':'m')+Date.now().toString(36);list.push(rec);E.id=rec.id}
+    store.set(E.kind==='twist'?'twists':'mine',list);
+    BKT=E.kind==='twist'?'twist':'mine';BKO={k:E.kind,id:E.id};BKE=null;renderBook();window.scrollTo(0,0)}}
 function renderBook(){
-  const el=$('#v-book');
-  el.innerHTML=`<label for="q" class="mono" style="display:block;margin-bottom:6px">Cerca per nome o ingrediente</label>
-  <input id="q" class="search" type="search" placeholder="es. gin, lime, Negroni" autocomplete="off">
-  <div class="seg lvseg" id="bkc" role="group" style="margin:10px 0">${['',...BCATS].map(k=>`<button type="button" class="segb" data-k="${k}" aria-pressed="${k===BKC}">${k?BCN[k]:'Tutti'}</button>`).join('')}</div>
-  <div id="list"></div>
+  const el=$('#v-book');if(!el)return;
+  if(BKE){bkEditor(el);return}
+  if(BKO){const c=recOf(BKO.k,BKO.id);if(c){bkDetail(el,BKO.k,c);return}BKO=null}
+  el.innerHTML=`<div class="seg" id="bkt" role="group" style="margin-bottom:10px">${[['iba','IBA'],['mine','Mie ricette'+(MINE.length?' ('+MINE.length+')':'')],['twist','Twist'+(TWST.length?' ('+TWST.length+')':'')]].map(([k,t])=>`<button type="button" class="segb" data-k="${k}" aria-pressed="${k===BKT}">${t}</button>`).join('')}</div><div id="bkbody"></div>
   <p class="note">Dosi in ml secondo le ricette IBA; controlla sempre l'ultima lista ufficiale. App non affiliata a IBA.</p>`;
-  const draw=()=>{
-    const q=$('#q',el).value.trim().toLowerCase();
+  $$('#bkt .segb',el).forEach(b=>b.onclick=()=>{BKT=b.dataset.k;renderBook()});
+  const body=$('#bkbody',el),open=(k)=>$$('.rc2',body).forEach(b=>b.onclick=()=>{BKO={k:b.dataset.k,id:b.dataset.id};renderBook();window.scrollTo(0,0)});
+  if(BKT==='mine'){
+    body.innerHTML=`<button type="button" class="btn primary" id="bknew" style="width:100%;margin-bottom:10px">+ Nuova ricetta</button><div id="list">${MINE.length?MINE.map(c=>bkCard('mine',c,GLASSES[c.glass].n+' · Mia ricetta')).join(''):'<p class="note">Qui metti le tue ricette: quelle del tuo locale, le tue invenzioni.</p>'}</div>`;
+    $('#bknew',el).onclick=()=>{BKE={kind:'mine',id:null,n:'',glass:'coppa',method:'shake',gice:'none',items:[{i:'gin',q:'',top:false}],garn:[],proc:''};renderBook();window.scrollTo(0,0)};open();return}
+  if(BKT==='twist'){
+    body.innerHTML=`<div id="list">${TWST.length?TWST.map(c=>bkCard('twist',c,'Twist di '+esc2(c.bn||''))).join(''):'<p class="note">Apri un cocktail e tocca il pulsante Twist in alto a destra per creare la tua variante.</p>'}</div>`;open();return}
+  body.innerHTML=`<label for="q" class="mono" style="display:block;margin-bottom:6px">Cerca per nome o ingrediente</label><input id="q" class="search" type="search" placeholder="es. gin, lime, Negroni" autocomplete="off" value="${esc2(BKQ)}">
+  <div class="seg lvseg" id="bkc" role="group" style="margin:10px 0">${['',...BCATS].map(k=>`<button type="button" class="segb" data-k="${k}" aria-pressed="${k===BKC}">${k?BCN[k]:'Tutti'}</button>`).join('')}</div><div id="list"></div>`;
+  const draw=()=>{BKQ=$('#q',el).value;const q=BKQ.trim().toLowerCase();
     const l=[...CK].filter(c=>(!BKC||c.cat===BKC)&&(!q||c.n.toLowerCase().includes(q)||c.items.some(r=>ING[r.i].n.toLowerCase().includes(q)))).sort((a,b)=>BCATS.indexOf(a.cat)-BCATS.indexOf(b.cat)||a.n.localeCompare(b.n,'it'));
-    let lastCat='';
-    $('#list',el).innerHTML=l.length?l.map(c=>(!BKC&&c.cat!==lastCat?(lastCat=c.cat,`<h2 class="bkcat">${BCN[c.cat]||c.cat}</h2>`):'')+`<details class="rc"><summary>${PIC[c.id]?`<img class="rpic" src="${PIC[c.id]}" alt="" width="36" height="48" loading="lazy">`:''}<span class="rt"><h3>${c.n}</h3><span class="mono">${GLASSES[c.glass].n} · ${BCN[c.cat]||c.cat}</span></span></summary><div class="in">${PIC[c.id]?`<img class="rbig" src="${PIC[c.id]}" alt="${c.n}">`:''}
-      <dl class="facts"><dt>1 · Bicchiere</dt><dd>${GLASSES[c.glass].n}</dd><dt>2 · Prepara in</dt><dd>${METHODS[c.method][0]}</dd></dl><p class="mono" style="margin:6px 0 4px">3 · Ingredienti, in ordine</p><ul class="recipe">${c.items.map(r=>`<li><span>${ING[r.i].n}</span><b>${rline(r)}</b></li>`).join('')}</ul>
-      <dl class="facts"><dt>4 · Ghiaccio</dt><dd>${iceText(c)}</dd><dt>5 · Guarnizione</dt><dd>${garnText(c)}</dd></dl>
-      <p class="proc">${c.proc}</p></div></details>`).join(''):'<p class="note">Nessun cocktail trovato.</p>';
-  };
+    let last='';$('#list',el).innerHTML=l.length?l.map(c=>(!BKC&&c.cat!==last?(last=c.cat,`<h2 class="bkcat">${BCN[c.cat]||c.cat}</h2>`):'')+bkCard('iba',c,`${GLASSES[c.glass].n} · ${BCN[c.cat]||c.cat}`)).join(''):'<p class="note">Nessun cocktail trovato.</p>';open()};
   $('#q',el).addEventListener('input',draw);draw();
   $$('#bkc .segb',el).forEach(b=>b.onclick=()=>{BKC=b.dataset.k;$$('#bkc .segb',el).forEach(x=>x.setAttribute('aria-pressed',x===b));draw()});
 }
+/* collezione nel gioco */
+function renderColl(el){
+  const perf=CK.filter(c=>achOf(c.id).f).length,dperf=DK.filter(c=>achOf(c.id).f).length;
+  const tile=c=>{const f=achOf(c.id).f,img=PIC[c.id]?`<img src="${PIC[c.id]}" alt="" loading="lazy">`:`<svg viewBox="0 -34 120 196" aria-hidden="true">${lookInner(c)}</svg>`;
+    return `<div class="ct ${f?'on':''}" role="img" aria-label="${esc2(c.n)}${f?': perfetto':': non ancora perfetto'}">${img}${f?'<span class="cst">⭐</span>':''}<small>${esc2(c.n)}</small></div>`};
+  el.innerHTML=`<div class="card ticket" style="padding:12px"><div style="display:flex;justify-content:space-between;align-items:center"><p class="mono" style="margin:0">Collezione · perfetti ${perf}/${CK.length}</p><button class="btn ghost" id="cx" style="padding:6px 12px">Esci</button></div><p class="mono" style="margin:6px 0 10px">Una stella per ogni cocktail preparato a memoria senza errori (Barman, Rush, Discoteca).</p><div class="cgrid">${CK.map(tile).join('')}</div><h3 class="cbh">Discoteca · ${dperf}/${DK.length}</h3><div class="cgrid">${DK.map(tile).join('')}</div></div>`;
+  $('#cx',el).onclick=()=>{G.phase='menu';renderBar()}}
 
 /* ---------- bar: gioco ---------- */
 const G={phase:'menu',mode:'app',orders:[],idx:0,scores:[],cur:null,limit:120,deadline:0,timerId:null,sel:null};
@@ -1391,8 +1486,9 @@ function serveRush(){
   R.score+=pts;R.served++;R.tickets=R.tickets.filter(x=>x!==t);R.active=null;
   const miss=[];if(!res.glass)miss.push('bicchiere');if(!res.method)miss.push('recipiente');res.lines.filter(l=>l.s<.99).forEach(l=>miss.push(ING[l.r.i].n));if(res.gx||res.matched<ck.garn.length)miss.push('guarnizione');
   R.log.push({n:ck.n,id:ck.id,acc:res.acc,pts,miss});
+  const newPerf=res.acc>=99&&achPerfect(ck.id);
   const stars=res.acc>=85?'★★★':res.acc>=65?'★★☆':res.acc>=40?'★☆☆':'☆☆☆';
-  flash(`${stars} ${ck.n} ${res.acc}% · +${pts}${m>1?' · COMBO x'+m:''}${miss.length?' · rivedi: '+miss.slice(0,2).join(', '):''}`);
+  flash(`${newPerf?'⭐ PERFETTO · ':''}${stars} ${ck.n} ${res.acc}% · +${pts}${m>1?' · COMBO x'+m:''}${miss.length?' · rivedi: '+miss.slice(0,2).join(', '):''}`);
   const lv=lvOf();if(lv>R.lastLv){R.lastLv=lv;setTimeout(()=>{if(G.mode==='rush'&&G.phase==='order')shout('Livello '+lv+' · '+LV_TXT[lv],'LIVELLO '+lv)},900)}
   if(!R.tickets.length&&R.spawned>=RP().tot){rushEnd();return}
   if(!R.tickets.length)rushSpawn();
@@ -1477,7 +1573,7 @@ function applyAudio(on){SND=on;store.set('snd',on);const b=$('#snd');if(b)b.text
 const HS={set:false,prev:'study'};
 function openSet(){HS.set=true;show('home')}
 /* ---------- profili (su questo dispositivo) ---------- */
-const PK=['dsel','best','bestquiz','bestrush','bestdisco','box','pourbest','smode','sortk'];
+const PK=['dsel','best','bestquiz','bestrush','bestdisco','box','pourbest','smode','sortk','ach','notes','mine','twists'];
 const AVS=['🍸','🍹','🥃','🍋','🧊','🍾','🎩','🔥','⭐','🌿'];
 /* ---------- avatar: viso componibile ---------- */
 const FSK=['#FFDFC4','#F1C27D','#E0AC69','#C68642','#8D5524','#5C3A1E'],FHC=['#1B1B1B','#4A2C17','#8B5A2B','#D9A441','#C9C9C9','#B5361C','#2D6CDF','#E0489B'],FBG=['#FFD166','#06D6A0','#4CC9F0','#B388EB','#FF7B9C','#F4A261','#9BE564','#CFCFCF'];
@@ -1564,7 +1660,10 @@ async function sbMe(){const s=SBS.get();if(!s)return null;const r=await sbReq('/
 /* sincronizzazione progressi */
 function pgData(){const o={};PK.forEach(k=>{const v=store.get(k,undefined);if(v!==undefined)o[k]=v});return o}
 function pgMerge(a,b){const o={...a};
-  Object.keys(b||{}).forEach(k=>{const x=a[k],y=b[k];if(x===undefined)o[k]=y;else if(k==='box'){o.box={...y,...x};Object.keys(y).forEach(id=>{o.box[id]=Math.max(x[id]||0,y[id]||0)})}else if(typeof x==='number'&&typeof y==='number')o[k]=Math.max(x,y)});return o}
+  if(b){if(b.ach){o.ach={...(a.ach||{})};Object.keys(b.ach).forEach(id=>{o.ach[id]={...b.ach[id],...(o.ach[id]||{})}})}
+    if(b.notes)o.notes={...b.notes,...(a.notes||{})};
+    ['mine','twists'].forEach(k=>{if(b[k]){const m={};[...b[k],...(a[k]||[])].forEach(x=>m[x.id]=x);o[k]=Object.values(m)}})}
+  Object.keys(b||{}).forEach(k=>{if(['ach','notes','mine','twists'].includes(k))return;const x=a[k],y=b[k];if(x===undefined)o[k]=y;else if(k==='box'){o.box={...y,...x};Object.keys(y).forEach(id=>{o.box[id]=Math.max(x[id]||0,y[id]||0)})}else if(typeof x==='number'&&typeof y==='number')o[k]=Math.max(x,y)});return o}
 async function sbPush(){const s=SBS.get();if(!s||!sbOn())return;const d=pgData(),b=d.box||{};
   await sbReq('/rest/v1/progress',{method:'POST',prefer:'resolution=merge-duplicates,return=minimal',body:{user_id:s.uid,data:d,learned:CK.filter(c=>(b[c.id]||1)>=4).length,best_rush:d.bestrush||0,best_disco:d.bestdisco||0,pour_best:d.pourbest||0,updated_at:new Date().toISOString()}})}
 async function sbSync(){const s=SBS.get();if(!s)return;const r=await sbReq('/rest/v1/progress?user_id=eq.'+s.uid+'&select=data');const cloud=r[0]?r[0].data:{};const m=pgMerge(pgData(),cloud);
@@ -1708,11 +1807,13 @@ function renderBar0(){
     <div class="sp"></div><button class="btn" id="go-app" style="width:100%">Apprendista · ricetta sotto gli occhi</button>
     <div class="sp"></div><button class="btn" id="go-bar" style="width:100%">Barman · a memoria, 90 secondi</button>
     <div class="sp"></div><button class="btn" id="go-free" style="width:100%">Freeplay · prepari tu, l'app indovina il cocktail</button>
-    <div class="sp"></div><button class="btn" id="go-pour" style="width:100%">Esercizio versate · tempi, apertura e chiusura</button></div>`;
-    bindLv(el);$('#go-rush').onclick=startRush;$('#go-disco').onclick=startDisco;$('#go-pour').onclick=startPourPr;$('#go-learn').onclick=()=>startRound('learn');$('#go-app').onclick=()=>startRound('app');$('#go-bar').onclick=()=>startRound('bar');$('#go-free').onclick=startFree;
+    <div class="sp"></div><button class="btn" id="go-pour" style="width:100%">Esercizio versate · tempi, apertura e chiusura</button>
+    <div class="sp"></div><button class="btn" id="go-coll" style="width:100%">Collezione · i tuoi cocktail perfetti</button></div>`;
+    bindLv(el);$('#go-rush').onclick=startRush;$('#go-disco').onclick=startDisco;$('#go-pour').onclick=startPourPr;$('#go-coll').onclick=()=>{G.phase='coll';renderBar()};$('#go-learn').onclick=()=>startRound('learn');$('#go-app').onclick=()=>startRound('app');$('#go-bar').onclick=()=>startRound('bar');$('#go-free').onclick=startFree;
     return;
   }
   if(G.phase==='pourpr'){renderPourPr(el);return}
+  if(G.phase==='coll'){renderColl(el);return}
   if(G.phase==='freepick'){buildFreePick(el);return}
   if(G.phase==='result'){renderResult(el);return}
   if(G.phase==='end'){G.mode==='rush'?renderRushEnd(el):renderEnd(el);return}
@@ -2237,10 +2338,12 @@ function serve(timeout){
     G.orders=[ck];G.idx=0;G.scores=[res];G.phase='result';renderBar();window.scrollTo(0,0);return;
   }
   ck=G.orders[G.idx];res=scoreOrder(ck,G.cur);
+  const newPerf=G.mode==='bar'&&res.acc>=99&&achPerfect(ck.id);
   const left=Math.max(0,(G.deadline-Date.now())/1000);
   const bonus=(!timeout&&res.acc>=60&&G.limit)?Math.round(10*left/G.limit):0;
   res.bonus=bonus;res.total=Math.min(110,res.acc+bonus);res.timeout=timeout;
   G.scores.push(res);G.phase='result';renderBar();
+  if(newPerf)setTimeout(()=>flash('⭐ Perfetto! '+ck.n+' è nella tua collezione'),300);
   window.scrollTo(0,0);
 }
 function freeDiffs(ck,r,cur){
