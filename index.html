@@ -1450,7 +1450,7 @@ function renderColl(el){
 /* ---------- bar: gioco ---------- */
 const G={phase:'menu',mode:'app',orders:[],idx:0,scores:[],cur:null,limit:120,deadline:0,timerId:null,sel:null};
 const best=()=>store.get('best',0);
-function newCur(){return{worked:false,glass:null,items:[],method:null,garn:new Set(),gice:'none',chilled:false,icedEarly:false,mix:{ice:'none',items:[]},mixUsed:false,muddled:false}}
+function newCur(){return{worked:false,glass:null,items:[],method:null,garn:new Set(),gice:'none',chilled:false,icedEarly:false,mix:{ice:'none',items:[]},mixUsed:false,muddled:false,fill:{}}}
 function iceOff(c){if(c.gice==='none')return;const mx=MIXM.includes(c.method);const ok=c.icedEarly&&c.items.length===0&&(!mx||c.mix.items.length>0||c.worked);c.chilled=ok;if(!ok)c.icedEarly=false;c.gice='none'}
 const mixerOn=()=>MIXM.includes(G.cur.method);
 function tgt(){const c=G.cur;return mixerOn()?{def:MIX[c.method],items:c.mix.items,k:'m'}:{def:GLASSES[c.glass],items:c.items,k:'g'}}
@@ -2069,7 +2069,7 @@ function buildOrder(el){
   $$('[data-ice]').forEach(b=>b.onclick=()=>{const [v,a]=b.dataset.ice.split(':');iceAct(v,a)});
   $('#undo').onclick=()=>{tgt().items.pop();updAll()};
   {const lh=$('#lhelp');if(lh)lh.onclick=()=>{G.lshown=true;G.lastAct=Date.now()-LEARN_MS;learnShow(learnStep())}}
-  $('#clear').onclick=()=>{if(G.free){beginOrder();return}const t=tgt();t.items.length=0;G.cur.muddled=false;updAll()};
+  $('#clear').onclick=()=>{if(G.free){beginOrder();return}const t=tgt();t.items.length=0;G.cur.muddled=false;G.cur.fill={};updAll()};
   $('#serve').onclick=()=>serve(false);
   initTool();initPourDrag();
   $$('.mudb').forEach(b=>b.onclick=()=>{const c=G.cur;if(AN||!c)return;if(!c.glass){flash('Scegli prima il bicchiere');return}
@@ -2082,7 +2082,7 @@ function buildOrder(el){
    fb.onclick=()=>{const c=G.cur;if(!G.sel||!c.glass||AN||ING[G.sel].t!=='ml')return;
      const rem=GLASSES[c.glass].cap-totalOf(c.items)-totalOf(c.mix.items);
      if(rem<UNIT){flash('Il bicchiere è già pieno');return}
-     const id=G.sel;mergeAdd(c.items,{id,amt:Math.round(rem*10)/10});
+     const id=G.sel;mergeAdd(c.items,{id,amt:Math.round(rem*10)/10});(c.fill=c.fill||{})[id]=true;
      flash((NONALC.has(id)?'FILL · ':'TOP · ')+ING[id].n+' +'+fmtMl(rem));updAll()}}
   if(G.free){
     {const h=$('#fp-hint');if(h)h.onchange=e=>{G.showHint=e.target.checked;updFree();setupStep()}}
@@ -2296,6 +2296,7 @@ function sfx(type,short){if(!SND)return;try{BAC=BAC||new (window.AudioContext||w
  else if(type==='stir'){for(let k=0;k<(short?3:6);k++)burst(t+k*.35,.08,2600,3,.25)}
  else if(type==='blend'){const o=BAC.createOscillator(),g=BAC.createGain();o.type='sawtooth';o.frequency.value=90;g.gain.setValueAtTime(.1,t);g.gain.linearRampToValueAtTime(.0001,t+1.7);o.connect(g);g.connect(BAC.destination);o.start(t);o.stop(t+1.8)}
  }catch(e){}}
+const FILLOK=new Set([...SHELVES[10],...SHELVES[13]]);
 const MUDDABLE=new Set(['menta','lime_spicchi','zenzero','zucchero','zucchero_cubetto','peperoncino_fette','chiodi','basilico']);
 function mudLoop(){if(!G.mudT0)return;updScene();if(performance.now()-G.mudT0<1100)requestAnimationFrame(mudLoop);else{G.mudT0=0;updScene()}}
 function startAnim(type,done,dur,short){if(AN)return;stopPour();
@@ -2406,7 +2407,7 @@ function scoreOrder(ck,st){
     const a=ids.reduce((s,i)=>s+(amt[i]||0),0);let s=0;
     if(a===0){s=0}
     else if(r.top){s=a>=r.min?1:a/r.min*.8}
-    else if(ING[r.i].t==='ml'){const ft=r.tol??Math.max(5,r.q*.1),d=Math.abs(a-r.q);s=d<=ft?1:Math.max(0,1-(d-ft)/(ft*2.5))}
+    else if(ING[r.i].t==='ml'){const ft=r.tol??Math.max(5,r.q*.1),d=Math.abs(a-r.q);s=d<=ft?1:Math.max(0,1-(d-ft)/(ft*2.5));if(s<1&&r.q>=90&&FILLOK.has(r.i)&&st.fill&&st.fill[r.i]&&a>=r.q*.8)s=1}
     else{const d=Math.abs(a-r.q);s=d===0?1:d===1?.5:0}
     lines.push({r,a:Math.round(a*10)/10,s});sum+=s;
   }
