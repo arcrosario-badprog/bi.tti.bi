@@ -4,6 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>bi.tti.bi.</title>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#0C0E1A">
+<link rel="icon" type="image/png" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="bi.tti.bi.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700&family=DM+Serif+Display&family=Libre+Franklin:wght@400;500;700&display=swap" rel="stylesheet">
@@ -1815,14 +1822,24 @@ async function cloudOpen(msg){
 }
 
 function bindProf(){const h=document.getElementById('hprof');if(h)h.onclick=()=>profOpen()}
+/* ---------- installazione come app (PWA) ---------- */
+let DIP=null;const inApp=()=>matchMedia('(display-mode:standalone)').matches||navigator.standalone===true;
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();DIP=e;const b=document.getElementById('hinst');if(b&&!inApp())b.hidden=false});
+addEventListener('appinstalled',()=>{DIP=null;const b=document.getElementById('hinst');if(b)b.hidden=true});
+function bindInst(){const b=document.getElementById('hinst');if(!b)return;if(inApp()){b.hidden=true;return}b.hidden=false;
+  b.onclick=async()=>{if(DIP){DIP.prompt();try{await DIP.userChoice}catch(e){}DIP=null;return}
+    const ios=/iphone|ipad|ipod/i.test(navigator.userAgent);
+    alert(ios?'Su iPhone: tocca il tasto Condividi (il quadrato con la freccia) e poi «Aggiungi alla schermata Home».':'Su Android: apri il menu ⋮ di Chrome in alto a destra e tocca «Installa app» (oppure «Aggiungi a schermata Home»). Se non compare, apri questa pagina da Chrome e riprova.')}}
+try{if('serviceWorker' in navigator&&location.protocol==='https:')addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))}catch(e){}
 function renderHome(){const el=$('#v-home');if(!el)return;
  const seg=(id,opts,cur)=>`<div class="seg" role="group" data-seg="${id}">${opts.map(([k,t])=>`<button type="button" class="segb" data-k="${k}" aria-pressed="${k===cur}">${t}</button>`).join('')}</div>`;
  if(!HS.set){
   el.innerHTML=`<button type="button" class="gearbig" id="hgear" aria-label="Impostazioni"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button>
   <div class="hsplash"><h1 class="htitle logo"><span>bi<i>.</i>tti<i>.</i>bi<i>.</i></span></h1><p class="htag">be the best<em class="bt2">(bartender)</em></p><p class="hsub">Così potrai dire «non si può fare» solo quando è vero 😉</p>
   ${profChip()}<button type="button" class="btn primary henter" id="henter">Entra</button>
+  <button type="button" class="btn hinst" id="hinst" hidden>📲 Aggiungi al telefono</button>
   <a class="btn hcourse" id="hcourse" href="https://www.google.com/search?q=corso+bartender+IBA+migliorarsi" target="_blank" rel="noopener">Trova il corso perfetto per migliorarti</a></div>`;
-  $('#henter').onclick=()=>show(HS.prev||'study');bindProf();$('#hgear').onclick=()=>{HS.set=true;renderHome()};return}
+  $('#henter').onclick=()=>show(HS.prev||'study');bindProf();bindInst();$('#hgear').onclick=()=>{HS.set=true;renderHome()};return}
  el.innerHTML=`<div class="hsetwrap"><div class="card sset"><div class="hsethd"><p class="mono" style="margin:0">Impostazioni</p><button type="button" class="btn primary" id="hback">Fatto</button></div>
    <div class="srow"><div class="sl"><b>Difficoltà</b><small>1 base · 5 esperto: i cocktail più famosi e semplici sono i primi. Vale per Bar, Rush e Studio</small></div>${lvSeg()}</div>
    <div class="srow"><div class="sl"><b>Audio</b><small>voce del battito e suoni</small></div>${seg('audio',[['on','Acceso'],['off','Spento']],SND?'on':'off')}</div>
@@ -2968,6 +2985,7 @@ body.onhome .tabs,body.onhome .top{display:none}
 .htitle span{color:var(--pk)}
 .hsplash .hsub{margin:0 0 18px}
 .henter{width:100%;min-height:60px;font-size:22px}
+.hinst{width:100%;min-height:48px;margin-top:6px;border:2px solid var(--cy,#2DE2D3);color:var(--cy,#2DE2D3);background:transparent;font-weight:700}.hinst[hidden]{display:none}
 .hcourse{width:100%;min-height:52px;display:flex;align-items:center;justify-content:center;text-align:center;text-decoration:none;margin-top:6px;font-size:15px;padding:8px 14px}
 .hsetwrap{margin:auto;width:100%;max-width:760px;padding:18px}
 .hsethd{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:4px}
