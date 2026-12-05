@@ -186,10 +186,22 @@ main{padding-bottom:150px}
 .bkhead{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px}
 .twbtn{display:inline-flex;align-items:center;gap:6px;padding:8px 14px;border-radius:999px;border:1.5px solid var(--cy,#2DE2D3);background:transparent;color:var(--cy,#2DE2D3);font:700 13px var(--body);cursor:pointer}
 .bkname{font-size:clamp(30px,9vw,44px)!important;margin:4px 0!important}
-.achs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:10px 0}
-.ach{display:flex;flex-direction:column;align-items:center;gap:2px;padding:10px 4px;border-radius:14px;border:1.5px dashed var(--line);background:transparent;color:var(--ink);font:inherit;opacity:.55;cursor:pointer}.ach.auto{cursor:default}
-.ach .ai{font-size:26px;filter:grayscale(1)}.ach b{font:700 12px var(--body)}.ach small{font:500 10px var(--mono);opacity:.8;text-align:center}
-.ach.on{opacity:1;border:1.5px solid var(--cy,#2DE2D3);background:rgba(45,226,211,.12)}.ach.on .ai{filter:none}
+.achs{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:12px 0 8px}
+.ach{display:flex;flex-direction:column;align-items:center;gap:6px;padding:0;border:0;background:none;color:var(--ink);font:inherit;cursor:pointer}.ach.auto{cursor:default}
+.ach .md{position:relative;isolation:isolate;margin-top:16px;width:64px;height:64px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 32% 28%,#5b5f73,#2a2d3d 70%);box-shadow:inset 0 0 0 3px rgba(255,255,255,.08),inset 0 -4px 8px rgba(0,0,0,.35);transition:transform .15s}
+.ach .md::before{content:"";position:absolute;z-index:-1;top:-15px;left:50%;transform:translateX(-50%);width:28px;height:24px;background:linear-gradient(90deg,#4a4e63 50%,#3a3d50 50%);clip-path:polygon(0 0,100% 0,100% 100%,50% 72%,0 100%)}
+.ach .md::after{content:"";position:absolute;inset:7px;border-radius:50%;border:1.5px dashed rgba(255,255,255,.18)}
+.ach .ai{font-size:27px;filter:grayscale(1) brightness(.8);opacity:.6;position:relative;z-index:1}
+.ach b{font:700 12px var(--body);opacity:.6}
+.ach.on b{opacity:1}.ach.on .ai{filter:none;opacity:1}
+.ach.on .md{transform:scale(1.04);--r:#E0A060}
+.ach.on[data-k=p] .md{background:radial-gradient(circle at 32% 28%,#F0B27A,#C77B3B 55%,#8A4F22);box-shadow:inset 0 0 0 3px rgba(255,255,255,.35),inset 0 -5px 8px rgba(0,0,0,.3),0 4px 14px rgba(205,127,50,.45)}
+.ach.on[data-k=p] .md::before{background:linear-gradient(90deg,#E5484D 50%,#B83237 50%)}
+.ach.on[data-k=d] .md{background:radial-gradient(circle at 32% 28%,#FFFFFF,#C9CFDA 55%,#8E96A6);box-shadow:inset 0 0 0 3px rgba(255,255,255,.6),inset 0 -5px 8px rgba(0,0,0,.25),0 4px 14px rgba(200,210,230,.4)}
+.ach.on[data-k=d] .md::before{background:linear-gradient(90deg,#3E7BFA 50%,#2D5DC4 50%)}
+.ach.on.auto .md{background:radial-gradient(circle at 32% 28%,#FFF3B0,#FFC857 55%,#C98A0B);box-shadow:inset 0 0 0 3px rgba(255,255,255,.5),inset 0 -5px 8px rgba(0,0,0,.25),0 4px 18px rgba(255,200,87,.6)}
+.ach.on.auto .md::before{background:linear-gradient(90deg,#2DD4A0 50%,#1FA37B 50%)}
+.ach.on .md::after{border-color:rgba(255,255,255,.55)}
 .erow{border:1.5px solid var(--line);border-radius:12px;padding:8px;margin-bottom:6px;display:flex;flex-direction:column;gap:6px}
 .erow select,.erow input.exn{width:100%}.eline{display:flex;align-items:center;gap:8px}.eline .eq{flex:1;min-width:0}
 .etop{display:flex;align-items:center;gap:4px;font:600 12px var(--body);white-space:nowrap}.erm{width:36px;height:34px;border-radius:10px;border:1.5px solid var(--line);background:none;color:inherit;cursor:pointer}
@@ -1288,14 +1300,14 @@ function bkDetail(el,k,c){
   el.innerHTML=`<div class="bkhead"><button type="button" class="btn ghost" id="bkback">← Indietro</button>${k!=='twist'?`<button type="button" class="twbtn" id="bktw" aria-label="Crea un twist di ${esc2(c.n)}">${TWI}<span>Twist</span></button>`:''}</div>
   <h2 class="name bkname">${esc2(c.n)}</h2><p class="mono" style="margin:0 0 8px">${meta}</p>
   ${k==='iba'&&PIC[c.id]?`<img class="rbig" src="${PIC[c.id]}" alt="${esc2(c.n)}">`:''}
-  ${k==='iba'?`<div class="achs"><button type="button" class="ach ${a.p?'on':''}" data-k="p"><span class="ai">🍸</span><b>Preparato</b><small>${a.p?dIT(a.p):'segnalo io'}</small></button><button type="button" class="ach ${a.d?'on':''}" data-k="d"><span class="ai">🥂</span><b>Bevuto</b><small>${a.d?dIT(a.d):'segnalo io'}</small></button><div class="ach auto ${a.f?'on':''}"><span class="ai">⭐</span><b>Perfetto</b><small>${a.f?dIT(a.f):"lo dà l'app"}</small></div></div>`:''}
+  ${k==='iba'?`<div class="achs"><button type="button" class="ach ${a.p?'on':''}" data-k="p" aria-pressed="${!!a.p}"><span class="md"><span class="ai">🍸</span></span><b>Preparato</b></button><button type="button" class="ach ${a.d?'on':''}" data-k="d" aria-pressed="${!!a.d}"><span class="md"><span class="ai">🥂</span></span><b>Bevuto</b></button><div class="ach auto ${a.f?'on':''}" data-k="f" role="img" aria-label="Perfetto${a.f?': ottenuto':': lo assegna l\'app'}"><span class="md"><span class="ai">⭐</span></span><b>Perfetto</b></div></div>`:''}
   <dl class="facts"><dt>1 · Bicchiere</dt><dd>${GLASSES[c.glass].n}</dd><dt>2 · Prepara in</dt><dd>${METHODS[c.method][0]}</dd></dl><p class="mono" style="margin:6px 0 4px">3 · Ingredienti, in ordine</p><ul class="recipe">${c.items.map(r=>{const [n,q]=itLine(r);return `<li><span>${esc2(n)}</span><b>${esc2(q)}</b></li>`}).join('')}</ul>
   <dl class="facts"><dt>4 · Ghiaccio</dt><dd>${iceText(c)}</dd><dt>5 · Guarnizione</dt><dd>${garnText(c)}</dd></dl><p class="proc">${k==='iba'?c.proc:esc2(c.proc||'')}</p>
   <label class="mono" for="bknote" style="display:block;margin:12px 0 4px">Le tue note</label><textarea id="bknote" class="search" rows="4" placeholder="Es. meno ghiaccio, il cliente lo vuole più amaro…">${esc2(NOTES[c.id]||'')}</textarea>
   ${k!=='iba'?`<div style="display:flex;gap:8px;margin-top:10px"><button class="btn" id="bked" style="flex:1">Modifica</button><button class="btn ghost" id="bkdel" style="flex:1">Elimina</button></div>`:''}`;
   $('#bkback',el).onclick=()=>{BKO=null;renderBook();window.scrollTo(0,0)};
   $('#bknote',el).oninput=e=>{const v=e.target.value;if(v.trim())NOTES[c.id]=v;else delete NOTES[c.id];store.set('notes',NOTES)};
-  $$('.ach[data-k]',el).forEach(b=>b.onclick=()=>{achToggle(c.id,b.dataset.k);bkDetail(el,k,c)});
+  $$('.ach[data-k]:not(.auto)',el).forEach(b=>b.onclick=()=>{achToggle(c.id,b.dataset.k);bkDetail(el,k,c)});
   const tw=$('#bktw',el);if(tw)tw.onclick=()=>{BKE={kind:'twist',id:null,bn:c.n,...bkToForm(c,c.n+' twist')};renderBook();window.scrollTo(0,0)};
   const ed=$('#bked',el);if(ed)ed.onclick=()=>{BKE={kind:k,id:c.id,bn:c.bn,...bkToForm(c,c.n)};renderBook();window.scrollTo(0,0)};
   const dl=$('#bkdel',el);if(dl)dl.onclick=()=>{if(dl.dataset.arm!=='1'){dl.dataset.arm='1';dl.textContent='Sicuro? tocca ancora';setTimeout(()=>{dl.dataset.arm='';dl.textContent='Elimina'},3000);return}
