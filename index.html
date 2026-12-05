@@ -174,7 +174,13 @@ main{padding-bottom:150px}
 .ctab{width:100%;border-collapse:collapse;font:500 13px var(--body)}.ctab th{font:700 10px var(--mono);text-align:left;opacity:.7;text-transform:uppercase;padding:4px}.ctab td{padding:6px 4px;border-top:1px solid var(--line)}
 .hcloud{width:100%;margin-top:6px}
 </style>
-</head>
+<style id="facecss">
+.hpav{overflow:hidden;padding:0}.hpav svg{width:100%;height:100%;display:block}.hpav .emo{font-size:22px}
+.fprev{width:120px;height:120px;border-radius:50%;margin:6px auto 8px;overflow:hidden;border:2px solid var(--line)}.fprev svg{width:100%;height:100%;display:block}
+.frowe{display:flex;align-items:center;gap:6px;padding:4px 0;border-top:1px solid var(--line)}.frowe>span{flex:1;font:600 13px var(--body)}.frowe button{width:36px;height:34px;border-radius:10px;border:1.5px solid var(--line);background:none;color:inherit;font-size:16px;cursor:pointer}.frowe b{min-width:38px;text-align:center;font:600 12px var(--mono)}
+.fedit{max-height:34vh;overflow:auto;margin-top:6px}
+@media (orientation:landscape) and (max-height:520px){.fprev{width:70px;height:70px}.fedit{max-height:30vh}}
+</style><style>.tav{display:inline-block;width:24px;height:24px;vertical-align:middle;border-radius:50%;overflow:hidden}.tav svg{width:100%;height:100%}.tav .emo{font-size:16px}</style></head>
 <body>
 <div class="wrap">
 <header class="top"><h1 id="toptitle" class="logo" style="cursor:pointer" title="Torna alla Home">bi<i>.</i>tti<i>.</i>bi<i>.</i></h1><div class="topr"><button type="button" class="skinbtn gearbtn" id="gearbtn" aria-label="Impostazioni">⚙</button><button type="button" class="skinbtn" id="skinbtn" aria-label="Cambia tema">🎨 Tema</button><p class="mono" id="topnote">90 ricette</p></div></header>
@@ -1473,12 +1479,42 @@ function openSet(){HS.set=true;show('home')}
 /* ---------- profili (su questo dispositivo) ---------- */
 const PK=['dsel','best','bestquiz','bestrush','bestdisco','box','pourbest','smode','sortk'];
 const AVS=['🍸','🍹','🥃','🍋','🧊','🍾','🎩','🔥','⭐','🌿'];
+/* ---------- avatar: viso componibile ---------- */
+const FSK=['#FFDFC4','#F1C27D','#E0AC69','#C68642','#8D5524','#5C3A1E'],FHC=['#1B1B1B','#4A2C17','#8B5A2B','#D9A441','#C9C9C9','#B5361C','#2D6CDF','#E0489B'],FBG=['#FFD166','#06D6A0','#4CC9F0','#B388EB','#FF7B9C','#F4A261','#9BE564','#CFCFCF'];
+const FP=[['sk','Pelle',6],['fs','Forma',3],['hr','Capelli',8],['hc','Colore capelli',8],['ey','Occhi',5],['br','Sopracciglia',5],['ns','Naso',3],['mo','Bocca',5],['fh','Barba',5],['gl','Occhiali',4],['ac','Extra',5],['bg','Sfondo',8]];
+const FDEF={sk:1,fs:0,hr:1,hc:1,ey:0,br:0,ns:0,mo:0,fh:0,gl:0,ac:0,bg:2};
+const faceRnd=()=>{const f={};FP.forEach(([k,,n])=>f[k]=Math.floor(Math.random()*n));return f};
+function faceSVG(f){f={...FDEF,...f};const sk=FSK[f.sk]||FSK[1],hc=FHC[f.hc]||FHC[0],bg=FBG[f.bg]||FBG[0],ink='#241A14';let b='',m='';
+  const H={0:'',1:`<path d="M24 46C22 22 38 14 50 14S78 22 76 46C70 34 60 28 50 28S30 34 24 46Z" fill="${hc}"/>`,
+   2:[[28,28,11],[38,20,11],[50,17,12],[62,20,11],[72,28,11],[24,40,8],[76,40,8]].map(([x,y,r])=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${hc}"/>`).join(''),
+   3:`<path d="M24 44C22 22 38 14 50 14S78 22 76 44C66 32 34 32 24 44Z" fill="${hc}"/>`,
+   4:`<path d="M24 46C22 22 38 14 50 14S78 22 76 46C70 34 60 28 50 28S30 34 24 46Z" fill="${hc}"/><path d="M30 30C34 6 64 4 76 24C66 20 56 22 50 28C42 30 34 30 30 30Z" fill="${hc}"/>`,
+   5:`<path d="M43 4L57 4L58 28L42 28Z" fill="${hc}"/>`,
+   6:`<path d="M24 42C24 18 40 14 50 14S76 18 76 42C66 30 34 30 24 42Z" fill="${hc}"/>`,
+   7:`<path d="M24 46C22 22 38 14 50 14S78 22 76 46C70 34 60 28 50 28S30 34 24 46Z" fill="${hc}"/><circle cx="50" cy="9" r="9" fill="${hc}"/>`}[f.hr]||'';
+  if(f.hr===3)b+=`<path d="M22 40C18 80 26 94 34 94L66 94C74 94 82 80 78 40Z" fill="${hc}"/>`;
+  if(f.hr===6)b+=`<path d="M22 38C20 70 24 80 30 80L70 80C76 80 80 70 78 38Z" fill="${hc}"/>`;
+  const head=f.fs===2?`<rect x="24" y="22" width="52" height="60" rx="18" fill="${sk}"/>`:f.fs===1?`<ellipse cx="50" cy="53" rx="29" ry="29" fill="${sk}"/>`:`<ellipse cx="50" cy="52" rx="26" ry="30" fill="${sk}"/>`;
+  const sh=`<path d="M12 100C12 84 30 80 50 80S88 84 88 100Z" fill="#F5F5F5"/><rect x="42" y="74" width="16" height="12" fill="${sk}"/>`;
+  const ears=`<circle cx="24" cy="54" r="5" fill="${sk}"/><circle cx="76" cy="54" r="5" fill="${sk}"/>`;
+  const E=(x)=>[`<circle cx="${x}" cy="50" r="2.6" fill="${ink}"/>`,`<path d="M${x-4} 51Q${x} 46 ${x+4} 51" stroke="${ink}" stroke-width="2" fill="none" stroke-linecap="round"/>`,`<ellipse cx="${x}" cy="51" rx="3.6" ry="1.7" fill="${ink}"/>`,`<circle cx="${x}" cy="50" r="4.4" fill="#fff" stroke="${ink}" stroke-width="1"/><circle cx="${x}" cy="50" r="2.2" fill="${ink}"/>`,x<50?`<circle cx="${x}" cy="50" r="2.6" fill="${ink}"/>`:`<path d="M${x-4} 51Q${x} 46 ${x+4} 51" stroke="${ink}" stroke-width="2" fill="none" stroke-linecap="round"/>`][f.ey]||'';
+  const B=(x,s)=>[`<path d="M${x-6} 42Q${x} 39 ${x+6} 42" stroke="${hc}" stroke-width="2.2" fill="none" stroke-linecap="round"/>`,`<path d="M${x-6} 39Q${x} 35 ${x+6} 39" stroke="${hc}" stroke-width="2.2" fill="none" stroke-linecap="round"/>`,`<path d="M${x-6*s} 38L${x+6*s} 42" stroke="${hc}" stroke-width="2.4" fill="none" stroke-linecap="round"/>`,`<path d="M${x-6} 42Q${x} 39 ${x+6} 42" stroke="${hc}" stroke-width="4" fill="none" stroke-linecap="round"/>`,''][f.br]||'';
+  const N=[`<circle cx="50" cy="58" r="1.8" fill="rgba(0,0,0,.28)"/>`,`<path d="M50 52L47.5 61L52.5 61" stroke="rgba(0,0,0,.4)" stroke-width="1.6" fill="none" stroke-linejoin="round"/>`,`<path d="M47.5 60Q50 63 52.5 60" stroke="rgba(0,0,0,.4)" stroke-width="1.6" fill="none"/>`][f.ns]||'';
+  const M=[`<path d="M42 68Q50 76 58 68" stroke="${ink}" stroke-width="2.4" fill="none" stroke-linecap="round"/>`,`<path d="M41 67Q50 80 59 67Z" fill="#fff" stroke="${ink}" stroke-width="2" stroke-linejoin="round"/>`,`<path d="M44 70H56" stroke="${ink}" stroke-width="2.4" stroke-linecap="round"/>`,`<ellipse cx="50" cy="71" rx="3.2" ry="4.2" fill="${ink}"/>`,`<path d="M43 71Q52 75 58 67" stroke="${ink}" stroke-width="2.4" fill="none" stroke-linecap="round"/>`][f.mo]||'';
+  const mus=`<path d="M38 63Q50 58 62 63Q56 67 50 64Q44 67 38 63Z" fill="${hc}"/>`,goat=`<ellipse cx="50" cy="79" rx="5.5" ry="6" fill="${hc}"/>`;
+  const FH=[``,mus,goat,`<path d="M25 54C25 84 40 90 50 90S75 84 75 54C71 70 62 76 50 76S29 70 25 54Z" fill="${hc}"/>`,mus+goat][f.fh]||'';
+  const G=[``,`<g fill="none" stroke="${ink}" stroke-width="1.8"><circle cx="40" cy="50" r="8"/><circle cx="60" cy="50" r="8"/><path d="M48 50H52"/></g>`,`<g fill="none" stroke="${ink}" stroke-width="1.8"><rect x="31" y="44" width="17" height="12" rx="2"/><rect x="52" y="44" width="17" height="12" rx="2"/><path d="M48 49H52"/></g>`,`<g stroke="${ink}" stroke-width="1.8"><rect x="31" y="44" width="17" height="12" rx="3" fill="#111"/><rect x="52" y="44" width="17" height="12" rx="3" fill="#111"/><path d="M48 49H52"/></g>`][f.gl]||'';
+  const A=[``,`<path d="M50 90L36 84V96ZM50 90L64 84V96Z" fill="#D7263D"/><circle cx="50" cy="90" r="3" fill="#A51C2E"/>`,`<ellipse cx="50" cy="26" rx="36" ry="6" fill="#2B2B2B"/><path d="M31 26C31 6 69 6 69 26Z" fill="#2B2B2B"/><rect x="31" y="20" width="38" height="4" fill="#D7263D"/>`,`<path d="M24 32Q50 20 76 32L76 38Q50 26 24 38Z" fill="#D7263D"/>`,`<circle cx="23" cy="61" r="2.4" fill="#F2C94C" stroke="#B8860B" stroke-width=".6"/>`][f.ac]||'';
+  m=`${b}${sh}${ears}${head}${FH}<g>${E(40)}${E(60)}</g>${B(40,-1)}${B(60,1)}${N}${M}${f.fh===3?'':''}${G}${H}${A}`;
+  return `<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs><clipPath id="fc"><circle cx="50" cy="50" r="50"/></clipPath></defs><g clip-path="url(#fc)"><rect width="100" height="100" fill="${bg}"/>${m}</g></svg>`}
+function avHTML(x){let f=null;if(x&&typeof x==='object')f=x.face||null,x=f?null:x.av;else if(typeof x==='string'&&x[0]==='{'){try{f=JSON.parse(x)}catch(e){}}return f?faceSVG(f):`<span class="emo">${x||'🍸'}</span>`}
+const avStr=p=>p.face?JSON.stringify(p.face):p.av;
 function profSave(){try{localStorage.setItem('bancoiba.profiles',JSON.stringify(PROF.list))}catch(e){}}
 function profSwitch(id){try{localStorage.setItem('bancoiba.active',id)}catch(e){}location.reload()}
 function profRaw(id,k,d){try{const v=localStorage.getItem(kpre(id)+k);return v?JSON.parse(v):d}catch(e){return d}}
 function profStats(id){const b=profRaw(id,'box',{});return{learned:CK.filter(c=>(b[c.id]||1)>=4).length,rush:profRaw(id,'bestrush',0),disco:profRaw(id,'bestdisco',0)}}
 const profCur=()=>PROF.list.find(x=>x.id===PROF.active)||PROF.list[0];
-function profChip(){const p=profCur();return `<button type="button" class="hprof" id="hprof"><span class="hpav">${p.av}</span><span><b>${p.name}</b><small>${p.school?p.school:p.name==='Ospite'?'crea il tuo profilo':'cambia profilo'}</small></span></button>`}
+function profChip(){const p=profCur();return `<button type="button" class="hprof" id="hprof"><span class="hpav">${avHTML(p)}</span><span><b>${p.name}</b><small>${p.school?p.school:p.name==='Ospite'?'crea il tuo profilo':'cambia profilo'}</small></span></button>`}
 function profOpen(editId){
   let ov=document.getElementById('profov');if(!ov){ov=document.createElement('div');ov.id='profov';ov.setAttribute('role','dialog');ov.setAttribute('aria-label','Profili');document.body.appendChild(ov)}
   ov.hidden=false;const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
@@ -1487,17 +1523,19 @@ function profOpen(editId){
     ov.innerHTML=`<div class="pbox"><h2 class="name" style="font-size:30px;margin:0 0 8px">${editId==='new'?'Nuovo profilo':'Modifica profilo'}</h2>
     <label class="mono" for="pn">Nome</label><input id="pn" class="search" maxlength="20" value="${esc(ed.name==='Ospite'&&editId!=='new'?'':ed.name)}" placeholder="es. Rosario" autocomplete="off">
     <label class="mono" for="ps" style="margin-top:10px;display:block">Scuola o corso (facoltativo)</label><input id="ps" class="search" maxlength="30" value="${esc(ed.school)}" placeholder="es. BBA, corso del giovedì" autocomplete="off">
-    <p class="mono" style="margin:10px 0 4px">Icona</p><div class="pavs">${AVS.map(a=>`<button type="button" class="pav" data-a="${a}" aria-pressed="${a===ed.av}">${a}</button>`).join('')}</div>
-    <div style="display:flex;gap:8px;margin-top:14px"><button class="btn primary" id="psave" style="flex:1">Salva</button><button class="btn ghost" id="pback" style="flex:1">Indietro</button></div></div>`;
-    let av=ed.av;$$('.pav',ov).forEach(b=>b.onclick=()=>{av=b.dataset.a;$$('.pav',ov).forEach(x=>x.setAttribute('aria-pressed',x===b))});
+    <p class="mono" style="margin:10px 0 0">Il tuo viso</p><div class="fprev" id="fprev"></div><div style="text-align:center"><button type="button" class="btn" id="fdice" style="padding:6px 14px">🎲 Casuale</button></div><div class="fedit" id="fedit"></div><div style="display:flex;gap:8px;margin-top:14px"><button class="btn primary" id="psave" style="flex:1">Salva</button><button class="btn ghost" id="pback" style="flex:1">Indietro</button></div></div>`;
+    let face={...FDEF,...(ed.face||(editId==='new'?faceRnd():{}))};
+    const drawF=()=>{$('#fprev',ov).innerHTML=faceSVG(face);$('#fedit',ov).innerHTML=FP.map(([k,l,n])=>`<div class="frowe"><span>${l}</span><button type="button" data-k="${k}" data-d="-1" aria-label="Precedente">◀</button><b>${face[k]+1}/${n}</b><button type="button" data-k="${k}" data-d="1" aria-label="Successivo">▶</button></div>`).join('');
+      $$('.frowe button',ov).forEach(x=>x.onclick=()=>{const n=FP.find(q=>q[0]===x.dataset.k)[2];face[x.dataset.k]=(face[x.dataset.k]+ +x.dataset.d+n)%n;drawF()})};drawF();
+    $('#fdice',ov).onclick=()=>{face=faceRnd();drawF()};
     $('#pback',ov).onclick=()=>profOpen();
     $('#psave',ov).onclick=()=>{const n=$('#pn',ov).value.trim();if(!n){$('#pn',ov).focus();return}const sc=$('#ps',ov).value.trim();
-      if(editId==='new'){const id='u'+Date.now().toString(36);PROF.list.push({id,name:n,av,school:sc});profSave();profSwitch(id)}
-      else{ed.name=n;ed.av=av;ed.school=sc;profSave();profOpen();const h=document.getElementById('hprof');if(h)h.outerHTML=profChip(),bindProf()}};
+      if(editId==='new'){const id='u'+Date.now().toString(36);PROF.list.push({id,name:n,av:'🍸',face,school:sc});profSave();profSwitch(id)}
+      else{ed.name=n;ed.face=face;ed.school=sc;profSave();if(SBS.get()&&sbOn()&&editId===PROF.active)sbReq('/rest/v1/profiles?id=eq.'+SBS.get().uid,{method:'PATCH',body:{name:n,avatar:avStr(ed),school:sc},prefer:'return=minimal'}).catch(()=>{});profOpen();const h=document.getElementById('hprof');if(h)h.outerHTML=profChip(),bindProf()}};
     return}
   ov.innerHTML=`<div class="pbox"><div style="display:flex;justify-content:space-between;align-items:center"><h2 class="name" style="font-size:30px;margin:0">Chi sei?</h2><button class="btn ghost" id="pclose" style="padding:6px 12px">Chiudi</button></div>
   <p class="mono" style="margin:6px 0 10px">I profili restano su questo dispositivo: ognuno ha i suoi progressi e i suoi record.</p>
-  <div class="plist">${PROF.list.map(p=>{const s=profStats(p.id);return `<div class="prow ${p.id===PROF.active?'on':''}"><button type="button" class="pmain" data-id="${p.id}"><span class="hpav">${p.av}</span><span><b>${esc(p.name)}</b><small>${p.school?esc(p.school)+' · ':''}imparati ${s.learned}/${CK.length} · rush ${s.rush}${s.disco?' · disco '+s.disco:''}</small></span></button><button type="button" class="pedit" data-e="${p.id}" aria-label="Modifica">✎</button>${PROF.list.length>1?`<button type="button" class="pdel" data-x="${p.id}" aria-label="Elimina">🗑</button>`:''}</div>`}).join('')}</div>
+  <div class="plist">${PROF.list.map(p=>{const s=profStats(p.id);return `<div class="prow ${p.id===PROF.active?'on':''}"><button type="button" class="pmain" data-id="${p.id}"><span class="hpav">${avHTML(p)}</span><span><b>${esc(p.name)}</b><small>${p.school?esc(p.school)+' · ':''}imparati ${s.learned}/${CK.length} · rush ${s.rush}${s.disco?' · disco '+s.disco:''}</small></span></button><button type="button" class="pedit" data-e="${p.id}" aria-label="Modifica">✎</button>${PROF.list.length>1?`<button type="button" class="pdel" data-x="${p.id}" aria-label="Elimina">🗑</button>`:''}</div>`}).join('')}</div>
   <button class="btn primary" id="pnew" style="width:100%;margin-top:10px">+ Nuovo profilo</button>${sbOn()?`<button class="btn hcloud" id="pcloud">☁ Account e classi${SBS.get()?' · '+SBS.get().email:''}</button>`:''}</div>`;
   $('#pclose',ov).onclick=()=>{ov.hidden=true};
   $('#pnew',ov).onclick=()=>profOpen('new');const pc=$('#pcloud',ov);if(pc)pc.onclick=()=>cloudOpen();
@@ -1519,7 +1557,7 @@ async function sbRefresh(){const s=SBS.get();if(!s||!s.rt)return;try{const j=awa
 function sbSession(j){SBS.set({at:j.access_token,rt:j.refresh_token,exp:Date.now()+j.expires_in*1000,uid:j.user.id,email:j.user.email})}
 async function sbSignUp(email,pw,name,role){const j=await sbReq('/auth/v1/signup',{method:'POST',body:{email,password:pw},anon:true});
   if(!j.access_token)throw new Error('Controlla la mail per confermare l\'account, poi accedi');
-  sbSession(j);await sbReq('/rest/v1/profiles',{method:'POST',body:{id:j.user.id,name,role,avatar:profCur().av,school:profCur().school||''},prefer:'return=minimal'});return j}
+  sbSession(j);await sbReq('/rest/v1/profiles',{method:'POST',body:{id:j.user.id,name,role,avatar:avStr(profCur()),school:profCur().school||''},prefer:'return=minimal'});return j}
 async function sbSignIn(email,pw){const j=await sbReq('/auth/v1/token?grant_type=password',{method:'POST',body:{email,password:pw},anon:true});sbSession(j);return j}
 const sbOut=()=>SBS.set(null);
 async function sbMe(){const s=SBS.get();if(!s)return null;const r=await sbReq('/rest/v1/profiles?id=eq.'+s.uid+'&select=*');return r[0]||null}
@@ -1576,7 +1614,7 @@ async function cloudOpen(msg){
     try{const mem=await sbReq('/rest/v1/members?class_id=eq.'+b.dataset.c+'&select=user_id,profiles(name,avatar)');
       const ids=mem.map(m=>m.user_id);const pr=ids.length?await sbReq('/rest/v1/progress?user_id=in.('+ids.join(',')+')&select=user_id,learned,best_rush,best_disco,pour_best,updated_at'):[];
       const pm={};pr.forEach(p=>pm[p.user_id]=p);
-      box.innerHTML=`<h3 class="cbh">${esc(b.dataset.n)} · ${mem.length} allievi</h3>`+(mem.length?`<table class="ctab"><tr><th>Allievo</th><th>Imparati</th><th>Rush</th><th>Disco</th><th>Ultimo accesso</th></tr>${mem.sort((a,c)=>((pm[c.user_id]||{}).learned||0)-((pm[a.user_id]||{}).learned||0)).map(m=>{const p=pm[m.user_id]||{};return `<tr><td>${esc((m.profiles&&m.profiles.avatar)||'')} ${esc((m.profiles&&m.profiles.name)||'?')}</td><td><b>${p.learned||0}</b>/${CK.length}</td><td>${p.best_rush||0}</td><td>${p.best_disco||0}</td><td>${p.updated_at?new Date(p.updated_at).toLocaleDateString('it-IT'):'—'}</td></tr>`}).join('')}</table>`:'<p class="mono">Ancora nessun allievo: dai loro il codice.</p>')}
+      box.innerHTML=`<h3 class="cbh">${esc(b.dataset.n)} · ${mem.length} allievi</h3>`+(mem.length?`<table class="ctab"><tr><th>Allievo</th><th>Imparati</th><th>Rush</th><th>Disco</th><th>Ultimo accesso</th></tr>${mem.sort((a,c)=>((pm[c.user_id]||{}).learned||0)-((pm[a.user_id]||{}).learned||0)).map(m=>{const p=pm[m.user_id]||{};return `<tr><td><span class="tav">${avHTML(m.profiles&&m.profiles.avatar)}</span> ${esc((m.profiles&&m.profiles.name)||'?')}</td><td><b>${p.learned||0}</b>/${CK.length}</td><td>${p.best_rush||0}</td><td>${p.best_disco||0}</td><td>${p.updated_at?new Date(p.updated_at).toLocaleDateString('it-IT'):'—'}</td></tr>`}).join('')}</table>`:'<p class="mono">Ancora nessun allievo: dai loro il codice.</p>')}
     catch(e){box.innerHTML='<p class="cmsg">'+esc(e.message)+'</p>'}});
 }
 
