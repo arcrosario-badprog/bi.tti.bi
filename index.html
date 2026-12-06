@@ -239,13 +239,14 @@ body .rb.pshk.rdy{background:var(--am,#FFC857);box-shadow:0 0 16px #FFC85788}
  body .bar-grid .rstbtn{display:block!important;grid-column:1/3!important;justify-self:start}
  body .bar-grid .sndbtn{grid-row:1!important;grid-column:1/-1!important;justify-self:center;min-height:34px!important;min-width:50px!important}
  body .bar-grid .g-side>:first-child{grid-row:2!important;grid-column:1/-1!important;margin:0}
- body .bar-grid>.g-pourwrap{grid-row:3!important;grid-column:1/-1!important;position:relative;height:var(--sceneh)!important;min-height:0!important;max-height:none!important;flex:none!important;transition:height .22s ease;overflow:hidden;border-radius:14px}
+ body .bar-grid>.g-pourwrap{grid-row:4!important;grid-column:1/-1!important;position:relative;height:var(--sceneh)!important;min-height:0!important;max-height:none!important;flex:none!important;transition:height .22s ease;overflow:hidden;border-radius:14px}
  body .bar-grid .g-pourwrap .pour{min-height:0!important;flex:1 1 auto;height:100%}
  body .bar-grid .tzone{position:absolute;right:6px;top:6px;z-index:5;min-height:0!important;padding:0!important;background:none!important;border:0!important}
  body .bar-grid .tzone .tzh,body .bar-grid .tzone .vact{display:none!important}
  body .bar-grid .readout b{font-size:20px}
- body .bar-grid .glassbar{grid-row:4!important;grid-column:1/-1!important;min-height:30px!important;padding:2px 10px!important;border-top-width:1px!important}
- body .bar-grid>.bsr{grid-row:5!important;grid-column:1/-1!important;display:none!important;z-index:5!important}
+ body .bar-grid .glassbar.lk{display:none!important}
+ body .bar-grid .glassbar{grid-row:5!important;grid-column:1/-1!important;min-height:30px!important;padding:2px 10px!important;border-top-width:1px!important}
+ body .bar-grid>.bsr{grid-row:3!important;grid-column:1/-1!important;display:none!important;z-index:5!important}
  body[data-gt=bott] .bar-grid:not(:has(.g-shelves.inc))>.bsr{display:block!important}
  .sbl,.sbr{display:flex;flex-direction:column;align-items:center;justify-content:space-evenly;gap:6px;grid-row:6!important;padding:6px 0;min-height:0;overflow:hidden}
  .sbl{grid-column:1!important}.sbr{grid-column:3!important}
@@ -289,7 +290,7 @@ body .rb.pshk.rdy{background:var(--am,#FFC857);box-shadow:0 0 16px #FFC85788}
  body .bar-grid .acts{grid-row:7!important;grid-column:1/-1!important;display:flex;margin:0!important}
 }
 </style>
-<style id="subcss">.acts #mudbtn2{padding-left:8px!important;padding-right:8px!important;min-width:0!important;font-size:14px!important;flex:0 1 auto}.shelf .subp{display:none}.shelf[data-fs] .subp{display:flex;align-items:center;justify-content:center;text-align:center;border:1.5px solid var(--line);border-radius:12px;background:var(--surface);color:var(--ink);font:700 15px/1.1 var(--body);padding:6px;min-height:56px;cursor:pointer}.shelf[data-fs] .subp.on{background:var(--cy,#2DE2D3);color:#0C0E1A;border-color:var(--cy,#2DE2D3)}body .bar-grid .g-shelves .shelf[data-fs=""] .bt{display:none!important}body .bar-grid .g-shelves .shelf[data-fs="l"] .bt[data-sg="c"],body .bar-grid .g-shelves .shelf[data-fs="c"] .bt[data-sg="l"]{display:none!important}body .bar-grid .g-shelves .shelf[data-fs] .subp{height:100%}</style>
+<style id="subcss">html[data-skin="vintage"] .fsug li,html[data-skin="vintage"] .fsug li b{color:var(--ink)!important;border-bottom-color:rgba(0,0,0,.15)!important}html[data-skin="vintage"] .fsug li small{color:var(--muted)!important;opacity:1!important}html[data-skin="vintage"] .fsug li.on,html[data-skin="vintage"] .fsug li:hover{background:var(--am)!important;color:var(--ink)!important}.shelf[data-fs] .subp[data-sub="s"]{grid-column:1/-1}.spchip[aria-pressed="true"] small,.spchip[aria-pressed="true"] b{color:#0C0E1A!important}.acts #mudbtn2{padding-left:8px!important;padding-right:8px!important;min-width:0!important;font-size:14px!important;flex:0 1 auto}.shelf .subp{display:none}.shelf[data-fs] .subp{display:flex;align-items:center;justify-content:center;text-align:center;border:1.5px solid var(--line);border-radius:12px;background:var(--surface);color:var(--ink);font:700 15px/1.1 var(--body);padding:6px;min-height:56px;cursor:pointer}.shelf[data-fs] .subp.on{background:var(--cy,#2DE2D3);color:#0C0E1A;border-color:var(--cy,#2DE2D3)}body .bar-grid .g-shelves .shelf[data-fs=""] .bt{display:none!important}body .bar-grid .g-shelves .shelf[data-fs="l"] .bt:is([data-sg="c"],[data-sg="s"]),body .bar-grid .g-shelves .shelf[data-fs="c"] .bt:is([data-sg="l"],[data-sg="s"]),body .bar-grid .g-shelves .shelf[data-fs="s"] .bt:is([data-sg="l"],[data-sg="c"]){display:none!important}body .bar-grid .g-shelves .shelf[data-fs] .subp{height:100%}</style>
 </head>
 <body>
 <div class="wrap">
@@ -770,6 +771,7 @@ let SHGROUPS=["Base","Premium","Premium rum","Distillati di vino","Amari e vermo
 let SHSHORT=["Base","Premium","Rum premium","Dist. vino","Amari·Vermouth","Dolcificanti","Vini","Succhi·Gassate","Panna","Sciroppi"];
 let SHELVES=[["gin","vodka","rum_bianco","tequila","bourbon","triple_sec","campari","vermouth_rosso","aperol"],["old_tom","vodka_citron","vodka_vanilla","mezcal","rye","scotch","scotch_islay","irish"],["rum_ambrato","rum_scuro","rum_demerara","rum_agricole","rum_overproof","rum_smoky","rum_blackstrap","cachaca"],["cognac","brandy","calvados","pisco","grappa","assenzio"],["fernet","amaro_nonino","cynar","angostura_ml","vermouth_dry","lillet"],["maraschino","apricot_brandy","peach_brandy","peach_schnapps","amaretto","frangelico","liquore_caffe","liquore_passione","liquore_ciliegie","liquore_lampone","triple_sec_x","curacao","grand_marnier","chartreuse_verde","chartreuse_gialla","benedictine","drambuie","galliano","pimento","crema_cacao_scura","crema_cacao_chiara","crema_menta_bianca","crema_menta_verde","crema_cassis","crema_mure","crema_violetta"],["prosecco","champagne","vino_bianco","vino_rosso","porto","sherry_amontillado","sherry_palo"],["lime_succo","limone_succo","arancia","pompelmo","ananas","cranberry","pomodoro","purea_pesca","purea_maracuja","soda","soda_pompelmo","ginger_beer","ginger_ale","cola","tonica","energy"],["panna","crema_latte","crema_cocco","albume","tuorlo","espresso","caffe"],["sciroppo","sciroppo_agave","sciroppo_passione","sciroppo_demerara","sciroppo_miele","sciroppo_camomilla","honey_mix","sciroppo_lampone","granatina","orzata","falernum","donns_mix","cordiale_sambuco"]];
 SHELVES[5]=SHELVES[5].filter(x=>x!=="triple_sec_x");
+const SYR=SHELVES[9].slice(),SYRID=new Set(SYR);SHELVES[5]=SHELVES[5].concat(SYR);SHELVES.pop();SHGROUPS.pop();SHSHORT.pop();
 const CREMEID=new Set(["crema_cacao_scura","crema_cacao_chiara","crema_menta_bianca","crema_menta_verde","crema_cassis","crema_mure","crema_violetta"]);
 const DOK=new Set(["gin","vodka","rum_bianco","tequila","bourbon","triple_sec","campari","vermouth_rosso","aperol","lime_succo","limone_succo","arancia","pompelmo","ananas","cranberry","soda","soda_pompelmo","ginger_beer","ginger_ale","cola","tonica","energy"]);
 const COUNTERS=["angostura","orange_bitter","peychaud","worcestershire","zucchero_cubetto","zucchero","menta","lime_spicchi","zenzero","peperoncino_fette","basilico","chiodi","zucchero_vaniglia","ananas_pezzi"];
@@ -808,12 +810,12 @@ const $$=(s,r=document)=>[...r.querySelectorAll(s)];
 const PROF=(()=>{let l=[];try{l=JSON.parse(localStorage.getItem('bancoiba.profiles')||'[]')}catch(e){}if(!Array.isArray(l)||!l.length){l=[{id:'p1',name:'Ospite',av:'🍸',school:''}];try{localStorage.setItem('bancoiba.profiles',JSON.stringify(l))}catch(e){}}let a='p1';try{a=localStorage.getItem('bancoiba.active')||'p1'}catch(e){}if(!l.find(x=>x.id===a))a=l[0].id;return{list:l,active:a}})();
 const GLOB=['skin','snd','units'];const kpre=id=>id==='p1'?'bancoiba.':'bancoiba.u.'+id+'.';
 const store={get(k,d){try{const v=localStorage.getItem((GLOB.includes(k)?'bancoiba.':kpre(PROF.active))+k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem((GLOB.includes(k)?'bancoiba.':kpre(PROF.active))+k,JSON.stringify(v))}catch(e){}if(!GLOB.includes(k)){try{sbSchedule()}catch(e){}}}};
-const UNIT=7.5;
+const UNIT=7.5;let JIG=false;try{JIG=localStorage.getItem('jig')==='1'}catch(e){}const BU=()=>JIG?2.5:UNIT;
 /* bottiglie a caduta libera (soda, vini, bollicine): versata veloce, passo 5 ml = massimo comune divisore delle dosi di tutte le ricette */
 const FF=new Set(['soda','soda_pompelmo','ginger_beer','ginger_ale','cola','tonica','energy','prosecco','champagne','vino_bianco','vino_rosso']);const FFU=5,FFBEAT=125;
-const uOf=id=>FF.has(id)?FFU:UNIT,bOf=id=>FF.has(id)?FFBEAT:BEAT;
+const uOf=id=>FF.has(id)?FFU:BU(),bOf=id=>FF.has(id)?FFBEAT:BEAT;
 const NONALC=new Set();
-const snap=x=>Math.round(x/UNIT)*UNIT;
+const snap=x=>Math.round(x/BU())*BU();
 const f1=n=>{const v=Math.round(n*10)/10;return Number.isInteger(v)?String(v):String(v).replace('.',',')};
 const qty=(id,q)=>{const d=ING[id];return d.t==='ml'?fmtMl(q):q+' '+(q===1?d.u[0]:d.u[1])};
 let UNITS=store.get('units','metric');
@@ -878,7 +880,7 @@ const BT={"gin":{"s":"sq","g":"#7FB2CC","cap":"#C9D6DA","l":["GIN"]},"old_tom":{
 Object.assign(BT,{"grand_marnier":{"s":"round","g":"#D98A2B","cap":"#B8231F","l":["GRAND","MARNIER"]},"frangelico":{"s":"flask","g":"#B07A3E","cap":"#6B4A2A","l":["NOCCIOLA","FRANGELICO"]},"peach_brandy":{"s":"round","g":"#EFA878","cap":"#2A2A2A","l":["PEACH","BRANDY"]},"liquore_passione":{"s":"flask","g":"#F2B230","cap":"#2A2A2A","l":["LIQUORE","PASSIONE"]},"rum_smoky":{"s":"round","g":"#6E5A48","cap":"#2A2A2A","l":["RUM","SMOKY"]},"rum_blackstrap":{"s":"round","g":"#2E1B12","cap":"#B8231F","l":["RUM","BLACKSTRAP"]},"cynar":{"s":"round","g":"#3A2418","cap":"#B8231F","l":["CYNAR"]},"pimento":{"s":"sq","g":"#8A4A22","cap":"#2A2A2A","l":["ALLSPICE","DRAM"]},"sherry_amontillado":{"s":"tall","g":"#B8782A","cap":"#C9A24A","l":["SHERRY","AMONTILL."]},"sherry_palo":{"s":"tall","g":"#9A5A24","cap":"#C9A24A","l":["SHERRY","PALO CORT."]},"purea_maracuja":{"s":"jug","g":"#F2B230","cap":"#8A4A2A","l":["PUREA","PASSIONE"]},"sciroppo_passione":{"s":"round","g":"#F0A020","cap":"#8A5A2E","l":["SCIROPPO","PASSIONE"]},"sciroppo_demerara":{"s":"round","g":"#A86A2A","cap":"#8A5A2E","l":["SCIROPPO","DEMERARA"]}});
 /* bottiglie neon: silhouette per famiglia, bordo luminoso del colore dello scaffale, etichetta scura con nome */
 Object.assign(SHP,{bulb:{w:46,h:50,nw:12,nh:20,r:20},amaro:{w:46,h:42,nw:18,nh:12,r:9},rum:{w:36,h:60,nw:13,nh:18,r:13},syr:{w:34,h:50,nw:11,nh:10,r:7},carton:{w:38,h:60,nw:10,nh:12,r:3},can:{w:32,h:56,nw:22,nh:4,r:7}});
-let NCOL=['#5FD3FF','#9BF06B','#FFA24D','#FF8A5B','#FF4D6D','#FF6BD6','#C084FC','#FFE45E','#F2E6D0','#4DE0C2'];
+let NCOL=['#5FD3FF','#9BF06B','#FFA24D','#FF8A5B','#FF4D6D','#FF6BD6','#C084FC','#FFE45E','#F2E6D0'];
 const GOF={};SHELVES.forEach((r,i)=>r.forEach(id=>GOF[id]=i));
 {const set=(sh,ids)=>ids.forEach(i=>{if(BT[i])BT[i].s=sh});
  set('bulb',['cognac','brandy','calvados','pisco']);
@@ -2008,7 +2010,7 @@ function cw(n,show){const k=(n-1)%8;if(k===0)return n===1?(show?'BUBBLE':'bubble
 let VOICE=null;function pickVoice(){try{const v=speechSynthesis.getVoices();VOICE=v.find(x=>/^en[-_]US/i.test(x.lang))||v.find(x=>/^en/i.test(x.lang))||null}catch(e){}}
 try{pickVoice();speechSynthesis.addEventListener('voiceschanged',pickVoice)}catch(e){}
 let TTS_OK=null,BAC=null,NOTE=false;let TTS_LAT=null;
-function speakBeat(){if(FF.has(G.sel))return;const t=tgt(),room=t.def.cap-totalOf(t.items)-P.sn*UNIT;if(room<UNIT-.01)return;P.sn++;say(cw(P.sn,0))}
+function speakBeat(){if(FF.has(G.sel))return;const t=tgt(),room=t.def.cap-totalOf(t.items)-P.sn*BU();if(room<BU()-.01)return;P.sn++;say(cw(P.sn,0))}
 {let w=false;addEventListener('pointerdown',()=>{if(w)return;w=true;try{const u=new SpeechSynthesisUtterance(' ');u.volume=0;speechSynthesis.speak(u)}catch(e){}},{once:true,capture:true})}
 function beep(w){try{BAC=BAC||new (window.AudioContext||window.webkitAudioContext)();if(BAC.state==='suspended')BAC.resume();const o=BAC.createOscillator(),g=BAC.createGain(),t=BAC.currentTime,acc=(w==='bubble'||w==='one'),end=(w==='en');o.type='triangle';o.frequency.value=acc?880:end?520:660;g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.5,t+.01);g.gain.exponentialRampToValueAtTime(.0001,t+.12);o.connect(g);g.connect(BAC.destination);o.start(t);o.stop(t+.14)}catch(e){}}
 function say(w){if(!SND)return;
@@ -2018,7 +2020,7 @@ function say(w){if(!SND)return;
     if(TTS_OK===null){let st=false;u.onstart=()=>{st=true;TTS_OK=true};u.onerror=()=>{if(!st){TTS_OK=false}};setTimeout(()=>{if(!st&&TTS_OK===null){TTS_OK=false}},1200)}
     speechSynthesis.speak(u);if(TTS_OK===null)beep(w)}catch(e){beep(w)}}
 function tickSound(){say('bubble')}
-function beatOnce(){const u=P.u||UNIT,t=tgt(),room=t.def.cap-totalOf(t.items)-P.beats*u;
+function beatOnce(){const u=P.u||BU(),t=tgt(),room=t.def.cap-totalOf(t.items)-P.beats*u;
   if(room<u-.01){if(!P.full){P.full=true;flash('Recipiente pieno')}return}
   P.beats++;const r=$('#readout');if(r){r.classList.remove('beat');void r.offsetWidth;r.classList.add('beat')}}
 
@@ -2077,13 +2079,13 @@ function buildOrder(el){setCats(PPT.matches);
   <div class="g-side">
   ${G.free?freePanel():G.mode==='rush'?rushPanel():`<div class="card ticket cmp"><div class="order">${customer(0,G.idx)}<div style="flex:1;min-width:0"><div style="display:flex;justify-content:space-between;gap:10px"><span class="mono">Ordine ${G.idx+1}/5</span><span class="mono" id="tleft">${G.mode==='learn'?'💡 aiuto tra 15 s':G.limit+' s'}</span></div><h2>${lines} ${ck.n}</h2></div></div>${hintTxt?`<div class="rtxt">${hintTxt}</div>`:''}<div class="timer" aria-hidden="true"><i id="tbar"></i></div></div>`}
   <div class="tools">
-    <div class="sbl"><div class="rbw"><button class="rb" id="icebtn" type="button" aria-label="Riempi di ghiaccio">🧊</button><small id="icel">Ghiaccio</small></div><div class="rbw"><button class="rb ttab" role="tab" data-tp="ice" aria-selected="false" aria-label="Opzioni ghiaccio">❄️</button><small>Opzioni</small></div><div class="rbw"><button class="rb ttab" role="tab" data-tp="spoon" aria-selected="false" aria-label="Misure">🥄</button><small>Misure</small></div></div>
+    <div class="sbl"><div class="rbw"><button class="rb" id="icebtn" type="button" aria-label="Riempi di ghiaccio">🧊</button><small id="icel">Ghiaccio</small></div><div class="rbw"><button class="rb ttab" role="tab" data-tp="ice" aria-selected="false" aria-label="Opzioni ghiaccio">❄️</button><small>Opzioni</small></div><div class="rbw"><button class="rb ttab" role="tab" data-tp="spoon" aria-selected="false" aria-label="Misure"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M8 5H32L24 19H16Z" fill="#C9D3D6" stroke="#0E1417" stroke-width="1.5" stroke-linejoin="round"/><path d="M16 21H24L29 35H11Z" fill="#E5ECEF" stroke="#0E1417" stroke-width="1.5" stroke-linejoin="round"/></svg></button><small>Misure</small></div></div>
     <div class="sbr"><div class="rbw"><button class="rb qj" type="button" data-qj="limone_succo" aria-label="Succo di limone"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="16" fill="#F4E04D" stroke="#B89B1C" stroke-width="2"/><circle cx="20" cy="20" r="12" fill="none" stroke="#FFF7B0" stroke-width="1.4"/><path d="M20 8v24M8 20h24M11.5 11.5l17 17M28.5 11.5l-17 17" stroke="#FFF7B0" stroke-width="1.2"/></svg></button><small>Limone</small></div><div class="rbw"><button class="rb qj" type="button" data-qj="lime_succo" aria-label="Succo di lime"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="16" fill="#8FD14F" stroke="#4E8A1E" stroke-width="2"/><circle cx="20" cy="20" r="12" fill="none" stroke="#DFF5B0" stroke-width="1.4"/><path d="M20 8v24M8 20h24M11.5 11.5l17 17M28.5 11.5l-17 17" stroke="#DFF5B0" stroke-width="1.2"/></svg></button><small>Lime</small></div><div class="rbw"><button class="rb pshk" id="shbtn" type="button" aria-label="Shaker"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 2h5v3h-5z" fill="#C9D3D6" stroke="#0E1417" stroke-width=".8"/><path d="M8.2 5h7.6l-.9 3H9.1z" fill="#E5ECEF" stroke="#0E1417" stroke-width=".8"/><path d="M7.2 8h9.6l-1.5 14H8.7z" fill="#B8C4C9" stroke="#0E1417" stroke-width=".8"/></svg></button><small id="shbl">Shaker</small></div><div class="rbw"><button class="rb ttab" role="tab" data-tp="garn" aria-selected="false" aria-label="Guarnizione"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="14" cy="14" r="11.5" fill="#F4E04D" stroke="#B89B1C" stroke-width="1.5"/><circle cx="14" cy="14" r="8.6" fill="none" stroke="#FFF7B0" stroke-width="1.2"/><path d="M14 5.4v17.2M5.4 14h17.2M8 8l12 12M20 8L8 20" stroke="#FFF7B0" stroke-width="1"/><circle cx="25" cy="25" r="12.5" fill="#FF9A2E" stroke="#C0610A" stroke-width="1.5"/><circle cx="25" cy="25" r="9.4" fill="none" stroke="#FFD08A" stroke-width="1.2"/><path d="M25 15.6v18.8M15.6 25h18.8M18.4 18.4l13.2 13.2M31.6 18.4L18.4 31.6" stroke="#FFD08A" stroke-width="1"/></svg></button><small>Guarnizione</small></div></div>
     <div class="ttabs" role="tablist">${[['bott','Bottiglie'],['disp','Dispensa'],['bit','Bitter'],['garn','Guarn.'],['ice','Ghiaccio'],['spoon','Misure']].map(([k,n])=>`<button class="ttab" role="tab" data-tp="${k}" aria-selected="false">${n}</button>`).join('')}</div>
     <div class="tp" data-p="disp"><p class="mono only-wide" style="margin:2px 0 6px">Dispensa · tocca per aggiungere</p><div class="hs" id="disp">${COUNTERS.filter(k=>!BITS.includes(k)).map(k=>`<button class="chip dp" data-n="${k}" aria-label="Aggiungi ${ING[k].n}">${iconN(k)}<small>${ING[k].n}</small><span class="badge" hidden></span></button>`).join('')}</div></div>
     <div class="tp" data-p="bit"><p class="mono only-wide" style="margin:2px 0 6px">Bitter · tocca per aggiungere una goccia</p><div class="hs" id="bitd">${BITS.map(k=>`<button class="chip dp" data-n="${k}" aria-label="Aggiungi ${ING[k].n}">${iconN(k)}<small>${ING[k].n}</small><span class="badge" hidden></span></button>`).join('')}</div></div>
     <div class="tp" data-p="ice"><p class="mono only-wide" style="margin:10px 0 6px">Ghiaccio</p>${[['g','Bicchiere'],['m','Shaker']].map(([v,n])=>`<div class="icerow"><span class="mono" data-lbl="${v}">${n}</span>${[['cubes','Cubetti'],['crushed','Tritato'],['remove','Togli'],['drain',v==='g'?'Scola':'Filtra'],['change','Cambia']].map(([a,t])=>`<button class="chip" data-ice="${v}:${a}" aria-pressed="false">${t}</button>`).join('')}</div>`).join('')}</div>
-    <div class="tp" data-p="spoon"><p class="mono only-wide" style="margin:10px 0 6px">Misurini · 1 conta = ${fmtMl(UNIT)}</p><p class="mono" style="margin:0 0 6px;font-size:10px">Versando: ${fmtMl(UNIT)} a battito, 108 bpm. Per meno, scegli la bottiglia e tocca un misurino.</p><div class="wrapchips">${[[2.5,'½ spoon',fmtMl(2.5),4],[5,'Bar spoon',fmtMl(5),5],[10,'Cucchiaio',fmtMl(10),7]].map(([ml,n,l,r])=>`<button class="chip spchip" data-sp="${ml}" aria-label="${n} ${l}"><svg viewBox="0 0 46 14" aria-hidden="true"><ellipse cx="${r+2}" cy="7" rx="${r}" ry="${Math.max(3,r-1.5)}" fill="#C9D3D6" stroke="#0E1417" stroke-width="1.3"/><path d="M${2*r+4} 7 H44" stroke="#0E1417" stroke-width="2.4" stroke-linecap="round"/></svg><b style="font-size:12px">${n}</b><small>${l}</small></button>`).join('')}</div></div>
+    <div class="tp" data-p="spoon"><p class="mono only-wide" style="margin:10px 0 6px">Misure · quanto versi a ogni battito</p><p class="mono" style="margin:0 0 6px;font-size:10px">Stesso ritmo (${BPM} battiti al minuto): scegli di quanto cresce il bicchiere a ogni battito.</p><div class="wrapchips"><button class="chip spchip" data-jg="0" aria-pressed="${!JIG}"><b style="font-size:12px">Metal pour</b><small>${fmtMl(UNIT)} a battito</small></button><button class="chip spchip" data-jg="1" aria-pressed="${JIG}"><svg viewBox="0 0 40 40" aria-hidden="true" style="width:22px;height:22px"><path d="M8 5H32L24 19H16Z" fill="#C9D3D6" stroke="#0E1417" stroke-width="1.5" stroke-linejoin="round"/><path d="M16 21H24L29 35H11Z" fill="#E5ECEF" stroke="#0E1417" stroke-width="1.5" stroke-linejoin="round"/></svg><b style="font-size:12px">Jigger</b><small>${fmtMl(2.5)} a battito</small></button></div></div>
     <div class="tp" data-p="garn"><p class="mono only-wide" style="margin:10px 0 6px">Guarnizione · nessuna se non prevista</p><div class="wrapchips" id="garn">${Object.entries(GARN).map(([k,n])=>`<button class="chip" data-ga="${k}" aria-pressed="false">${n}</button>`).join('')}</div></div>
   </div>
   <div class="trays g-trays" id="trays"></div>
@@ -2097,7 +2099,7 @@ function buildOrder(el){setCats(PPT.matches);
     <div class="shhead"><b>Scegli la bottiglia</b><button type="button" id="shclose"><span class="sh-a">✕ Indietro</span><span class="sh-b">← Categorie</span></button></div>
     <div class="dd shdd"><button type="button" class="ddb" id="shddb"><span id="shddl">Gruppo</span><i aria-hidden="true">▾</i></button><ul class="ddl" id="shddu" hidden></ul></div>
     <div class="shtabs" role="tablist">${SHGROUPS.map((n,i)=>`<button class="shtab" role="tab" data-sh="${i}" data-full="${n.replace(' · Uova · Caffè',' e uova')}" aria-selected="${i===0}">${bottleSVG(SHELVES[i][0])}<span>${SHSHORT[i]}</span></button>`).join('')}<button class="shtab xt" type="button" data-tp="disp" data-full="Dispensa">${iconN('zucchero_cubetto')}<span>Dispensa</span></button><button class="shtab xt" type="button" data-tp="bit" data-full="Bitter">${iconN('angostura')}<span>Bitter</span></button></div>
-    ${SHELVES.map((r,i)=>`<div class="shelf${i===0?' on':''}" data-row="${i}" data-name="${SHGROUPS[i]}" data-short="${SHSHORT[i]}" role="group" aria-label="Scaffale"${SHGROUPS[i]==='Dolcificanti'?' data-fs=""':''}>${SHGROUPS[i]==='Dolcificanti'?'<button type="button" class="subp" data-sub="l">Liquori</button><button type="button" class="subp" data-sub="c">Creme</button>':''}${r.map(id=>`<button class="bt" data-b="${id}" data-sg="${CREMEID.has(id)?'c':'l'}" aria-pressed="false" aria-label="${ING[id].n}" title="${ING[id].n}">${bottleSVG(id)}<span class="nm">${BT[id].l.join(" ")}</span></button>`).join('')}</div>`).join('')}
+    ${SHELVES.map((r,i)=>`<div class="shelf${i===0?' on':''}" data-row="${i}" data-name="${SHGROUPS[i]}" data-short="${SHSHORT[i]}" role="group" aria-label="Scaffale"${SHGROUPS[i]==='Dolcificanti'?' data-fs=""':''}>${SHGROUPS[i]==='Dolcificanti'?'<button type="button" class="subp" data-sub="l">Liquori</button><button type="button" class="subp" data-sub="c">Creme</button><button type="button" class="subp" data-sub="s">Sciroppi</button>':''}${r.map(id=>`<button class="bt" data-b="${id}" data-sg="${CREMEID.has(id)?'c':SYRID.has(id)?'s':'l'}" aria-pressed="false" aria-label="${ING[id].n}" title="${ING[id].n}">${bottleSVG(id)}<span class="nm">${BT[id].l.join(" ")}</span></button>`).join('')}</div>`).join('')}
   </div>
   <div class="g-pour g-pourwrap"><div class="pour" id="scene" aria-label="Bancone: tieni premuto per versare"><svg id="scenesvg" viewBox="0 -36 360 260"></svg><div class="readout" id="readout"></div><div class="mixlist" id="mixlist"></div><div class="rhint" id="rhint">${hintTxt}</div><div class="flash" id="flash"></div></div><div class="tzone" id="tzone"><span class="tzh">🛠 Zona utensili · compaiono quando servono</span><div class="vact" id="vact" role="button" tabindex="0" aria-label="Utensile: trascinalo per mescolare, shakerare o frullare" hidden></div><button class="ftop" id="ftop" type="button" hidden></button></div></div>
   <div class="g-under"><button class="glassbar" id="glassbar" aria-haspopup="dialog"><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path d="M10 3 V15 M4 10 L10 16 L16 10" fill="none" stroke="#E9EEE8" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span id="gb-txt">Guarda sotto · scegli il bicchiere</span></button><button class="exitbtn rstbtn" id="rst" type="button" aria-label="Ricomincia il cocktail">↺ Da capo</button><button class="sndbtn" id="snd" aria-label="Suono del battito">${SND?'🔊':'🔈'}</button><button class="exitbtn" id="exitgame" aria-label="Esci dal gioco e torna al menu">✕ Esci</button></div>
@@ -2138,7 +2140,7 @@ function buildOrder(el){setCats(PPT.matches);
   $$('.subp').forEach(b=>b.onclick=()=>{const sh=b.closest('.shelf');sh.dataset.fs=b.dataset.sub;$$('.subp',sh).forEach(x=>x.classList.toggle('on',x===b))});
   $$('[data-sh]').forEach(b=>b.onclick=()=>{const k=b.dataset.sh;$$('.shelf[data-fs]').forEach(sh=>{sh.dataset.fs='';$$('.subp',sh).forEach(x=>x.classList.remove('on'))});{const g=$('.g-shelves');if(g)g.classList.add('inc')}$$('[data-sh]').forEach(t=>t.setAttribute('aria-selected',String(t.dataset.sh===k)));$$('.shelf').forEach(r=>r.classList.toggle('on',r.dataset.row===k));window.shLab&&window.shLab()});
   $$('[data-qj]').forEach(b=>b.onclick=()=>{const t=$('[data-b="'+b.dataset.qj+'"]');if(t)t.click()});
-  $$('[data-sp]').forEach(b=>b.onclick=()=>{spoon(+b.dataset.sp);if(PPT.matches)setTab('bott')});
+  $$('[data-jg]').forEach(b=>b.onclick=()=>{JIG=b.dataset.jg==='1';try{localStorage.setItem('jig',JIG?'1':'0')}catch(e){}$$('[data-jg]').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));flash(JIG?'Jigger: '+fmtMl(2.5)+' a battito':'Metal pour: '+fmtMl(UNIT)+' a battito');updAll();if(PPT.matches)setTab('bott')});
   {const ib=$('#icebtn');if(ib){ib.addEventListener('click',quickIce)}}
   $$('[data-ice]').forEach(b=>b.onclick=()=>{const [v,a]=b.dataset.ice.split(':');iceAct(v,a)});
   $('#undo').onclick=()=>{tgt().items.pop();G.cur.stirred=false;updAll()};
@@ -2159,7 +2161,7 @@ function buildOrder(el){setCats(PPT.matches);
   {const fb=$('#ftop');fb.addEventListener('pointerdown',e=>e.stopPropagation());
    fb.onclick=()=>{const c=G.cur;if(!G.sel||!c.glass||AN||ING[G.sel].t!=='ml')return;
      const rem=GLASSES[c.glass].cap-totalOf(c.items)-totalOf(c.mix.items);
-     if(rem<UNIT){flash('Il bicchiere è già pieno');return}
+     if(rem<BU()){flash('Il bicchiere è già pieno');return}
      const id=G.sel;mergeAdd(c.items,{id,amt:Math.round(rem*10)/10});(c.fill=c.fill||{})[id]=true;
      flash((NONALC.has(id)?'FILL · ':'TOP · ')+ING[id].n+' +'+fmtMl(rem));updAll()}}
   if(G.free){
@@ -2210,7 +2212,7 @@ function shOpen(){const u=$('#shddu');if(u)u.hidden=true;const row=G.sel?SHELVES
   setTimeout(()=>{const b=$('.bt.lhint,.bt.sel');if(b)try{b.scrollIntoView({block:'center'})}catch(x){}},30)}
 function shClose(){document.body.classList.remove('shv');const g=$('.g-shelves');if(g)g.classList.remove('inc')}
 function updBottles(){const ts=$('#takesub'),tb=$('#takeb');if(ts)ts.textContent=G.sel?'In mano: '+ING[G.sel].n+' · tocca per cambiare':'tocca per scegliere';if(tb)tb.classList.toggle('has',!!G.sel);$$('.bt').forEach(b=>{const on=b.dataset.b===G.sel;b.classList.toggle('sel',on);b.setAttribute('aria-pressed',String(on))})}
-function updRack(){$$('[data-g]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.g===G.cur.glass)));const t=$('#gb-txt');if(t)t.textContent=!G.cur.glass?'Scegli bicchiere e recipiente':G.cur.method?GLASSES[G.cur.glass].n+' · '+METHODS[G.cur.method][0]+' 🔒':GLASSES[G.cur.glass].n+' · scegli il recipiente'}
+function updRack(){$$('[data-g]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.g===G.cur.glass)));{const gb=$('#glassbar');if(gb)gb.classList.toggle('lk',!!(G.cur.glass&&G.cur.method))}const t=$('#gb-txt');if(t)t.textContent=!G.cur.glass?'Scegli bicchiere e recipiente':G.cur.method?GLASSES[G.cur.glass].n+' · '+METHODS[G.cur.method][0]+' 🔒':GLASSES[G.cur.glass].n+' · scegli il recipiente'}
 const WIDE=matchMedia('(min-width:900px) and (min-height:720px)');
 const HOVDEF='Passa il mouse su una bottiglia, una vaschetta o un bicchiere';
 function hovInfo(t){const h=$('#hov');if(!h)return;if(!t){h.innerHTML='<span class="hk">'+HOVDEF+'</span>';h.classList.remove('on');return}
@@ -2426,7 +2428,7 @@ function updScene(){
   const gl=layersOf(cur),ml=layersOfItems(cur.mix.items);
   const pouring=P.holding&&G.sel&&ING[G.sel].t==='ml';
   const onMix=!!mg;
-  if(pouring){const u=P.u||UNIT,sa=Math.round(P.amt/u)*u;if(sa>0)(onMix?ml:gl).push({ml:sa,c:ING[G.sel].c})}
+  if(pouring){const u=P.u||BU(),sa=Math.round(P.amt/u)*u;if(sa>0)(onMix?ml:gl).push({ml:sa,c:ING[G.sel].c})}
   let o=`<defs><linearGradient id="wd" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#CAD3D6"/><stop offset="1" stop-color="#7C878D"/></linearGradient></defs>`;
   o+=`<rect x="-1500" y="198" width="3360" height="400" fill="url(#wd)"/><rect x="-1500" y="196" width="3360" height="4" fill="#F1F5F6"/><path d="M-1500 210 H1860 M-1500 218 H1860" stroke="#56616A" stroke-width="1" opacity=".5"/>`;
   const fin=(!pouring&&!AN)?finishedCk():null;
@@ -2471,8 +2473,8 @@ function updScene(){
   {const sl=$('#shbl'),sb=$('#shbtn');if(sl&&sb){const m=cur.method,k=(m==='muddle'&&!cur.muddled)||pestaPend(cur)?'pesta':(m==='build'||m==='muddle'||m==='stir')?'mescola':m==='blend'?'frulla':'shake';if(!sb._svg)sb._svg=sb.innerHTML;if(sb._k!==k){sb._k=k;sb.innerHTML=k==='pesta'?'🔨':k==='mescola'?'🥄':k==='frulla'?'🌀':sb._svg}sb.classList.toggle('pmud',k==='pesta');{const b2=$('#mudbtn2');if(b2)b2.textContent=(m==='build'||(m==='muddle'&&cur.muddled))?'🥄 Mescola':'🔨 Pesta'}sl.textContent=k==='pesta'?'Pesta':k==='mescola'?'Mescola':k==='frulla'?'Frulla':m==='shake'?'Shakera':'Shaker';sb.classList.toggle('rdy',(k==='shake'||k==='frulla')&&!!onMix&&cur.mix.items.length>0&&!cur.worked)}}
   {const bg=$('.bar-grid');if(bg){const ex=!!pouring||!!AN||(cur.worked&&cur.mix.items.length>0);if(ex){clearTimeout(bg._t);bg._t=0;bg.classList.add('pr')}else if(bg.classList.contains('pr')&&!bg._t){bg._t=setTimeout(()=>{bg.classList.remove('pr');bg._t=0},700)}}}
   {const vb=$('#vact');if(vb){vb.hidden=!onMix||!!AN;if(vb.dataset.m!==cur.method){vb.dataset.m=cur.method||'';vb.innerHTML=TOOLHTML[cur.method]||''}}}
-  if(ro){if(pouring){const a=P.beats*(P.u||UNIT);ro.innerHTML=`<i class="cw">${FF.has(G.sel)?'💧':cw(P.beats,1)}</i><b>${fmtMl(a)}</b><span>${ING[G.sel].n}</span>`}
-    else ro.innerHTML=`<b>${fmtMl(tot)}</b><span>${G.sel?ING[G.sel].n+' · '+(FF.has(G.sel)?'caduta libera, veloce':fmtMl(UNIT)+' a battito'):(onMix?METHODS[cur.method][0]:'Build')}</span>`}
+  if(ro){if(pouring){const a=P.beats*(P.u||BU());ro.innerHTML=`<i class="cw">${FF.has(G.sel)?'💧':cw(P.beats,1)}</i><b>${fmtMl(a)}</b><span>${ING[G.sel].n}</span>`}
+    else ro.innerHTML=`<b>${fmtMl(tot)}</b><span>${G.sel?ING[G.sel].n+' · '+(FF.has(G.sel)?'caduta libera, veloce':fmtMl(BU())+' a battito'):(onMix?METHODS[cur.method][0]:'Build')}</span>`}
 }
 let flashT=0;
 function flash(m){const f=$('#flash');if(!f)return;f.textContent=m;f.classList.add('on');clearTimeout(flashT);flashT=setTimeout(()=>f.classList.remove('on'),1500)}
@@ -2488,13 +2490,13 @@ function pourTick(ts){
   const dt=Math.min(.05,(ts-P.last)/1000);P.last=ts;
   while(ts>=P.next){beatOnce();P.next+=P.b||BEAT}
   {const lead=Math.min(450,TTS_LAT==null?220:TTS_LAT);while(ts+lead>=P.ns){speakBeat();P.ns+=BEAT}}
-  const tgtAmt=P.beats*(P.u||UNIT);P.amt+=(tgtAmt-P.amt)*Math.min(1,dt*16);
+  const tgtAmt=P.beats*(P.u||BU());P.amt+=(tgtAmt-P.amt)*Math.min(1,dt*16);
   updScene();P.raf=requestAnimationFrame(pourTick);
 }
 function stopPour(){
   if(!P.holding)return;
   P.holding=false;cancelAnimationFrame(P.raf);
-  const u=P.u||UNIT,amt=P.beats*u;P.amt=0;P.beats=0;
+  const u=P.u||BU(),amt=P.beats*u;P.amt=0;P.beats=0;
   if(amt>=u&&G.sel)addItem(G.sel,amt);
   if($('#scenesvg'))updAll();
 }
@@ -2660,7 +2662,7 @@ addEventListener('resize',()=>{fitW=0;fitSoon()});
 
 /* ---------- avvio ---------- */
 S.id=CK[Math.floor(Math.random()*CK.length)].id;
-SHELVES.forEach((r,i)=>{if(i>=7)r.forEach(id=>NONALC.add(id))});
+SHELVES.forEach((r,i)=>{if(i>=7)r.forEach(id=>NONALC.add(id))});SYR.forEach(id=>NONALC.add(id));
 renderStudy();renderBook();renderBar();fitSoon();renderHome();updSkinBtn();{const gb=$('#gearbtn');if(gb)gb.onclick=()=>{HS.fromApp=true;openSet()};const tt=$('#toptitle');if(tt)tt.onclick=()=>{HS.set=false;show('home')}}{const sb=$('#skinbtn');if(sb)sb.onclick=()=>applySkin(SKIN==='neon'?'vintage':'neon')}show('home');
 </script>
 <style id="neon">
