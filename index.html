@@ -179,7 +179,7 @@ main{padding-bottom:150px}
 .cbh{margin:16px 0 6px;font:800 14px var(--display);letter-spacing:.04em;text-transform:uppercase;color:var(--pk,#FF3D8B)}
 .crow{border:1.5px solid var(--line);border-radius:12px;padding:4px;margin-bottom:6px}.crow>b{display:block;padding:8px}
 .cview{display:block;width:100%;text-align:left;background:none;border:0;color:inherit;font:inherit;padding:8px;cursor:pointer}.cview small{display:block;font:500 11px var(--mono);opacity:.8}.ccode{font-weight:800;letter-spacing:.12em;color:var(--cy,#2DE2D3)}
-.ctab{width:100%;border-collapse:collapse;font:500 13px var(--body)}.ctab th{font:700 10px var(--mono);text-align:left;opacity:.7;text-transform:uppercase;padding:4px}.ctab td{padding:6px 4px;border-top:1px solid var(--line)}
+.srow{cursor:pointer}.srow:hover{background:rgba(0,0,0,.05)}.ctab{width:100%;border-collapse:collapse;font:500 13px var(--body)}.ctab th{font:700 10px var(--mono);text-align:left;opacity:.7;text-transform:uppercase;padding:4px}.ctab td{padding:6px 4px;border-top:1px solid var(--line)}
 .hcloud{width:100%;margin-top:6px}
 </style>
 <style id="facecss">
@@ -1101,7 +1101,7 @@ three-dots-and-a-dash #E8A24A #D8842E`.split('\n').forEach(l=>{const t=l.trim().
   else{o.a=t[1];o.b=t[2];t.slice(3).forEach(x=>{if(x[0]==='f')o.f=x.slice(1);else if(x[0]==='h')o.h=+x.slice(1)})}
   LOOK[id]=o});
 const FILLF={coppa:.9,flute:.92,champagne:.9,calice:.8,goblet:.84,tumbler:.84,highball:.88,collins:.9,mug:.86,hurricane:.84,irish:.9};
-function lookInner(ck){
+function lookInner(ck,gs){
   const g=GLASSES[ck.glass];if(!g)return '';
   const lk=LOOK[ck.id]||{a:'#E8E0C8',b:'#D8CCA8'},uidn=++uid,H=g.bottom-g.top,yS=g.bottom-H*(FILLF[ck.glass]||.84);
   const hf=lk.f?(lk.h||9):0,yL=yS+hf;
@@ -1119,8 +1119,8 @@ function lookInner(ck){
   if(ck.items.some(x=>FIZZY.has(x.i)))for(let i=0;i<12;i++)o+=`<circle class="bbl" style="animation-delay:${(i*.23).toFixed(2)}s" cx="${(g.rl+4+(g.rr-g.rl-8)*fr(i*2+1)).toFixed(1)}" cy="${(yL+(g.bottom-yL)*(.2+.75*fr(i+5))).toFixed(1)}" r="${(.9+fr(i+2)*1.2).toFixed(1)}" fill="#fff" opacity=".55"/>`;
   o+=`<g opacity=".55">${iceG(g,ck.gice)}</g>`;
   o+=`<rect x="${g.rl+5}" y="${(yS+4).toFixed(1)}" width="3.4" height="${Math.max(10,(g.bottom-yS)*.6).toFixed(1)}" rx="1.7" fill="#fff" opacity=".3"/></g><path class="gline" d="${g.path}"/>${g.x}`;
-  if(['highball','collins','hurricane'].includes(ck.glass)&&ck.gice!=='none')o+=`<path d="M${g.rr-13} ${g.bottom-14} L${g.rr-3} ${g.top-24}" stroke="#E8E4DA" stroke-width="3.4" stroke-linecap="round" opacity=".92"/><path d="M${g.rr-13} ${g.bottom-14} L${g.rr-3} ${g.top-24}" stroke="#D8453A" stroke-width="3.4" stroke-dasharray="4 5" stroke-linecap="round"/>`;
-  o+=garnishSVG(new Set(ck.garn.map(a=>a[0])),g,0,0,1);
+  if(!gs&&['highball','collins','hurricane'].includes(ck.glass)&&ck.gice!=='none')o+=`<path d="M${g.rr-13} ${g.bottom-14} L${g.rr-3} ${g.top-24}" stroke="#E8E4DA" stroke-width="3.4" stroke-linecap="round" opacity=".92"/><path d="M${g.rr-13} ${g.bottom-14} L${g.rr-3} ${g.top-24}" stroke="#D8453A" stroke-width="3.4" stroke-dasharray="4 5" stroke-linecap="round"/>`;
+  o+=garnishSVG(gs||new Set(ck.garn.map(a=>a[0])),g,0,0,1);
   return o;
 }
 function revealHTML(ck,cur){
@@ -1858,13 +1858,49 @@ function privOpen(back){
   <h3 class="cbh">Senza account</h3><p>Se non crei un account, profili, ricette imparate e punteggi restano solo su questo dispositivo. Non ci arrivano.</p>
   <h3 class="cbh">Con un account: quali dati</h3><p>Email, nome (anche inventato), avatar, nome della scuola (facoltativo), classi a cui partecipi e progressi di gioco (ricette imparate, punteggi, ultimo accesso). La password è gestita dal servizio di accesso in forma protetta: io non posso leggerla.</p>
   <h3 class="cbh">A cosa servono</h3><p>Solo a far funzionare l'app: farti accedere, ritrovare i progressi su altri dispositivi e, se sei in una classe, permettere al tuo insegnante di seguire i tuoi progressi. Nessuna pubblicità, nessuna vendita di dati, nessun tracciamento.</p>
-  <h3 class="cbh">Chi li vede</h3><p>Solo tu e, se entri in una classe con il codice, l'insegnante che l'ha creata (vede nome, progressi e ultimo accesso, non la password). Altri allievi non vedono i tuoi dati. I dati sono conservati presso il fornitore tecnico Supabase, che li tratta per mio conto.</p>
+  <h3 class="cbh">Chi li vede</h3><p>Solo tu e, se entri in una classe con il codice, l'insegnante che l'ha creata (vede nome, progressi e ultimo accesso, non la password). L'insegnante può anche scrivere commenti sulla tua scheda: li vedi solo tu e lui. Altri allievi non vedono i tuoi dati. I dati sono conservati presso il fornitore tecnico Supabase, che li tratta per mio conto.</p>
   <h3 class="cbh">Quanto restano</h3><p>Finché l'account esiste. Puoi cancellarlo quando vuoi con il pulsante <b>Elimina il mio account</b> (in "Account e classi"): profilo, progressi e iscrizioni vengono eliminati subito.</p>
   <h3 class="cbh">I tuoi diritti</h3><p>Puoi chiedere di accedere ai tuoi dati, correggerli, cancellarli, limitarne l'uso o riceverne una copia, scrivendo all'email qui sopra. Hai anche il diritto di rivolgerti al Garante per la protezione dei dati personali (garanteprivacy.it).</p>
   <h3 class="cbh">Minorenni</h3><p>In Italia chi ha meno di 14 anni ha bisogno del consenso di un genitore per creare un account. Per gli allievi di una scuola, l'iscrizione e il consenso passano dalla scuola o dai genitori.</p>
   <h3 class="cbh">Memoria del dispositivo</h3><p>L'app salva sul dispositivo solo ciò che serve a funzionare (profili, progressi, accesso). Non usa cookie di pubblicità o di analisi.</p>
   </div>`;
   document.getElementById('pvback').onclick=()=>{back?back():profOpen()};
+}
+
+/* scheda allievo (lato insegnante) */
+async function studOpen(sid,name,av,cid){
+  const ov=document.getElementById('profov');if(!ov)return;ov.hidden=false;
+  const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+  const s=SBS.get();if(!s)return cloudOpen();
+  const back=()=>{cloudOpen().then(()=>{const b=document.querySelector('.cview[data-c="'+cid+'"]');if(b)b.click()})};
+  ov.innerHTML='<div class="pbox"><p class="mono">Carico la scheda…</p></div>';
+  let p={},h={},cm=[],err='';
+  try{const r=await sbReq('/rest/v1/progress?user_id=eq.'+sid+'&select=learned,best_rush,best_disco,pour_best,updated_at,hist:data->hist');p=r[0]||{};h=p.hist||{}}catch(e){err=e.message}
+  try{cm=await sbReq('/rest/v1/comments?student_id=eq.'+sid+'&select=id,body,created_at&order=created_at.desc&limit=50')}catch(e){}
+  const dk=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+  const days=[];for(let i=13;i>=0;i--){const d=new Date();d.setDate(d.getDate()-i);days.push({d,k:dk(d)})}
+  const vals=days.map(x=>h[x.k]||{n:0,e:0,l:0});const mx=Math.max(4,...vals.map(v=>v.n));
+  const W=300,H=96,bw=W/14;
+  const bars=vals.map((v,i)=>{const ok=Math.max(0,v.n-v.e),hk=ok/mx*H,he=v.e/mx*H;return `<rect x="${i*bw+4}" y="${H-hk-he}" width="${bw-8}" height="${he}" fill="#C42B1C"/><rect x="${i*bw+4}" y="${H-hk}" width="${bw-8}" height="${hk}" fill="currentColor" opacity=".7"/>`}).join('');
+  const lab=days.map((x,i)=>i%2===0?`<text x="${i*bw+bw/2}" y="${H+12}" font-size="9" text-anchor="middle" fill="currentColor" opacity=".7">${x.d.getDate()}</text>`:'').join('');
+  const sum=a=>a.reduce((t,v)=>({n:t.n+v.n,e:t.e+v.e}),{n:0,e:0});
+  const last=sum(vals.slice(7)),prev=sum(vals.slice(0,7));
+  let trend='Pochi dati per il confronto: servono almeno 5 prove a settimana.';
+  if(last.n>=5&&prev.n>=5){const a=Math.round(last.e/last.n*100),b=Math.round(prev.e/prev.n*100),df=a-b;trend=`Errori: <b>${a}%</b> negli ultimi 7 giorni, prima ${b}%. `+(df<0?`<b style="color:#1B7A4B">Migliora di ${-df} punti</b>`:df>0?`<b style="color:#C42B1C">Peggiora di ${df} punti</b>`:'Stabile')}
+  else if(last.n>=1)trend=`Ultimi 7 giorni: ${last.n} prove, ${last.e} con errori. `+trend;
+  const ls=vals.filter(v=>v.l>0);const learnT=ls.length>1?`Ricette imparate: da ${ls[0].l} a ${ls[ls.length-1].l} in 14 giorni.`:'';
+  const nodata=!Object.keys(h).length;
+  ov.innerHTML=`<div class="pbox"><div style="display:flex;justify-content:space-between;align-items:center"><h2 class="name" style="font-size:26px;margin:0"><span class="tav">${avHTML(av)}</span> ${esc(name||'Allievo')}</h2><button class="btn ghost" id="sback" style="padding:6px 12px">Indietro</button></div>${err?`<p class="cmsg">${esc(err)}</p>`:''}
+  <table class="ctab" style="margin-top:8px"><tr><th>Imparati</th><th>Rush</th><th>Disco</th><th>Versata</th><th>Ultimo accesso</th></tr><tr><td><b>${p.learned||0}</b>/${CK.length}</td><td>${p.best_rush||0}</td><td>${p.best_disco||0}</td><td>${p.pour_best||0}</td><td>${p.updated_at?new Date(p.updated_at).toLocaleDateString('it-IT'):'—'}</td></tr></table>
+  <h3 class="cbh">Andamento, ultimi 14 giorni</h3>
+  ${nodata?'<p class="mono">Ancora nessun dato: l\'app registra le prove da oggi, il grafico si riempie man mano che l\'allievo si allena.</p>':`<svg viewBox="0 0 ${W} ${H+16}" width="100%" role="img" aria-label="Prove al giorno, errori in rosso" style="color:var(--ink);display:block">${bars}<line x1="0" y1="${H}" x2="${W}" y2="${H}" stroke="currentColor" opacity=".4"/>${lab}</svg><p class="mono" style="margin:2px 0">Ogni colonna = prove del giorno. <span style="color:#C42B1C">Rosso = con errori.</span></p><p style="margin:6px 0">${trend}</p>${learnT?`<p class="mono" style="margin:0">${learnT}</p>`:''}`}
+  <h3 class="cbh">Commenti</h3>
+  <div id="clist">${cm.length?cm.map(c=>`<div class="crow" style="padding:6px 0;border-top:1px solid var(--line)"><small class="mono">${new Date(c.created_at).toLocaleDateString('it-IT')}</small> <button type="button" class="btn ghost cdelc" data-i="${c.id}" aria-label="Elimina commento" style="float:right;padding:0 8px;min-height:24px">×</button><div>${esc(c.body)}</div></div>`).join(''):'<p class="mono">Nessun commento.</p>'}</div>
+  <textarea id="cnew2" class="search" maxlength="500" rows="3" placeholder="Scrivi un commento per l'allievo (lo vede solo lui)" style="width:100%;margin-top:8px"></textarea>
+  <button class="btn primary" id="csend" style="width:100%;margin-top:8px">Invia commento</button></div>`;
+  $('#sback',ov).onclick=back;
+  $$('.cdelc',ov).forEach(b=>b.onclick=async()=>{if(!confirm('Eliminare questo commento?'))return;try{await sbReq('/rest/v1/comments?id=eq.'+b.dataset.i,{method:'DELETE',prefer:'return=minimal'});studOpen(sid,name,av,cid)}catch(e){alert(e.message)}});
+  $('#csend',ov).onclick=async()=>{const t=$('#cnew2',ov).value.trim();if(!t)return;const bt=$('#csend',ov);bt.disabled=true;bt.textContent='Invio…';try{await sbReq('/rest/v1/comments',{method:'POST',prefer:'return=minimal',body:{student_id:sid,teacher_id:s.uid,body:t}});studOpen(sid,name,av,cid)}catch(e){bt.disabled=false;bt.textContent='Invia commento';alert(e.message.includes('comments')?'Funzione non ancora attiva: manca la tabella commenti su Supabase.':e.message)}};
 }
 async function cloudOpen(msg){
   const ov=document.getElementById('profov');if(!ov)return;ov.hidden=false;const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
@@ -1899,6 +1935,7 @@ async function cloudOpen(msg){
     $('#cback',ov).onclick=()=>profOpen();$('#cout',ov).onclick=()=>{sbOut();cloudOpen()};
     $('#csave2',ov).onclick=async()=>{const nm=$('#cn2',ov).value.trim();if(!nm){$('#cn2',ov).focus();return}try{await sbReq('/rest/v1/profiles',{method:'POST',prefer:'return=minimal',body:{id:s.uid,name:nm,role:role2,avatar:avStr(profCur()),school:profCur().school||''}});await sbSync();cloudOpen('Profilo creato')}catch(e){cloudOpen(e.message)}};return}
   let classes=[];try{classes=await sbReq('/rest/v1/classes?select=id,name,code,teacher_id&order=created_at.desc')}catch(e){}
+  let mycm=[];if(me.role!=='teacher'){try{mycm=await sbReq('/rest/v1/comments?student_id=eq.'+s.uid+'&select=body,created_at&order=created_at.desc&limit=10')}catch(e){}}
   const mine=classes.filter(c=>c.teacher_id===s.uid),joined=classes.filter(c=>c.teacher_id!==s.uid);
   ov.innerHTML=`<div class="pbox">${head}${note(msg)}
   <p style="margin:8px 0 2px"><b>${esc(me.name)}</b> · ${me.role==='teacher'?'insegnante':'allievo'}</p><p class="mono" style="margin:0 0 8px">${esc(s.email)}</p>
@@ -1906,7 +1943,7 @@ async function cloudOpen(msg){
   ${me.role==='teacher'?`<h3 class="cbh">Le mie classi</h3>${mine.length?mine.map(c=>`<div class="crow"><button type="button" class="cview" data-c="${c.id}" data-n="${esc(c.name)}"><b>${esc(c.name)}</b><small>codice <span class="ccode">${esc(c.code)}</span></small></button></div>`).join(''):'<p class="mono">Nessuna classe: creane una.</p>'}
    <div style="display:flex;gap:6px;margin-top:8px"><input id="cnn" class="search" maxlength="30" placeholder="Nome classe (es. BBA ottobre)" style="flex:1"><button class="btn primary" id="cnew">Crea</button></div><div id="cstud"></div>`
    :`<h3 class="cbh">Le mie classi</h3>${joined.length?joined.map(c=>`<div class="crow"><b>${esc(c.name)}</b></div>`).join(''):'<p class="mono">Non sei in nessuna classe.</p>'}
-   <div style="display:flex;gap:6px;margin-top:8px"><input id="ccode" class="search" maxlength="12" placeholder="Codice classe" style="flex:1;text-transform:uppercase"><button class="btn primary" id="cjoin">Entra</button></div>`}
+   <div style="display:flex;gap:6px;margin-top:8px"><input id="ccode" class="search" maxlength="12" placeholder="Codice classe" style="flex:1;text-transform:uppercase"><button class="btn primary" id="cjoin">Entra</button></div>${mycm.length?`<h3 class="cbh">Commenti dell'insegnante</h3>${mycm.map(c=>`<div class="crow" style="padding:6px 0;border-top:1px solid var(--line)"><small class="mono">${new Date(c.created_at).toLocaleDateString('it-IT')}</small><div>${esc(c.body)}</div></div>`).join('')}`:''}`}
   <div style="display:flex;gap:8px;margin-top:18px"><button class="btn ghost" id="cpriv2" style="flex:1">Privacy</button><button class="btn ghost" id="cdel" style="flex:1">Elimina il mio account</button></div></div>`;
   $('#cback',ov).onclick=()=>profOpen();
   $('#cout',ov).onclick=()=>{sbOut();cloudOpen('Sei uscito')};
@@ -1919,7 +1956,8 @@ async function cloudOpen(msg){
     try{const mem=await sbReq('/rest/v1/members?class_id=eq.'+b.dataset.c+'&select=user_id,profiles(name,avatar)');
       const ids=mem.map(m=>m.user_id);const pr=ids.length?await sbReq('/rest/v1/progress?user_id=in.('+ids.join(',')+')&select=user_id,learned,best_rush,best_disco,pour_best,updated_at'):[];
       const pm={};pr.forEach(p=>pm[p.user_id]=p);
-      box.innerHTML=`<h3 class="cbh">${esc(b.dataset.n)} · ${mem.length} allievi</h3>`+(mem.length?`<table class="ctab"><tr><th>Allievo</th><th>Imparati</th><th>Rush</th><th>Disco</th><th>Ultimo accesso</th></tr>${mem.sort((a,c)=>((pm[c.user_id]||{}).learned||0)-((pm[a.user_id]||{}).learned||0)).map(m=>{const p=pm[m.user_id]||{};return `<tr><td><span class="tav">${avHTML(m.profiles&&m.profiles.avatar)}</span> ${esc((m.profiles&&m.profiles.name)||'?')}</td><td><b>${p.learned||0}</b>/${CK.length}</td><td>${p.best_rush||0}</td><td>${p.best_disco||0}</td><td>${p.updated_at?new Date(p.updated_at).toLocaleDateString('it-IT'):'—'}</td></tr>`}).join('')}</table>`:'<p class="mono">Ancora nessun allievo: dai loro il codice.</p>')}
+      box.innerHTML=`<h3 class="cbh">${esc(b.dataset.n)} · ${mem.length} allievi</h3>`+(mem.length?`<table class="ctab"><tr><th>Allievo</th><th>Imparati</th><th>Rush</th><th>Disco</th><th>Ultimo accesso</th></tr>${mem.sort((a,c)=>((pm[c.user_id]||{}).learned||0)-((pm[a.user_id]||{}).learned||0)).map(m=>{const p=pm[m.user_id]||{};return `<tr class="srow" data-u="${m.user_id}"><td><span class="tav">${avHTML(m.profiles&&m.profiles.avatar)}</span> ${esc((m.profiles&&m.profiles.name)||'?')}</td><td><b>${p.learned||0}</b>/${CK.length}</td><td>${p.best_rush||0}</td><td>${p.best_disco||0}</td><td>${p.updated_at?new Date(p.updated_at).toLocaleDateString('it-IT'):'—'}</td></tr>`}).join('')}</table><p class="mono" style="margin:6px 0 0">Tocca un allievo per aprire la sua scheda.</p>`:'<p class="mono">Ancora nessun allievo: dai loro il codice.</p>')
+      $$('.srow',box).forEach(r=>r.onclick=()=>{const m=mem.find(x=>x.user_id===r.dataset.u)||{};studOpen(r.dataset.u,m.profiles&&m.profiles.name,m.profiles&&m.profiles.avatar,b.dataset.c)})}
     catch(e){box.innerHTML='<p class="cmsg">'+esc(e.message)+'</p>'}});
 }
 
@@ -2531,7 +2569,7 @@ function updScene(){
   }
   if(g){
     o+=`<ellipse cx="180" cy="201" rx="${(g.rr-g.rl)*s*.55}" ry="3" fill="#000" opacity=".28"/>`;
-    if(fin){o+=`<g transform="translate(${tx} ${ty}) scale(${s})">${lookInner(fin)}</g>`;if(performance.now()-G.finT0<900){const cx=tx+((g.rl+g.rr)/2)*s,cy=ty+((g.top+g.bottom)/2)*s,rr=(g.bottom-g.top)*s*.7;o+=`<circle cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="${rr.toFixed(1)}" fill="#FFE28C" opacity="0"><animate attributeName="opacity" values="0;.85;0" dur=".8s" fill="freeze"/><animate attributeName="r" values="${(rr*.3).toFixed(1)};${rr.toFixed(1)}" dur=".8s" fill="freeze"/></circle>`}}
+    if(fin){o+=`<g transform="translate(${tx} ${ty}) scale(${s})">${lookInner(fin,cur.garn)}</g>`;if(performance.now()-G.finT0<900){const cx=tx+((g.rl+g.rr)/2)*s,cy=ty+((g.top+g.bottom)/2)*s,rr=(g.bottom-g.top)*s*.7;o+=`<circle cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="${rr.toFixed(1)}" fill="#FFE28C" opacity="0"><animate attributeName="opacity" values="0;.85;0" dur=".8s" fill="freeze"/><animate attributeName="r" values="${(rr*.3).toFixed(1)};${rr.toFixed(1)}" dur=".8s" fill="freeze"/></circle>`}}
     else{o+=`<g transform="translate(${tx} ${ty}) scale(${s})">${glassInner(cur.glass,AF&&AF.q?gl.concat(scaleL(ml,AF.q)):gl,cur.gice,(cur.chilled&&cur.gice==='none')?1:0)}</g>`;
     o+=garnishSVG(cur.garn,g,tx,ty,s)}
     if(AF)o+=AF.fx;
