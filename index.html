@@ -1858,7 +1858,7 @@ function privOpen(back){
   <h3 class="cbh">Senza account</h3><p>Se non crei un account, profili, ricette imparate e punteggi restano solo su questo dispositivo. Non ci arrivano.</p>
   <h3 class="cbh">Con un account: quali dati</h3><p>Email, nome (anche inventato), avatar, nome della scuola (facoltativo), classi a cui partecipi e progressi di gioco (ricette imparate, punteggi, ultimo accesso). La password è gestita dal servizio di accesso in forma protetta: io non posso leggerla.</p>
   <h3 class="cbh">A cosa servono</h3><p>Solo a far funzionare l'app: farti accedere, ritrovare i progressi su altri dispositivi e, se sei in una classe, permettere al tuo insegnante di seguire i tuoi progressi. Nessuna pubblicità, nessuna vendita di dati, nessun tracciamento.</p>
-  <h3 class="cbh">Chi li vede</h3><p>Solo tu e, se entri in una classe con il codice, l'insegnante che l'ha creata (vede nome, progressi e ultimo accesso, non la password). L'insegnante può anche scrivere commenti sulla tua scheda: li vedi solo tu e lui. Altri allievi non vedono i tuoi dati. I dati sono conservati presso il fornitore tecnico Supabase, che li tratta per mio conto.</p>
+  <h3 class="cbh">Chi li vede</h3><p>Solo tu e, se entri in una classe con il codice, l'insegnante che l'ha creata (vede nome, progressi e ultimo accesso, non la password). I compagni di classe vedono solo nome, avatar e punteggi nella classifica. L'insegnante può anche scrivere commenti sulla tua scheda: li vedi solo tu e lui. Nella classifica della tua classe gli altri allievi vedono solo nome (o soprannome), avatar e punteggi. I dati sono conservati presso il fornitore tecnico Supabase, che li tratta per mio conto.</p>
   <h3 class="cbh">Quanto restano</h3><p>Finché l'account esiste. Puoi cancellarlo quando vuoi con il pulsante <b>Elimina il mio account</b> (in "Account e classi"): profilo, progressi e iscrizioni vengono eliminati subito.</p>
   <h3 class="cbh">I tuoi diritti</h3><p>Puoi chiedere di accedere ai tuoi dati, correggerli, cancellarli, limitarne l'uso o riceverne una copia, scrivendo all'email qui sopra. Hai anche il diritto di rivolgerti al Garante per la protezione dei dati personali (garanteprivacy.it).</p>
   <h3 class="cbh">Minorenni</h3><p>In Italia chi ha meno di 14 anni ha bisogno del consenso di un genitore per creare un account. Per gli allievi di una scuola, l'iscrizione e il consenso passano dalla scuola o dai genitori.</p>
@@ -1902,6 +1902,23 @@ async function studOpen(sid,name,av,cid){
   $$('.cdelc',ov).forEach(b=>b.onclick=async()=>{if(!confirm('Eliminare questo commento?'))return;try{await sbReq('/rest/v1/comments?id=eq.'+b.dataset.i,{method:'DELETE',prefer:'return=minimal'});studOpen(sid,name,av,cid)}catch(e){alert(e.message)}});
   $('#csend',ov).onclick=async()=>{const t=$('#cnew2',ov).value.trim();if(!t)return;const bt=$('#csend',ov);bt.disabled=true;bt.textContent='Invio…';try{await sbReq('/rest/v1/comments',{method:'POST',prefer:'return=minimal',body:{student_id:sid,teacher_id:s.uid,body:t}});studOpen(sid,name,av,cid)}catch(e){bt.disabled=false;bt.textContent='Invia commento';alert(e.message.includes('comments')?'Funzione non ancora attiva: manca la tabella commenti su Supabase.':e.message)}};
 }
+
+/* classifica della classe */
+async function rankOpen(cid,cname){
+  const ov=document.getElementById('profov');if(!ov)return;ov.hidden=false;
+  const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+  ov.innerHTML='<div class="pbox"><p class="mono">Carico la classifica…</p></div>';
+  let rows=[],err='';try{rows=await sbReq('/rest/v1/rpc/class_ranking',{method:'POST',body:{p_class:cid}})||[]}catch(e){err=e.message.includes('class_ranking')?'Funzione non ancora attiva: manca la classifica su Supabase.':e.message}
+  let k='learned';
+  const med=['🥇','🥈','🥉'];
+  const draw=()=>{const a=rows.slice().sort((x,y)=>(y[k]||0)-(x[k]||0));
+    ov.innerHTML=`<div class="pbox"><div style="display:flex;justify-content:space-between;align-items:center"><h2 class="name" style="font-size:26px;margin:0">Classifica</h2><button class="btn ghost" id="rback" style="padding:6px 12px">Indietro</button></div><p class="mono" style="margin:4px 0 8px">${esc(cname||'')}</p>${err?`<p class="cmsg">${esc(err)}</p>`:''}
+    <div class="seg" role="group" id="rseg"><button type="button" class="segb" data-k="learned" aria-pressed="${k==='learned'}">Imparati</button><button type="button" class="segb" data-k="best_rush" aria-pressed="${k==='best_rush'}">Rush</button><button type="button" class="segb" data-k="best_disco" aria-pressed="${k==='best_disco'}">Disco</button></div>
+    ${a.length?`<table class="ctab" style="margin-top:8px">${a.map((r,i)=>`<tr${r.is_me?' style="font-weight:700;background:rgba(154,107,47,.18)"':''}><td style="width:30px">${med[i]||(i+1)}</td><td><span class="tav">${avHTML(r.avatar)}</span> ${esc(r.name||'?')}${r.is_me?' (tu)':''}</td><td style="text-align:right"><b>${r[k]||0}</b>${k==='learned'?'/'+CK.length:''}</td></tr>`).join('')}</table>`:'<p class="mono">Ancora nessun allievo.</p>'}</div>`;
+    $('#rback',ov).onclick=()=>cloudOpen();
+    $$('#rseg .segb',ov).forEach(b=>b.onclick=()=>{k=b.dataset.k;draw()})};
+  draw();
+}
 async function cloudOpen(msg){
   const ov=document.getElementById('profov');if(!ov)return;ov.hidden=false;const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
   const head=`<div style="display:flex;justify-content:space-between;align-items:center"><h2 class="name" style="font-size:28px;margin:0">Account e classi</h2><button class="btn ghost" id="cback" style="padding:6px 12px">Indietro</button></div>`;
@@ -1935,6 +1952,7 @@ async function cloudOpen(msg){
     $('#cback',ov).onclick=()=>profOpen();$('#cout',ov).onclick=()=>{sbOut();cloudOpen()};
     $('#csave2',ov).onclick=async()=>{const nm=$('#cn2',ov).value.trim();if(!nm){$('#cn2',ov).focus();return}try{await sbReq('/rest/v1/profiles',{method:'POST',prefer:'return=minimal',body:{id:s.uid,name:nm,role:role2,avatar:avStr(profCur()),school:profCur().school||''}});await sbSync();cloudOpen('Profilo creato')}catch(e){cloudOpen(e.message)}};return}
   let classes=[];try{classes=await sbReq('/rest/v1/classes?select=id,name,code,teacher_id&order=created_at.desc')}catch(e){}
+  let myan=[];if(me.role!=='teacher'){try{myan=await sbReq('/rest/v1/announcements?select=body,created_at&order=created_at.desc&limit=10')}catch(e){}}
   let mycm=[];if(me.role!=='teacher'){try{mycm=await sbReq('/rest/v1/comments?student_id=eq.'+s.uid+'&select=body,created_at&order=created_at.desc&limit=10')}catch(e){}}
   const mine=classes.filter(c=>c.teacher_id===s.uid),joined=classes.filter(c=>c.teacher_id!==s.uid);
   ov.innerHTML=`<div class="pbox">${head}${note(msg)}
@@ -1942,12 +1960,13 @@ async function cloudOpen(msg){
   <div style="display:flex;gap:8px"><button class="btn" id="csync" style="flex:1">☁ Sincronizza ora</button><button class="btn ghost" id="cout" style="flex:1">Esci</button></div>
   ${me.role==='teacher'?`<h3 class="cbh">Le mie classi</h3>${mine.length?mine.map(c=>`<div class="crow"><button type="button" class="cview" data-c="${c.id}" data-n="${esc(c.name)}"><b>${esc(c.name)}</b><small>codice <span class="ccode">${esc(c.code)}</span></small></button></div>`).join(''):'<p class="mono">Nessuna classe: creane una.</p>'}
    <div style="display:flex;gap:6px;margin-top:8px"><input id="cnn" class="search" maxlength="30" placeholder="Nome classe (es. BBA ottobre)" style="flex:1"><button class="btn primary" id="cnew">Crea</button></div><div id="cstud"></div>`
-   :`<h3 class="cbh">Le mie classi</h3>${joined.length?joined.map(c=>`<div class="crow"><b>${esc(c.name)}</b></div>`).join(''):'<p class="mono">Non sei in nessuna classe.</p>'}
-   <div style="display:flex;gap:6px;margin-top:8px"><input id="ccode" class="search" maxlength="12" placeholder="Codice classe" style="flex:1;text-transform:uppercase"><button class="btn primary" id="cjoin">Entra</button></div>${mycm.length?`<h3 class="cbh">Commenti dell'insegnante</h3>${mycm.map(c=>`<div class="crow" style="padding:6px 0;border-top:1px solid var(--line)"><small class="mono">${new Date(c.created_at).toLocaleDateString('it-IT')}</small><div>${esc(c.body)}</div></div>`).join('')}`:''}`}
+   :`<h3 class="cbh">Le mie classi</h3>${joined.length?joined.map(c=>`<div class="crow" style="display:flex;justify-content:space-between;align-items:center;gap:8px"><b>${esc(c.name)}</b><button type="button" class="btn ghost crank" data-c="${c.id}" data-n="${esc(c.name)}" style="padding:4px 12px">🏆 Classifica</button></div>`).join(''):'<p class="mono">Non sei in nessuna classe.</p>'}
+   <div style="display:flex;gap:6px;margin-top:8px"><input id="ccode" class="search" maxlength="12" placeholder="Codice classe" style="flex:1;text-transform:uppercase"><button class="btn primary" id="cjoin">Entra</button></div>${myan.length?`<h3 class="cbh">Avvisi dalla classe</h3>${myan.map(c=>`<div class="crow" style="padding:6px 0;border-top:1px solid var(--line)"><small class="mono">${new Date(c.created_at).toLocaleDateString('it-IT')}</small><div>${esc(c.body)}</div></div>`).join('')}`:''}${mycm.length?`<h3 class="cbh">Commenti dell'insegnante</h3>${mycm.map(c=>`<div class="crow" style="padding:6px 0;border-top:1px solid var(--line)"><small class="mono">${new Date(c.created_at).toLocaleDateString('it-IT')}</small><div>${esc(c.body)}</div></div>`).join('')}`:''}`}
   <div style="display:flex;gap:8px;margin-top:18px"><button class="btn ghost" id="cpriv2" style="flex:1">Privacy</button><button class="btn ghost" id="cdel" style="flex:1">Elimina il mio account</button></div></div>`;
   $('#cback',ov).onclick=()=>profOpen();
   $('#cout',ov).onclick=()=>{sbOut();cloudOpen('Sei uscito')};
   $('#cpriv2',ov).onclick=()=>privOpen(()=>cloudOpen());
+  $$('.crank',ov).forEach(x=>x.onclick=()=>rankOpen(x.dataset.c,x.dataset.n));
   $('#cdel',ov).onclick=async()=>{if(!confirm('Eliminare per sempre il tuo account online? Profilo, progressi e iscrizioni alle classi vengono cancellati. I dati sul dispositivo restano.'))return;try{await sbReq('/rest/v1/rpc/delete_my_account',{method:'POST',body:{}});sbOut();cloudOpen('Account eliminato')}catch(e){cloudOpen(e.message)}};
   $('#csync',ov).onclick=async()=>{try{await sbSync();cloudOpen('Sincronizzato')}catch(e){cloudOpen(e.message)}};
   const j=$('#cjoin',ov);if(j)j.onclick=async()=>{const c=$('#ccode',ov).value.trim();if(!c)return;try{const n=await sbReq('/rest/v1/rpc/join_class',{method:'POST',body:{p_code:c}});await sbPush();cloudOpen('Sei entrato in: '+n)}catch(e){cloudOpen(e.message.includes('Codice')?'Codice non valido':e.message)}};
@@ -1957,7 +1976,12 @@ async function cloudOpen(msg){
       const ids=mem.map(m=>m.user_id);const pr=ids.length?await sbReq('/rest/v1/progress?user_id=in.('+ids.join(',')+')&select=user_id,learned,best_rush,best_disco,pour_best,updated_at'):[];
       const pm={};pr.forEach(p=>pm[p.user_id]=p);
       box.innerHTML=`<h3 class="cbh">${esc(b.dataset.n)} · ${mem.length} allievi</h3>`+(mem.length?`<table class="ctab"><tr><th>Allievo</th><th>Imparati</th><th>Rush</th><th>Disco</th><th>Ultimo accesso</th></tr>${mem.sort((a,c)=>((pm[c.user_id]||{}).learned||0)-((pm[a.user_id]||{}).learned||0)).map(m=>{const p=pm[m.user_id]||{};return `<tr class="srow" data-u="${m.user_id}"><td><span class="tav">${avHTML(m.profiles&&m.profiles.avatar)}</span> ${esc((m.profiles&&m.profiles.name)||'?')}</td><td><b>${p.learned||0}</b>/${CK.length}</td><td>${p.best_rush||0}</td><td>${p.best_disco||0}</td><td>${p.updated_at?new Date(p.updated_at).toLocaleDateString('it-IT'):'—'}</td></tr>`}).join('')}</table><p class="mono" style="margin:6px 0 0">Tocca un allievo per aprire la sua scheda.</p>`:'<p class="mono">Ancora nessun allievo: dai loro il codice.</p>')
-      $$('.srow',box).forEach(r=>r.onclick=()=>{const m=mem.find(x=>x.user_id===r.dataset.u)||{};studOpen(r.dataset.u,m.profiles&&m.profiles.name,m.profiles&&m.profiles.avatar,b.dataset.c)})}
+      $$('.srow',box).forEach(r=>r.onclick=()=>{const m=mem.find(x=>x.user_id===r.dataset.u)||{};studOpen(r.dataset.u,m.profiles&&m.profiles.name,m.profiles&&m.profiles.avatar,b.dataset.c)});
+      let an=[];try{an=await sbReq('/rest/v1/announcements?class_id=eq.'+b.dataset.c+'&select=id,body,created_at&order=created_at.desc&limit=20')}catch(e){}
+      const ab=document.createElement('div');ab.innerHTML=`<button class="btn" id="rankb" style="width:100%;margin-top:10px">🏆 Classifica della classe</button><h3 class="cbh">Avvisi alla classe</h3><textarea id="anew" class="search" maxlength="500" rows="3" placeholder="Scrivi un avviso per tutta la classe (lo vedono tutti gli allievi)" style="width:100%"></textarea><button class="btn primary" id="asend" style="width:100%;margin-top:8px">Invia avviso</button><div id="alist">${an.map(a=>`<div class="crow" style="padding:6px 0;border-top:1px solid var(--line)"><small class="mono">${new Date(a.created_at).toLocaleDateString('it-IT')}</small> <button type="button" class="btn ghost adel" data-i="${a.id}" aria-label="Elimina avviso" style="float:right;padding:0 8px;min-height:24px">×</button><div>${esc(a.body)}</div></div>`).join('')}</div>`;box.appendChild(ab);
+      $('#rankb',box).onclick=()=>rankOpen(b.dataset.c,b.dataset.n);
+      $('#asend',box).onclick=async()=>{const t=$('#anew',box).value.trim();if(!t)return;const bt=$('#asend',box);bt.disabled=true;bt.textContent='Invio…';try{await sbReq('/rest/v1/announcements',{method:'POST',prefer:'return=minimal',body:{class_id:b.dataset.c,teacher_id:s.uid,body:t}});b.click()}catch(e){bt.disabled=false;bt.textContent='Invia avviso';alert(e.message.includes('announcements')?'Funzione non ancora attiva: manca la tabella avvisi su Supabase.':e.message)}};
+      $$('.adel',box).forEach(x=>x.onclick=async()=>{if(!confirm('Eliminare questo avviso?'))return;try{await sbReq('/rest/v1/announcements?id=eq.'+x.dataset.i,{method:'DELETE',prefer:'return=minimal'});b.click()}catch(e){alert(e.message)}})}
     catch(e){box.innerHTML='<p class="cmsg">'+esc(e.message)+'</p>'}});
 }
 
