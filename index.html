@@ -46,7 +46,7 @@ main{padding-bottom:150px}
 .tab{border:0;background:none;padding:12px 6px 10px;font-family:var(--display);font-weight:800;font-size:20px;text-transform:uppercase;letter-spacing:.04em;color:var(--muted);border-top:4px solid transparent;margin-top:-1.5px}
 .tab[aria-selected="true"]{color:var(--ink);border-top-color:var(--accent)}
 </style>
-<script>try{document.documentElement.dataset.skin=JSON.parse(localStorage.getItem('bancoiba.skin')||'"neon"')}catch(e){}</script>
+<script>document.documentElement.dataset.skin='vintage';</script>
 <style id="reveal">
 .rvl{position:relative;height:150px;margin:6px auto 4px;display:flex;justify-content:center;align-items:flex-start}
 .rvl svg{position:absolute;top:0;height:130px;width:auto;left:50%;transform:translateX(-50%);overflow:visible}
@@ -1719,7 +1719,7 @@ function renderQuizEnd(el){const Z=G.qz,b=store.get('bestquiz',0),nb=Z.score>b;i
  const ts=$('#tostudy');if(ts)ts.onclick=()=>{S.mode='pick';S.id=wrong[0];S.chosen=true;S.rev=false;S.res='';S.say='';S.form=null;S.help=null;G.qz.active=false;renderStudy()}}
 
 const SKINS={neon:'Neon',vintage:'Vintage'};
-let SKIN=store.get('skin','neon');if(!SKINS[SKIN])SKIN='neon';
+let SKIN='vintage';
 function updSkinBtn(){const b=$('#skinbtn');if(b)b.textContent='🎨 '+SKINS[SKIN==='neon'?'vintage':'neon']}
 function applySkin(k){SKIN=k;store.set('skin',k);document.documentElement.dataset.skin=k;updSkinBtn();renderHome()}
 function applyUnits(u){UNITS=u;store.set('units',u);renderStudy();renderBook();if(G.phase==='order'&&G.cur&&!G.free)renderBar();renderHome()}
@@ -1886,7 +1886,7 @@ function bindInst(){const b=document.getElementById('hinst');if(!b)return;if(inA
   b.onclick=async()=>{if(DIP){DIP.prompt();try{await DIP.userChoice}catch(e){}DIP=null;return}
     const ios=/iphone|ipad|ipod/i.test(navigator.userAgent);
     alert(ios?'Su iPhone: tocca il tasto Condividi (il quadrato con la freccia) e poi «Aggiungi alla schermata Home».':'Su Android: apri il menu ⋮ di Chrome in alto a destra e tocca «Installa app» (oppure «Aggiungi a schermata Home»). Se non compare, apri questa pagina da Chrome e riprova.')}}
-try{let fsT=0;const goFs=()=>{if(fsT||document.fullscreenElement||!document.fullscreenEnabled)return;fsT=1;try{const p=document.documentElement.requestFullscreen({navigationUI:'hide'});if(p&&p.catch)p.catch(()=>{fsT=0})}catch(x){fsT=0}};if(matchMedia('(pointer:coarse)').matches&&!matchMedia('(display-mode:fullscreen)').matches)addEventListener('pointerup',goFs,{passive:true})}catch(e){}
+try{const goFs=()=>{if(document.fullscreenElement||!document.fullscreenEnabled)return;try{const p=document.documentElement.requestFullscreen({navigationUI:'hide'});if(p&&p.catch)p.catch(()=>{})}catch(x){}};if(matchMedia('(pointer:coarse)').matches&&!matchMedia('(display-mode:fullscreen)').matches){['pointerup','touchend','click'].forEach(k=>addEventListener(k,goFs,{passive:true,capture:true}));document.addEventListener('fullscreenchange',()=>{if(!document.fullscreenElement)setTimeout(()=>{},0)});document.addEventListener('visibilitychange',()=>{})}}catch(e){}
 try{if('serviceWorker' in navigator&&location.protocol==='https:')addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))}catch(e){}
 /* ---------- MIGLIORATI: corsi BBA ---------- */
 const CORSI=[{"n":"Base American Bartending","img":"https://bartendersbaracademy.it/wp-content/uploads/2023/04/corso_base_american_bartender.jpg","link":"https://bartendersbaracademy.it/corso-base-american-bartending/","dur":"10 giorni (40 ore), lun-ven 9-13 e 14-18","doc":["Stefano Di Pace","Antonio Sisto","Graziano Liguori","Luisa Polverino","Claudio Sciaraffa"],"prog":"Regole base, free pouring, merceologia, tecniche cocktail, speed round, ricette IBA, costi e gestione, flair da banco, esami finali e attestati","ed":[["Salerno","2026-11-09","2026-11-20",""],["Avellino","2026-11-09","2026-11-20",""]]},{"n":"Bar Manager","img":"https://bartendersbaracademy.it/wp-content/uploads/2023/04/corso_bar_manager.jpeg","link":"https://bartendersbaracademy.it/corso-bar-manager/","dur":"4 giorni","doc":["Antonio Sisto"],"prog":"Ruoli e responsabilita, marketing, equilibrio economico, customer satisfaction, cost control, menu engineering e design, leadership","ed":[["Salerno","2026-11-23","2026-11-26",""],["Avellino","2026-11-02","2026-11-05",""]]},{"n":"Base Flair","img":"https://bartendersbaracademy.it/wp-content/uploads/elementor/thumbs/corso-flair-scaled-1-qycf6lpjkimrqaifvyjets2q29fotk3mxnna1h95lw.jpg","link":"https://bartendersbaracademy.it/corso-base-flair/","dur":"5 giorni (la pagina cita anche 4 lezioni)","doc":[],"prog":"Craft flair, working flair da banco, nuove tecniche di free pouring, tecniche da exhibition, test finale in speed round","ed":[["Salerno","2026-06-08","2026-06-12",""],["Avellino","2026-06-15","2026-06-19",""]]},{"n":"Homemade Mixologist","img":"https://bartendersbaracademy.it/wp-content/uploads/2023/04/corso_mixology_1.0.jpg","link":"https://bartendersbaracademy.it/corso-homemade-mixologist/","dur":"5 giorni","doc":["Claudio Sciaraffa"],"prog":"Punch, zuccheri, sciroppi, PH e acidi, spume, arie e velluti, marmellate, sode aromatizzate, affumicature a freddo, soluzioni saline (propedeutico all'Alchemist)","ed":[["Salerno","2026-11-02","2026-11-06",""],["Avellino","2026-11-23","2026-11-27",""]]},{"n":"Homemade Alchemist","img":"https://bartendersbaracademy.it/wp-content/uploads/2023/04/corso_mixology_2.0.jpg","link":"https://bartendersbaracademy.it/corso-homemade-alchemist/","dur":"4 giorni","doc":["Claudio Sciaraffa"],"prog":"Liquori, bitter, vermut, creme e tinture homemade, cottura a bassa temperatura, cocktail invecchiati, rosoli, nitroinfusione, fat e milk washing","ed":[["Salerno","2026-06-15","2026-06-19",""],["Avellino","2026-06-01","2026-06-05",""]]},{"n":"Merceologia Avanzata","img":"https://bartendersbaracademy.it/wp-content/uploads/2021/10/WORLD-OF-SPIRIT.jpg","link":"https://bartendersbaracademy.it/corso-merceologia-avanzata/","dur":"6 giorni (due blocchi da 3)","doc":["Claudio Sciaraffa"],"prog":"Distillati, liquori, bitter e vermut: storia, disciplinari, etichette e test degustativo finale","ed":[["Salerno","2026-10-05","2026-10-14","Due blocchi: 5-7 ott e 12-14 ott 2026"],["Avellino","2026-10-20","2026-10-28","Due blocchi: 20-22 ott e 26-28 ott 2026"]]},{"n":"Cocktail Architect","img":"https://bartendersbaracademy.it/wp-content/uploads/2021/10/800x533_BARTENDER_ARCHITECT-1.jpg","link":"https://bartendersbaracademy.it/corso-cocktail-architect/","dur":"2 giorni","doc":["Stefano Di Pace"],"prog":"Epoche della miscelazione, barman storici e ricette famose, dal punch a Jerry Thomas all'era contemporanea","ed":[["Salerno","","",""],["Avellino","","",""]]},{"n":"Miscelazione Tiki","img":"https://bartendersbaracademy.it/wp-content/uploads/2021/09/800x533_BARTENDER_TIKI.jpg","link":"https://bartendersbaracademy.it/corso-miscelazione-tiki/","dur":"4 giorni","doc":["Antonio D'Auria"],"prog":"Storia del rum, miscelazione tropicale e Tiki, ricette di Don The Beachcomber e Trader Vic","ed":[["Salerno","","",""],["Avellino","2025-05-12","2025-05-16",""]]},{"n":"Vita da Barman","img":"https://bartendersbaracademy.it/wp-content/uploads/2021/09/800x533_BARTENDER_FLAIR.jpg","link":"https://bartendersbaracademy.it/corso-vita-da-barman/","dur":"2 giorni","doc":["Graziano Liguori"],"prog":"Evoluzione della figura del barman, aspetti fisici, psicologici, sociali ed economici della professione","ed":[["Salerno","2026-02-16","2026-02-17",""],["Avellino","","",""]]},{"n":"Caffetteria Base e Latte Art","img":"","link":"https://bartendersbaracademy.it/corso-caffetteria-base-e-latte-art/","dur":"2 giorni","doc":["Carmine Iannone"],"prog":"Con Caffe Santa Cruz: espresso, attrezzature professionali, drink di caffetteria, prime figure di latte art","ed":[["Salerno","","",""],["Avellino","","",""]]}];
@@ -1922,7 +1922,6 @@ function renderHome(){const el=$('#v-home');if(!el)return;
  el.innerHTML=`<div class="hsetwrap"><div class="card sset"><div class="hsethd"><p class="mono" style="margin:0">Impostazioni</p><button type="button" class="btn primary" id="hback">Fatto</button></div>
    <div class="srow"><div class="sl"><b>Difficoltà</b><small>1 base · 5 esperto: i cocktail più famosi e semplici sono i primi. Vale per Bar, Rush e Studio</small></div>${lvSeg()}</div>
    <div class="srow"><div class="sl"><b>Audio</b><small>voce del battito e suoni</small></div>${seg('audio',[['on','Acceso'],['off','Spento']],SND?'on':'off')}</div>
-   <div class="srow"><div class="sl"><b>Tema</b><small>Neon: locale di notte · Vintage: bar anni '50</small></div>${seg('skin',[['neon','Neon'],['vintage','Vintage']],SKIN)}</div>
    <div class="srow"><div class="sl"><b>Unità di misura</b><small>1 oz = 30 ml · ¼ oz = 7,5 ml, un battito</small></div>${seg('units',[['metric','Metrico · ml'],['imperial','Imperiale · oz']],UNITS)}</div></div></div>`;
  $('#hback').onclick=()=>{HS.set=false;if(HS.fromApp){HS.fromApp=false;show(HS.prev||'study')}else renderHome()};
  bindLv(el);
@@ -3167,6 +3166,54 @@ html[data-skin="vintage"] .htag .bt2{color:#B3262B;text-shadow:none;font-family:
 .htag .bt2{transform:rotate(-30deg)!important;transform-origin:left center!important;right:auto!important;left:calc(100% - 38px)!important;margin-top:18px!important}.htag{margin-bottom:64px!important}
 .htag .bt2{left:calc(100% - 8px)!important;right:auto!important;top:100%!important;margin-top:-12px!important;transform-origin:center!important;transform:translateX(-50%) rotate(-20deg)!important}
 .acts .btn.lhelp{flex:1.1;background:#FFB547;color:#2A1A08;border-color:#FFB547;font-weight:800;padding:8px 8px}
+</style>
+<style id="ric">
+html:root[data-skin="vintage"][data-skin]{--bg:#F3ECDD;--wall:#1F1A14;--wall2:#2B241B;--wood:#FFFDF6;--wood2:#1F1A14;--lamp:#E6D9BD;--am:#E6D9BD;--surface:#FFFDF6;--ink:#1F1A14;--muted:#5C5242;--line:#1F1A14;--accent:#9A6B2F;--accent-ink:#F3ECDD;--ok:#2E4A38;--warn:#9A6B2F;--bad:#8A2A1E;--pk:#9A6B2F;--am:#E6D9BD;--cy:#9A6B2F;--display:Georgia,'Times New Roman',serif;--body:system-ui,-apple-system,'Segoe UI',sans-serif;--mono:system-ui,sans-serif;--sel:#E6D9BD}
+html[data-skin="vintage"] body{background:var(--bg)}
+html[data-skin="vintage"] h1,html[data-skin="vintage"] h2,html[data-skin="vintage"] h3,html[data-skin="vintage"] .htitle{font-style:italic}
+html[data-skin="vintage"] .btn,html[data-skin="vintage"] .chip,html[data-skin="vintage"] .chipb,html[data-skin="vintage"] .segb,html[data-skin="vintage"] .gbtn,html[data-skin="vintage"] .exitbtn,html[data-skin="vintage"] .sndbtn,html[data-skin="vintage"] .rc,html[data-skin="vintage"] .ddb,html[data-skin="vintage"] .ddl,html[data-skin="vintage"] .vact,html[data-skin="vintage"] .tools,html[data-skin="vintage"] .glassbar,html[data-skin="vintage"] .hov,html[data-skin="vintage"] .skinbtn,html[data-skin="vintage"] .gearbig{border-width:1px!important;box-shadow:none!important}
+html[data-skin="vintage"] .btn{font-style:italic;font-size:17px}
+html[data-skin="vintage"] .btn.primary,html[data-skin="vintage"] #go-rush{background:var(--ink)!important;color:var(--bg)!important;border:1px solid var(--ink)!important;box-shadow:none!important}
+html[data-skin="vintage"] #go-learn,html[data-skin="vintage"] #go-app,html[data-skin="vintage"] #go-bar,html[data-skin="vintage"] #go-free,html[data-skin="vintage"] #go-pick{background:var(--surface)!important;color:var(--ink)!important;border:1px solid var(--ink)!important;box-shadow:none!important}
+html[data-skin="vintage"] .card,html[data-skin="vintage"] .bar-grid .ticket.cmp,html[data-skin="vintage"] .card.ticket.cmp{border:1px solid var(--ink);border-radius:4px;background:var(--surface)}
+html[data-skin="vintage"] .tabs .in{background:var(--bg);border:0;border-top:1px solid var(--ink);border-radius:0;box-shadow:none}
+html[data-skin="vintage"] .tab{color:var(--muted)!important;font-style:italic;font-size:14px!important}
+html[data-skin="vintage"] .tab[aria-selected="true"]{color:var(--ink)!important;box-shadow:inset 0 -2px 0 var(--pk)}
+html[data-skin="vintage"] .takeb,html[data-skin="vintage"] .ftop,html[data-skin="vintage"] .acts #serve{background:var(--ink)!important;color:var(--bg)!important;border:1px solid var(--ink)!important;box-shadow:none!important;font-style:italic;border-radius:4px}
+html[data-skin="vintage"] .chip[aria-pressed="true"],html[data-skin="vintage"] .chipb.on,html[data-skin="vintage"] .segb[aria-pressed="true"],html[data-skin="vintage"] .ttab[aria-selected="true"],html[data-skin="vintage"] .shtab[aria-selected="true"]{background:var(--sel)!important;color:var(--ink)!important;box-shadow:none!important}
+html[data-skin="vintage"] .bar-grid .g-shelves,html[data-skin="vintage"] .g-shelves{background:var(--surface)!important;border:1px solid var(--ink)!important;border-radius:4px!important;box-shadow:none!important}
+html[data-skin="vintage"] .g-trays,html[data-skin="vintage"] .bar-grid .g-side>.trays{background:var(--sel)!important;border:1px solid var(--ink)!important;box-shadow:none!important}
+html[data-skin="vintage"] .bar-grid .shelf{border-bottom:.5px solid var(--ink)}
+html[data-skin="vintage"] .bar-grid .g-shelves .shelf::before{background:var(--sel)!important;color:var(--ink)!important}
+html[data-skin="vintage"] .bt{background:transparent}
+html[data-skin="vintage"] .bt.sel,html[data-skin="vintage"] .bar-grid .bt.sel{background:var(--sel)!important;filter:none!important;box-shadow:none!important}
+html[data-skin="vintage"] body.shv .bar-grid .g-shelves .bt{background:var(--surface);border:.5px solid var(--ink);border-radius:0}
+html[data-skin="vintage"] body.shv .bar-grid .g-shelves .bt.sel{background:var(--sel);border-color:var(--ink);box-shadow:none}
+html[data-skin="vintage"] .pour{background:var(--bg)!important;border:1px solid var(--ink);border-radius:4px}
+html[data-skin="vintage"] .readout,html[data-skin="vintage"] .readout b{color:var(--bg)}
+html[data-skin="vintage"] #shout{background:var(--ink)}html[data-skin="vintage"] #shout b{text-shadow:none}html[data-skin="vintage"] #shout small{color:var(--bg)}
+html[data-skin="vintage"] .htitle.logo i,html[data-skin="vintage"] .top h1.logo i{color:var(--pk)!important;text-shadow:none!important}
+html[data-skin="vintage"] .htitle.logo,html[data-skin="vintage"] .top h1.logo{color:var(--ink)!important;text-shadow:none!important}
+html[data-skin="vintage"] .htag{color:var(--muted)!important}
+html[data-skin="vintage"] .htag .bt2{color:var(--pk)}
+html[data-skin="vintage"] .prog i.on{background:var(--pk)}
+html[data-skin="vintage"] .gbtn.hint{background:var(--sel)!important;box-shadow:0 0 0 2px var(--pk)!important}
+html[data-skin="vintage"] .rc[open]{background:var(--sel)}
+html[data-skin="vintage"] .tzone{border:1px dashed var(--ink)}
+html[data-skin="vintage"] .drawer{border-top:1px solid var(--ink)!important}
+html[data-skin="vintage"] .acts .btn.lhelp{background:var(--sel)!important;color:var(--ink)!important;border:1px solid var(--ink)!important}
+html[data-skin="vintage"] #skinbtn{display:none!important}
+html[data-skin="vintage"] .hov,html[data-skin="vintage"] .hov b,html[data-skin="vintage"] .hov span{color:var(--ink)!important}html[data-skin="vintage"] .hov .hk,html[data-skin="vintage"] .hov small{color:var(--muted)!important}
+html[data-skin="vintage"] g[style*="drop-shadow"]{filter:none!important}
+html[data-skin="vintage"] g[style*="drop-shadow"] [stroke]{stroke:#1F1A14}
+html[data-skin="vintage"] g[style*="drop-shadow"] rect[fill="#0C0E1A"]{fill:#FFFDF6}
+html[data-skin="vintage"] g[style*="drop-shadow"] rect[fill="#10142B"]{fill:#F8F2E4}
+html[data-skin="vintage"] g[style*="drop-shadow"] path[fill="#10142B"]{fill:#F8F2E4}
+html[data-skin="vintage"] g[style*="drop-shadow"] text{fill:#1F1A14}
+html[data-skin="vintage"] .bt svg,html[data-skin="vintage"] .bt svg *,html[data-skin="vintage"] .bt{filter:none!important;box-shadow:none!important}
+html[data-skin="vintage"] .bar-grid .bt svg [stroke]{stroke-opacity:1}
+html[data-skin="vintage"] #scene{background:transparent!important;filter:invert(1) hue-rotate(180deg)}
+html[data-skin="vintage"] #scene .tghost,html[data-skin="vintage"] #scene img{filter:none}
 </style>
 </body>
 </html>
