@@ -1374,7 +1374,7 @@ function studyForm(host,c){
  drawHelp();
  $('#f-add',host).onclick=()=>{f.rows.push({id:null,txt:'',q:''});drawRows();const l=$$('.fni',rowsEl);l[l.length-1].focus()};
  $('#f-check',host).onclick=()=>{if(!f.glass&&!f.method&&!f.rows.some(r=>r.id||r.txt.trim())){$('#f-out',host).textContent='Compila almeno qualcosa prima di controllare.';return}
-  const r=formCheck(f,c),h=voiceHTML(r,c);let extra='';if(h.perfect){const np=achPerfect(c.id);boxes[c.id]=Math.min(5,bx(c.id)+1);store.set('box',boxes);extra=`<div class="card vc" style="text-align:center"><h3 class="vc-v" style="margin:0">${np?'⭐ Perfetto! Aggiunto alla collezione':'⭐ Perfetto, ancora una volta!'}</h3></div>`}S.res=extra+h.html;S.rev=true;renderStudy();window.scrollTo(0,0)};
+  const r=formCheck(f,c),h=voiceHTML(r,c);let extra='';histAdd(!h.perfect);if(h.perfect){const np=achPerfect(c.id);boxes[c.id]=Math.min(5,bx(c.id)+1);store.set('box',boxes);extra=`<div class="card vc" style="text-align:center"><h3 class="vc-v" style="margin:0">${np?'⭐ Perfetto! Aggiunto alla collezione':'⭐ Perfetto, ancora una volta!'}</h3></div>`}S.res=extra+h.html;S.rev=true;renderStudy();window.scrollTo(0,0)};
 }
 
 function renderStudy(){
@@ -1418,7 +1418,7 @@ function renderStudy(){
   const rv=$('#rev',el);if(rv)rv.onclick=()=>{S.rev=true;renderStudy()};
   $$('[data-r]',el).forEach(b=>b.onclick=()=>{
     const r=+b.dataset.r,cur=bx(c.id);
-    boxes[c.id]=r===0?1:r===2?Math.min(5,cur+1):cur;store.set('box',boxes);
+    boxes[c.id]=r===0?1:r===2?Math.min(5,cur+1):cur;store.set('box',boxes);histAdd(r===0);
     S.say='';S.res='';S.rev=false;S.form=null;S.help=null;if(S.mode==='pick')S.chosen=false;else S.id=pickNext();renderStudy();
   });
 }
@@ -1643,7 +1643,7 @@ function rushDraw(){const p=$('#rushp');if(p)p.innerHTML=rushInner()}
 function rushBars(){const R=G.rush,now=Date.now();R.tickets.forEach(t=>{const u=$('[data-tb="'+t.id+'"]');if(u){const f=Math.max(0,100-(now-t.t0)/t.pat*100);u.style.width=f+'%';u.parentNode.classList.toggle('low',f<30)}})}
 function rushTick(){const R=G.rush;if(!R||G.mode!=='rush'||G.phase!=='order'||$('#v-bar').hidden)return;
  const now=Date.now();let ch=false,lost=null;
- for(const t of [...R.tickets]){if(now-t.t0>=t.pat){R.tickets=R.tickets.filter(x=>x!==t);R.lives--;R.combo=0;R.missed++;R.log.push({n:t.ck.n,id:t.ck.id,acc:0,pts:0,lost:true});ch=true;lost=t;flash('Cliente andato via: '+t.ck.n);if(R.active===t.id)R.active=null}}
+ for(const t of [...R.tickets]){if(now-t.t0>=t.pat){R.tickets=R.tickets.filter(x=>x!==t);R.lives--;R.combo=0;R.missed++;histAdd(true);R.log.push({n:t.ck.n,id:t.ck.id,acc:0,pts:0,lost:true});ch=true;lost=t;flash('Cliente andato via: '+t.ck.n);if(R.active===t.id)R.active=null}}
  if(R.lives<=0){rushEnd();return}
  if(!R.tickets.length&&R.spawned>=RP().tot){rushEnd();return}
  if(R.tickets.length<RP().max&&R.spawned<RP().tot&&(now>=R.nextSpawn||!R.tickets.length)){if(rushSpawn())ch=true}
@@ -1661,7 +1661,7 @@ function serveRush(){
   const m=good?mult(R.combo):1,pts=Math.round((res.acc+speed)*m);
   R.score+=pts;R.served++;R.tickets=R.tickets.filter(x=>x!==t);R.active=null;
   const miss=[];if(!res.glass)miss.push('bicchiere');if(!res.method)miss.push('recipiente');res.lines.filter(l=>l.s<.99).forEach(l=>miss.push(ING[l.r.i].n));if(res.gx||res.matched<ck.garn.length)miss.push('guarnizione');
-  R.log.push({n:ck.n,id:ck.id,acc:res.acc,pts,miss});
+  R.log.push({n:ck.n,id:ck.id,acc:res.acc,pts,miss});histAdd(miss.length>0);
   const newPerf=res.acc>=99&&achPerfect(ck.id);
   const stars=res.acc>=85?'★★★':res.acc>=65?'★★☆':res.acc>=40?'★☆☆':'☆☆☆';
   flash(`${newPerf?'⭐ PERFETTO · ':''}${stars} ${ck.n} ${res.acc}% · +${pts}${m>1?' · COMBO x'+m:''}${miss.length?' · rivedi: '+miss.slice(0,2).join(', '):''}`);
@@ -1708,7 +1708,7 @@ function qzTick(){const Z=G.qz;if(!Z||!Z.active||Z.finished||Z.done||$('#v-study
 function qzCorrect(){const Z=G.qz,q=Z.q;
  if(q.multi){const want=q.ck.items.map(r=>[r.i,...(r.alt||[])]);const s=new Set(Z.sel);return want.every(g=>g.some(x=>s.has(x)))&&Z.sel.every(x=>want.some(g=>g.includes(x)))}
  if(q.seq)return Z.sel.length===q.seq.length&&Z.sel.every((x,i)=>x===q.seq[i]);return Z.sel[0]===q.ans}
-function qzAnswer(ok,timeout){const Z=G.qz;if(Z.done)return;Z.done=true;const left=Math.max(0,1-(Date.now()-Z.t0)/QZ_T);
+function qzAnswer(ok,timeout){const Z=G.qz;if(Z.done)return;Z.done=true;histAdd(!ok);const left=Math.max(0,1-(Date.now()-Z.t0)/QZ_T);
  if(ok){Z.combo++;Z.best=Math.max(Z.best,Z.combo);Z.ok++;Z.pts=Math.round((10+10*left)*mult(Z.combo));Z.score+=Z.pts}else{Z.combo=0;Z.pts=0}
  Z.log.push({n:Z.q.ck.n,id:Z.q.ck.id,t:Z.q.t,ok});Z.res=ok?'ok':timeout?'time':'no';Z.i++;renderStudy();
  clearTimeout(G.qnx);G.qnx=setTimeout(()=>{if(G.qz&&G.qz.active&&!G.qz.finished)qzNext()},ok?900:2200)}
@@ -1749,7 +1749,9 @@ function applyAudio(on){SND=on;store.set('snd',on);const b=$('#snd');if(b)b.text
 const HS={set:false,prev:'study'};
 function openSet(){HS.set=true;show('home')}
 /* ---------- profili (su questo dispositivo) ---------- */
-const PK=['dsel','best','bestquiz','bestrush','bestdisco','box','pourbest','smode','sortk','ach','notes','mine','twists'];
+/* storico giornaliero: n = prove fatte, e = prove con errori, l = ricette imparate a fine giornata */
+function histAdd(err){try{const d=new Date(),k=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');const h=store.get('hist',{});const x=h[k]||{n:0,e:0,l:0};x.n++;if(err)x.e++;x.l=CK.filter(c=>bx(c.id)>=4).length;h[k]=x;store.set('hist',h)}catch(e){}}
+const PK=['dsel','best','bestquiz','bestrush','bestdisco','box','pourbest','smode','sortk','ach','notes','mine','twists','hist'];
 const AVS=['🍸','🍹','🥃','🍋','🧊','🍾','🎩','🔥','⭐','🌿'];
 /* ---------- avatar: viso componibile ---------- */
 const FSK=['#FFDFC4','#F1C27D','#E0AC69','#C68642','#8D5524','#5C3A1E'],FHC=['#1B1B1B','#4A2C17','#8B5A2B','#D9A441','#C9C9C9','#B5361C','#2D6CDF','#E0489B'],FBG=['#FFD166','#06D6A0','#4CC9F0','#B388EB','#FF7B9C','#F4A261','#9BE564','#CFCFCF'];
@@ -1838,8 +1840,9 @@ function pgData(){const o={};PK.forEach(k=>{const v=store.get(k,undefined);if(v!
 function pgMerge(a,b){const o={...a};
   if(b){if(b.ach){o.ach={...(a.ach||{})};Object.keys(b.ach).forEach(id=>{o.ach[id]={...b.ach[id],...(o.ach[id]||{})}})}
     if(b.notes)o.notes={...b.notes,...(a.notes||{})};
+    if(b.hist){o.hist={...b.hist};Object.keys(a.hist||{}).forEach(k=>{const p=o.hist[k],q=a.hist[k];if(!p||q.n>=p.n)o.hist[k]=q})}
     ['mine','twists'].forEach(k=>{if(b[k]){const m={};[...b[k],...(a[k]||[])].forEach(x=>m[x.id]=x);o[k]=Object.values(m)}})}
-  Object.keys(b||{}).forEach(k=>{if(['ach','notes','mine','twists'].includes(k))return;const x=a[k],y=b[k];if(x===undefined)o[k]=y;else if(k==='box'){o.box={...y,...x};Object.keys(y).forEach(id=>{o.box[id]=Math.max(x[id]||0,y[id]||0)})}else if(typeof x==='number'&&typeof y==='number')o[k]=Math.max(x,y)});return o}
+  Object.keys(b||{}).forEach(k=>{if(['ach','notes','mine','twists','hist'].includes(k))return;const x=a[k],y=b[k];if(x===undefined)o[k]=y;else if(k==='box'){o.box={...y,...x};Object.keys(y).forEach(id=>{o.box[id]=Math.max(x[id]||0,y[id]||0)})}else if(typeof x==='number'&&typeof y==='number')o[k]=Math.max(x,y)});return o}
 async function sbPush(){const s=SBS.get();if(!s||!sbOn())return;const d=pgData(),b=d.box||{};
   await sbReq('/rest/v1/progress',{method:'POST',prefer:'resolution=merge-duplicates,return=minimal',body:{user_id:s.uid,data:d,learned:CK.filter(c=>(b[c.id]||1)>=4).length,best_rush:d.bestrush||0,best_disco:d.bestdisco||0,pour_best:d.pourbest||0,updated_at:new Date().toISOString()}})}
 async function sbSync(){const s=SBS.get();if(!s)return;const r=await sbReq('/rest/v1/progress?user_id=eq.'+s.uid+'&select=data');const cloud=r[0]?r[0].data:{};const m=pgMerge(pgData(),cloud);
