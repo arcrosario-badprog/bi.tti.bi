@@ -1981,7 +1981,7 @@ function renderPourPr(el){
   $$('.pph',el).forEach(b=>b.onclick=()=>{const k=b.dataset.h;if(k==='tilt'){if(PP.tilt){ppTiltOff();renderBar()}else ppTiltOn();return}H[k]=!H[k];if(k==='voice'&&H.voice)PP.voice=true;renderBar()});
   const h=$('#pphold');if(h){const dn=e=>{e.preventDefault();if(!PP.tilt)ppOpen()},up=e=>{e.preventDefault();if(!PP.tilt)ppClose()};h.addEventListener('pointerdown',dn);['pointerup','pointercancel','pointerleave'].forEach(k=>h.addEventListener(k,up));h.addEventListener('contextmenu',e=>e.preventDefault())}
 }
-function renderBar(){document.body.classList.remove('shv');renderBar0();document.body.classList.toggle('ingame',G.phase==='order');addExitEnd()}
+function renderBar(){document.body.classList.remove('shv');renderBar0();document.body.classList.toggle('ingame',G.phase==='order');document.body.classList.toggle('barmenu',G.phase==='menu');addExitEnd()}
 function addExitEnd(){
   if(!['result','end','coll','pourpr'].includes(G.phase))return;
   const el=$('#v-bar');if(!el||$('#exitend',el)||$('#exitfree',el)||$('#tomenu',el))return;
@@ -2472,7 +2472,7 @@ function finishedCk(){
   else if(G.orders&&G.orders[G.idx])cand=[G.orders[G.idx]];
   let best=null,ba=-1;
   for(const k of cand){if(k.glass!==c.glass)continue;const r=scoreOrder(k,c);
-    if(r.lines.every(l=>l.s>=1)&&!r.extras.length&&r.iM===1&&r.mud!==0&&r.stir!==0&&r.iG===1&&!r.gx&&r.matched===k.garn.length&&r.acc>ba){ba=r.acc;best=k}}
+    if(r.lines.every(l=>l.s>=1)&&!r.extras.length&&r.iM===1&&r.mud!==0&&r.stir!==0&&r.iG===1&&(!MIXM.includes(k.method)||c.worked)&&r.acc>ba){ba=r.acc;best=k}}
   return best;
 }
 function updScene(){
@@ -2627,10 +2627,8 @@ function renderFreeResult(el){
   const lvl=r.empty?'bad':r.acc>=82?'good':r.acc>=50?'near':'bad';
   const dif=freeDiffs(ck,r,cur);
   let head,sub,extra='';
-  if(lvl==='good'){head='Bravo!';sub=`Hai preparato un <b>${ck.n}</b>`;
-    extra=dif.length?`<p class="mono" style="margin:10px 0 4px">Piccoli ritocchi</p><ul class="fdiff">${dif.map(x=>'<li>'+x+'</li>').join('')}</ul>`:'<p class="mono" style="margin:10px 0 0">Ricetta perfetta</p>'}
-  else if(lvl==='near'){head='C\'eri quasi!';sub=`Sembra un <b>${ck.n}</b>, ma ci sono delle differenze`;
-    extra=`<ul class="fdiff">${dif.map(x=>'<li>'+x+'</li>').join('')}</ul>`}
+  if(lvl==='good'){head='Bravo!';sub=`Hai preparato un <b>${ck.n}</b>`}
+  else if(lvl==='near'){head='C\'eri quasi!';sub=`Sembra un <b>${ck.n}</b>, ma ci sono delle differenze`}
   else if(r.empty){head='Ua fra, mi hai lasciato a secco!';sub='Il bicchiere è vuoto 🥲'}
   else{head='Bruhh, whaaaat?¿?';sub='Questo nel menù IBA non esiste.'+(r.acc>=25?` Il più vicino era <b>${ck.n}</b>.`:'')}
   const sparks=lvl==='good'?'<div class="sparks" aria-hidden="true">'+Array.from({length:14},(_,i)=>`<i style="--x:${(i*37)%100}%;--d:${(i%7)*.18}s;--s:${14+(i%4)*6}px">${i%3?'★':'✦'}</i>`).join('')+'</div>':'';
@@ -2638,13 +2636,13 @@ function renderFreeResult(el){
    <div class="frhead"><div style="width:56px;flex:none">${glassSVG(cur.glass,layersOf(cur),'glass')}</div>
    <div style="flex:1;min-width:0;text-align:center"><div class="fverd">${head}</div><p class="fsub">${sub}</p>${lvl==='good'?'<div class="stars big" aria-label="3 stelle">★★★</div>':lvl==='near'?'<div class="stars" aria-label="1 stella">★☆☆</div>':''}</div></div>
    ${lvl==='good'?revealHTML(ck,cur):''}
-   ${extra}
    ${lvl==='good'?'<div style="display:flex;gap:8px;margin-top:12px"><button class="btn primary" id="fnxt" style="flex:1;min-height:48px">Prova il prossimo<small style="display:block;font-weight:500;font-size:11px">'+CK[(CK.indexOf(ck)+1)%CK.length].n+'</small></button><button class="btn primary" id="frnd" style="flex:1;min-height:48px">🎲 Uno a caso</button></div>':''}
-   <button class="btn ${lvl==='good'?'':'primary'}" id="next" style="width:100%;min-height:44px;margin-top:12px">Prepara un altro</button><div style="height:8px"></div><button class="btn" id="exitfree" style="width:100%;min-height:44px">Esci</button></div>`;
+   ${lvl==='good'||lvl==='near'?`<button type="button" class="btn ferrbtn" id="ferr" aria-expanded="false" aria-controls="ferrb" style="width:100%;min-height:44px;margin-top:12px"><span id="ferrt">Mostra errori</span><i class="ferrch" aria-hidden="true">▾</i></button><div class="ferrb" id="ferrb" role="region" aria-label="Errori" hidden><div class="ferri">${dif.length?'<ul class="fdiff">'+dif.map(x=>'<li>'+x+'</li>').join('')+'</ul>':'<p class="mono" style="margin:0;text-align:center">Nessun errore: ricetta perfetta</p>'}</div></div>`:''}<button class="btn ${lvl==='good'?'':'primary'}" id="next" style="width:100%;min-height:44px;margin-top:12px">Prepara un altro</button><div style="height:8px"></div><button class="btn" id="exitfree" style="width:100%;min-height:44px">Esci</button></div>`;
   {const go=id=>{G.freeTarget=id;beginOrder();window.scrollTo(0,0)};
    const fn=$('#fnxt');if(fn)fn.onclick=()=>go(CK[(CK.indexOf(ck)+1)%CK.length].id);
    const fr=$('#frnd');if(fr)fr.onclick=()=>{const o=CK.filter(x=>x!==ck);go(o[Math.floor(Math.random()*o.length)].id)}}
   $('#exitfree').onclick=()=>{G.free=false;G.phase='menu';renderBar()};
+  {const fb=$('#ferr'),fp=$('#ferrb');if(fb&&fp)fb.onclick=()=>{const open=fp.hidden;fp.hidden=!open;fb.setAttribute('aria-expanded',open);fb.classList.toggle('open',open);$('#ferrt').textContent=open?'Nascondi errori':'Mostra errori';if(open)setTimeout(()=>{try{fp.scrollIntoView({block:'nearest',behavior:'smooth'})}catch(e){}},30)}}
   $('#next').onclick=()=>{beginOrder();window.scrollTo(0,0)};
 }
 function renderResult(el){
@@ -3220,5 +3218,8 @@ html[data-skin="vintage"] .pour .gline,html[data-skin="vintage"] .pour .gx{strok
 html[data-skin="vintage"] .pour #scenesvg [stroke="#FFD58A"],html[data-skin="vintage"] .pour #scenesvg [stroke="#fff"],html[data-skin="vintage"] .pour #scenesvg [stroke="#F1F5F6"]{stroke:#1F1A14}
 html[data-skin="vintage"] .pour #scenesvg text[fill="#FFD58A"]{fill:#9A6B2F}
 </style>
+<style id="ferrcss">.ferrbtn{display:flex;align-items:center;justify-content:center;gap:8px}.ferrch{font-style:normal;transition:transform .2s}.ferrbtn.open .ferrch{transform:rotate(180deg)}.ferrb{margin-top:6px;border:1px solid var(--line);border-radius:6px;background:var(--surface);animation:ferrin .2s ease-out}.ferrb[hidden]{display:none}.ferri{padding:10px 12px}.ferrb .fdiff{margin:0;padding-left:18px;text-align:left}.ferrb .fdiff li{margin:4px 0;font-size:14px;line-height:1.35}@keyframes ferrin{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}</style>
+<style id="alwayscss">.exitbtn,.rstbtn,#rst,#exitgame,.sndbtn,.skipbtn{position:relative!important;z-index:400!important;pointer-events:auto!important}</style>
+<style id="logocss">.top{position:relative;justify-content:center!important;align-items:center!important}.top h1.logo{text-align:center;margin:0 auto}.top .topr{position:absolute;right:0;top:50%;transform:translateY(-50%)}body.inbar.barmenu .top{display:flex!important}</style>
 </body>
 </html>
