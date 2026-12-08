@@ -822,7 +822,7 @@ const GLOB=['skin','snd','units'];const kpre=id=>id==='p1'?'bancoiba.':'bancoiba
 const store={get(k,d){try{const v=localStorage.getItem((GLOB.includes(k)?'bancoiba.':kpre(PROF.active))+k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem((GLOB.includes(k)?'bancoiba.':kpre(PROF.active))+k,JSON.stringify(v))}catch(e){}if(!GLOB.includes(k)){try{sbSchedule()}catch(e){}}}};
 const UNIT=7.5;let JIG=false;const BU=()=>JIG?2.5:UNIT;
 /* bottiglie a caduta libera (soda, vini, bollicine): versata veloce, passo 5 ml = massimo comune divisore delle dosi di tutte le ricette */
-const FF=new Set(['soda','soda_pompelmo','ginger_beer','ginger_ale','cola','tonica','energy','prosecco','champagne','vino_bianco','vino_rosso']);const JUICEFF=new Set(['lime_succo','limone_succo','arancia','pompelmo','ananas','cranberry','pomodoro','purea_pesca','purea_maracuja']);JUICEFF.forEach(i=>FF.add(i));const FFU=5,FFBEAT=125;
+const FF=new Set(['soda','soda_pompelmo','ginger_beer','ginger_ale','cola','tonica','energy','prosecco','champagne','vino_bianco','vino_rosso']);const JUICEFF=new Set(['arancia','pompelmo','ananas','cranberry','pomodoro','purea_pesca','purea_maracuja']);JUICEFF.forEach(i=>FF.add(i));const FFU=5,FFBEAT=125;
 const uOf=id=>FF.has(id)?FFU:BU(),bOf=id=>FF.has(id)?FFBEAT:BEAT;
 const NONALC=new Set();
 const snap=x=>Math.round(x/BU())*BU();
